@@ -1,0 +1,11 @@
+<p>
+    <b>
+        {{equation?.name}}
+    </b>
+</p>
+<div class="app-math" [appMath]="equation?.formula">
+</div>
+
+<div [innerHTML]="equation?.description"></div>
+
+<div class="addthis_inline_share_toolbox"></div>

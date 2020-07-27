@@ -1,0 +1,11 @@
+.ngx-mat-codemirror {
+  .CodeMirror {
+    height: auto;
+    border: 1px solid #eee;
+    height: auto;
+  }
+
+  .CodeMirror-scroll {
+    max-height: 250px;
+  }
+}

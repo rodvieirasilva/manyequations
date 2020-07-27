@@ -1,0 +1,46 @@
+<mat-toolbar color="primary">
+    <!-- <mat-icon class="menu-icon" (click)="toggleSidenav()">menu</mat-icon> -->
+
+    <button class="mat-toolbar-button" mat-icon-button mdTooltip="Many Equations" routerLink="/">
+        <img class="toolbar-ïmg" src="../../assets/logo.png">
+        <span class="app-title">Many Equations</span>
+    </button>
+
+    <button class="mat-toolbar-button" mat-icon-button mdTooltip="Edit/Fork Equation" (click)="edit()" *ngIf="toolbarService.showEdit && toolbarService.currentId">
+        <mat-icon>edit</mat-icon> Edit/Fork
+    </button>
+
+    <button class="mat-toolbar-button" mat-icon-button mdTooltip="New Equation" (click)="new()">
+        <mat-icon>add_circle_outline</mat-icon> New
+    </button>   
+
+    <span class="fill-remaining-space">{{toolbarService.customText}}</span>
+
+    <button mat-icon-button [matMenuTriggerFor]="menu" mdTooltip="Change theme">
+        <mat-icon>format_color_fill</mat-icon>
+    </button>
+
+    <button class="mat-toolbar-button" mat-icon-button [matMenuTriggerFor]="menuSignout"
+        [mdTooltip]="authService?.userData?.displayName" *ngIf="authService.isLoggedIn">
+        <img class="toolbar-ïmg" [src]="authService?.userData?.photoURL">
+        <span class="app-title">{{authService?.userData?.displayName}}</span>
+    </button>
+
+    <button class="mat-toolbar-button" #menuSigninTrigger mat-icon-button [matMenuTriggerFor]="menuSignin"
+        *ngIf="!authService.isLoggedIn">
+        <mat-icon class="menu-icon">login</mat-icon> Sign in
+    </button>
+
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="changeTheme('light-theme')">Light</button>
+        <button mat-menu-item (click)="changeTheme('dark-theme')">Dark</button>
+    </mat-menu>
+
+    <mat-menu #menuSignin="matMenu" class="menu-signin">
+        <app-sign-in (click)="$event.stopPropagation();" (finish)="closeMenu()"></app-sign-in>
+    </mat-menu>
+
+    <mat-menu #menuSignout="matMenu">
+        <button mat-menu-item (click)="authService.SignOut()">Sign Out</button>
+    </mat-menu>
+</mat-toolbar>

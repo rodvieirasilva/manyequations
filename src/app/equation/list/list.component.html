@@ -1,0 +1,20 @@
+<table>
+    <thead>
+        <th>id</th>
+        <th>Name</th>
+        <th>Formula</th>
+        <th>Description</th>
+    </thead>
+    <tbody>
+        <tr *ngFor="let equation of equations">
+
+            <td>{{equation.id}}</td>
+            <td>{{equation.name}}</td>
+            <td>{{equation.formula}}</td>
+            <td>{{equation.description}}</td>
+            <td>
+                <button (click)="delete(equation.id)">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>

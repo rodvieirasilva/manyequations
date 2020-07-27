@@ -1,0 +1,31 @@
+@import "../../variables.scss";
+
+.menu-icon {
+    padding-right: 1rem;
+    cursor: pointer;
+}
+
+.app-title {
+    color: $logo-color;
+}
+.toolbar-ïmg {
+    height: 32px;
+}
+
+.menu-signin {
+    max-width: none !important;
+    .mat-menu-content {
+        padding: 0px !important;
+    }
+}
+
+.mat-toolbar-button {
+    width: auto !important;
+    padding-left: 10px!important;
+}
+
+.fill-remaining-space {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
