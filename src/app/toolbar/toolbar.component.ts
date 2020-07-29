@@ -45,9 +45,12 @@ export class ToolbarComponent implements OnInit {
   }
 
   new() {
-    this.router.navigate(['equation/detail']);
-    window.alert('Log-in to create');
-    this.router.navigate(['sign-in', { navigateTo: 'equation/detail' }]);
+    if (this.authService.isLoggedIn) {
+      this.router.navigate(['equation/detail']);
+    } else {
+      window.alert('Log-in to create');
+      this.router.navigate(['sign-in', { navigateTo: 'equation/detail' }]);
+    }
   }
 
   edit() {

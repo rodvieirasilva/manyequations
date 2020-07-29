@@ -7,7 +7,12 @@
 
 .app-title {
     color: $logo-color;
+    justify-content: flex-start;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
+
 .toolbar-ïmg {
     height: 32px;
 }
@@ -21,11 +26,28 @@
 
 .mat-toolbar-button {
     width: auto !important;
-    padding-left: 10px!important;
+    padding-left: 10px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .fill-remaining-space {
-    justify-content: center;
-    align-items: center;
     display: flex;
+    flex: 1 1 0;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+    margin-left: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fill-remaining-space span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
 }

@@ -1,51 +1,43 @@
 <h2>{{mode}} Equation</h2>
 <div class="example-loading-shade" *ngIf="isLoadingResults">
-    <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+  <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
 </div>
-<mat-card class="example-card">
-    <form [formGroup]="form" (ngSubmit)="onFormSubmit()">
-        <mat-form-field class="example-full-width">
-            <mat-label>Name</mat-label>
-            <input matInput placeholder="Name" formControlName="name" [errorStateMatcher]="matcher">
-            <mat-error>
-                <span *ngIf="!form.get('name').valid && form.get('name').touched">Please enter Name</span>
-            </mat-error>
-        </mat-form-field>
+<mat-card class="example-card" *ngIf="!isLoadingResults">
+  <form [formGroup]="form" (ngSubmit)="onFormSubmit(true)">
+    <mat-form-field class="example-full-width">
+      <mat-label>Name</mat-label>
+      <input matInput placeholder="Name" [formControl]="name" [errorStateMatcher]="matcher">
+      <mat-error>
+        <span *ngIf="!name.valid && name.touched">Please enter Name</span>
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field class="example-full-width" floatLabel="always">
+      <mat-label>MathValue</mat-label>
+      <app-math-value-group [formControl]="mathValue" [errorStateMatcher]="matcher"></app-math-value-group>
+      <mat-error>
+        <span *ngIf="!mathValue.valid && mathValue.touched">Please enter mathValue</span>
+      </mat-error>
+    </mat-form-field>
+    <mat-tab-group #tabGroup>
+      <mat-tab label="Description">
         <mat-form-field class="example-full-width" floatLabel="always">
-            <mat-label>Formula</mat-label>
-            <mat-tab-group>
-                <mat-tab label="Latex Format">
-                    <mat-codemirror class="formula" formControlName="formula" name="formula" [formGroup]="form"
-                        [options]="{ theme: 'material', mode: 'stex' }" placeholder="Fórmula"
-                        [errorStateMatcher]="matcher">
-                    </mat-codemirror>
-                </mat-tab>
-                <!-- <mat-tab label="Second"> Content 2 </mat-tab>
-                <mat-tab label="Third"> Content 3 </mat-tab> -->
-            </mat-tab-group>
-
-            <mat-error>
-                <span *ngIf="!form.get('formula').valid && form.get('formula').touched">Please enter formula</span>
-            </mat-error>
+          <mat-label>Description</mat-label>
+          <app-ckeditor5 class="description" [formControl]="description" [errorStateMatcher]="matcher">
+          </app-ckeditor5>
+          <mat-error>
+            <span *ngIf="!description.valid && description.touched">Please enter
+              Description</span>
+          </mat-error>
         </mat-form-field>
-        <div [appMath]="form.get('formula').value">
-        </div>
-        <mat-form-field class="example-full-width" floatLabel="always">
-            <mat-label>Description</mat-label>
-            <ckeditor [editor]="Editor" [config]="editorConfig" [ngModel]="description" placeholder="Description"
-                (change)="onDescriptionChange($event)" [ngModelOptions]="{standalone: true}" class="description"></ckeditor>
-            <input matInput placeholder="description" formControlName="description" [errorStateMatcher]="matcher"
-                class="hidden">
-            <mat-error>
-                <span *ngIf="!form.get('description').valid && form.get('description').touched">Please enter
-                    Description</span>
-            </mat-error>
-        </mat-form-field>
-
-        <div class="button-row">
-            <button type="submit" [disabled]="!form.valid" mat-flat-button color="primary">
-                <mat-icon>save</mat-icon>
-            </button>
-        </div>
-    </form>
+      </mat-tab>
+      <mat-tab label="Variables">
+        <app-variable-list></app-variable-list>
+      </mat-tab>
+    </mat-tab-group>
+    <div class="button-row">
+      <button type="submit" [disabled]="!form.valid" mat-flat-button color="primary">
+        <mat-icon>save</mat-icon>
+      </button>
+    </div>
+  </form>
 </mat-card>

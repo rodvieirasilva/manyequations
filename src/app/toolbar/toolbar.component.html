@@ -3,18 +3,19 @@
 
     <button class="mat-toolbar-button" mat-icon-button mdTooltip="Many Equations" routerLink="/">
         <img class="toolbar-ïmg" src="../../assets/logo.png">
-        <span class="app-title">Many Equations</span>
+        <span fxShow="true" fxHide.lt-sm="true" class="app-title">Many Equations</span>
     </button>
 
-    <button class="mat-toolbar-button" mat-icon-button mdTooltip="Edit/Fork Equation" (click)="edit()" *ngIf="toolbarService.showEdit && toolbarService.currentId">
+    <button class="mat-toolbar-button" mat-icon-button mdTooltip="Edit/Fork Equation" (click)="edit()"
+        *ngIf="toolbarService.showEdit && toolbarService.currentId">
         <mat-icon>edit</mat-icon> Edit/Fork
     </button>
 
     <button class="mat-toolbar-button" mat-icon-button mdTooltip="New Equation" (click)="new()">
         <mat-icon>add_circle_outline</mat-icon> New
-    </button>   
+    </button>
 
-    <span class="fill-remaining-space">{{toolbarService.customText}}</span>
+    <span class="fill-remaining-space"><span>{{toolbarService.customText}}</span></span>
 
     <button mat-icon-button [matMenuTriggerFor]="menu" mdTooltip="Change theme">
         <mat-icon>format_color_fill</mat-icon>
@@ -23,7 +24,7 @@
     <button class="mat-toolbar-button" mat-icon-button [matMenuTriggerFor]="menuSignout"
         [mdTooltip]="authService?.userData?.displayName" *ngIf="authService.isLoggedIn">
         <img class="toolbar-ïmg" [src]="authService?.userData?.photoURL">
-        <span class="app-title">{{authService?.userData?.displayName}}</span>
+        <span fxShow="true" fxHide.lt-md="true" class="app-title">{{authService?.userData?.displayName}}</span>
     </button>
 
     <button class="mat-toolbar-button" #menuSigninTrigger mat-icon-button [matMenuTriggerFor]="menuSignin"

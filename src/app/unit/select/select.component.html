@@ -1,0 +1,15 @@
+<mat-form-field>
+  <mat-label>Unity</mat-label>
+  <mat-select [formControl]="control" placeholder="Default Unity" #select
+    [errorStateMatcher]="errorStateMatcher">
+    <mat-option ngDefaultControl>
+      <ngx-mat-select-search [formControl]="filterCtrl"></ngx-mat-select-search>
+    </mat-option>
+    <mat-option *ngFor="let item of filteredItens | async" [value]="item" ngDefaultControl>
+      {{item}}
+    </mat-option>
+  </mat-select>
+  <mat-error>
+    <span *ngIf="!control.valid && control.touched">Please enter Unity</span>
+  </mat-error>
+</mat-form-field>

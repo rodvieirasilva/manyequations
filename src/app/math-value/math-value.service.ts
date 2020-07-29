@@ -8,20 +8,12 @@ declare global {
   }
 }
 
-
-export interface MathService {
-  ready(): Observable<boolean>;
-
-  render(element: HTMLElement, math?: string): void;
-}
-
 @Injectable()
-export class MathServiceImpl implements MathService {
+export class MathValueService {
   private readonly notifier: ReplaySubject<boolean>;
   private promise = Promise.resolve();
 
   constructor() {
-    console.log(`service constructor`);
     this.notifier = new ReplaySubject<boolean>();
     window.hubReady = this.notifier;
   }
@@ -30,13 +22,15 @@ export class MathServiceImpl implements MathService {
     return this.notifier;
   }
 
-  typeset(element, math) {
+  typeset(element, mathValue) {
     this.promise = this.promise.then(
       () => {
-        if (math) {
-          element.innerHTML = math;
+        if ((window as any).MathJax.typesetPromise) {
+          if (mathValue) {
+            element.innerHTML = mathValue;
+          }
+          return (window as any).MathJax.typesetPromise();
         }
-        return (window as any).MathJax.typesetPromise();
       }
     ).catch(
       (err) =>
@@ -45,7 +39,14 @@ export class MathServiceImpl implements MathService {
     return this.promise;
   }
 
-  render(element: HTMLElement, math: string): void {
-    this.typeset(element, math);
+  render(element: HTMLElement, mathValue: string) {
+    this.typeset(element, mathValue);
+  }
+
+  tex2svg(element, tex) {
+    const MathJax = (window as any).MathJax;
+    const options = MathJax.getMetricsFor(element, true);
+    const html = MathJax.tex2svg(tex, options);
+    element.appendChild(html);
   }
 }

@@ -5,16 +5,17 @@ import { ListComponent as EqListComponent } from './equation/list/list.component
 import { FormComponent as EqFormComponent } from './equation/form/form.component';
 import { ViewComponent as EqViewComponent } from './equation/view/view.component';
 
-// Import all the components for which navigation service has to be activated 
+// Import all the components for which navigation service has to be activated
 import { SignInComponent } from './sign-in/sign-in.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
-import { AuthGuard } from "./guard/auth.guard";
+import { AuthGuard } from './guard/auth.guard';
 import { VerifyEmailComponent } from './verify-email/verify-email.component';
 
 
 const routes: Routes = [
-  { path: 'home', component: HomeComponent, canActivate: [AuthGuard]},
+  //canActivate: [AuthGuard]
+  { path: 'home', component: HomeComponent},
   { path: 'equation', component: EqListComponent},
   { path: 'equation/detail/:id', component: EqFormComponent},
   { path: 'equation/detail', component: EqFormComponent},
@@ -24,7 +25,7 @@ const routes: Routes = [
   { path: 'register-user', component: SignUpComponent },
   { path: 'forgot-password', component: ForgotPasswordComponent },
   { path: 'verify-email-address', component: VerifyEmailComponent }
- 
+
 ];
 
 @NgModule({

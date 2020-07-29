@@ -1,5 +1,5 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { AfterViewInit, ChangeDetectionStrategy, Component, DoCheck, ElementRef, EventEmitter, HostBinding, Input, KeyValueDiffer, KeyValueDiffers, NgZone, OnDestroy, Optional, Output, Self, ViewChild, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DoCheck, ElementRef, EventEmitter, HostBinding, Input, KeyValueDiffer, KeyValueDiffers, NgZone, OnDestroy, Optional, Output, Self, ViewChild, ViewEncapsulation, AfterContentChecked } from '@angular/core';
 import { ControlValueAccessor, NgControl, FormGroup } from '@angular/forms';
 import { MatFormFieldControl } from '@angular/material/form-field';
 import { Editor, EditorChangeLinkedList, EditorFromTextArea, ScrollInfo } from 'codemirror';
@@ -20,7 +20,7 @@ import { ErrorStateMatcher } from '@angular/material/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class MatCodemirrorComponent implements AfterViewInit, OnDestroy, ControlValueAccessor, MatFormFieldControl<string>, DoCheck {
+export class MatCodemirrorComponent implements AfterContentChecked, AfterViewInit, OnDestroy, ControlValueAccessor, MatFormFieldControl<string>, DoCheck {
 
   private static materialId = 0;
 
@@ -53,10 +53,6 @@ export class MatCodemirrorComponent implements AfterViewInit, OnDestroy, Control
 
   @Input() errorStateMatcher: ErrorStateMatcher;
 
-  @Input() formControlName: string;
-  @Input() formGroup: FormGroup;
-  
-
   /* preserve previous scroll position after updating value */
   @Input() preserveScrollPosition = false;
   /* called when the text cursor is moved */
@@ -77,6 +73,12 @@ export class MatCodemirrorComponent implements AfterViewInit, OnDestroy, Control
   ) {
     if (this.ngControl != null) {
       this.ngControl.valueAccessor = this;
+    }
+  }
+
+  ngAfterContentChecked(): void {
+    if (this.codeMirror) {
+      this.codeMirror.refresh();
     }
   }
 

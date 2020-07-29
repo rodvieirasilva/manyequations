@@ -1,0 +1,109 @@
+<!-- dialog-box.component.html -->
+<div class="fixActionRow">
+  <h1 mat-dialog-title>Variable Action :: <strong>{{action}}</strong></h1>
+  <mat-dialog-content>
+    <div *ngIf="action != 'Delete'; else elseTemplate">
+      <form [formGroup]="form">
+
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" [errorStateMatcher]="matcher">
+          <mat-error>
+            <span *ngIf="!mathValue.valid && mathValue.touched">Please enter name</span>
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Id</mat-label>
+          <input matInput readonly="true" formControlName="id" [errorStateMatcher]="matcher">
+          <mat-error>
+            <span *ngIf="!id.valid && id.touched">Please enter name</span>
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width" floatLabel="always">
+          <mat-label>MathValue</mat-label>
+          <app-math-value-group formControlName="mathValue" [errorStateMatcher]="matcher"></app-math-value-group>
+          <mat-error>
+            <span *ngIf="!mathValue.valid && mathValue.touched">Please enter mathValue</span>
+          </mat-error>
+        </mat-form-field>
+
+        <mat-tab-group #tabGroup>
+
+          <mat-tab label="Description" class="description">
+            <mat-form-field class="example-full-width" floatLabel="always">
+              <mat-label>Description</mat-label>
+              <app-ckeditor5 class="description" [formControl]="description" [errorStateMatcher]="matcher">
+              </app-ckeditor5>
+              <mat-error>
+                <span *ngIf="!description.valid && description.touched">Please enter
+                  Description</span>
+              </mat-error>
+            </mat-form-field>
+          </mat-tab>
+
+          <mat-tab label="Plot details">
+
+            <mat-form-field>
+              <mat-label>Min Slider Range Value</mat-label>
+              <input placeholder="{{action}} Min Slider Range Value" matInput type="number"
+                formControlName="minSliderValue" [errorStateMatcher]="matcher">
+              <mat-error>
+                <span *ngIf="!minSliderValue.valid && minSliderValue.touched">Please enter minSliderValue</span>
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Max Slider Range Value</mat-label>
+              <input placeholder="{{action}} Max Slider Range Value" matInput type="number"
+                formControlName="maxSliderValue" [errorStateMatcher]="matcher">
+              <mat-error>
+                <span *ngIf="!maxSliderValue.valid && maxSliderValue.touched">Please enter maxSliderValue</span>
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Step Slider Range Value</mat-label>
+              <input placeholder="{{action}} Max Slider Range Value" matInput type="number"
+                formControlName="stepSliderValue" [errorStateMatcher]="matcher">
+              <mat-error>
+                <span *ngIf="!stepSliderValue.valid && stepSliderValue.touched">Please enter stepSliderValue</span>
+              </mat-error>
+            </mat-form-field>
+            <app-axis-select [form]="form" [control]="defaultAxis" [errorStateMatcher]="matcher"></app-axis-select>
+          </mat-tab>
+          <mat-tab label="Calc Details">
+            <app-quantity-select [form]="form" [control]="quantity" [errorStateMatcher]="matcher">
+            </app-quantity-select>
+
+            <app-unit-select [form]="form" [control]="defaultUnit" [errorStateMatcher]="matcher"></app-unit-select>
+
+            <mat-form-field class="example-full-width">
+              <mat-label>toCalc</mat-label>
+              <mat-codemirror [options]="{ theme: 'material', mode: 'javascript' }" placeholder="toCalc"
+                formControlName="toCalc" [errorStateMatcher]="matcher">
+              </mat-codemirror>
+              <mat-error>
+                <span *ngIf="!quantity.valid && quantity.touched">Please enter quantity</span>
+              </mat-error>
+            </mat-form-field>
+
+          </mat-tab>
+
+        </mat-tab-group>
+
+      </form>
+    </div>
+    <ng-template #elseTemplate>
+      Sure to delete <b>{{variable.name}}</b>?
+    </ng-template>
+  </mat-dialog-content>
+
+  <div class="spacer"></div>
+
+  <mat-dialog-actions align="end">
+    <button type="button" mat-button (click)="doAction()">{{action}}</button>
+    <button type="button" mat-button (click)="closeDialog()" mat-flat-button color="warn">Cancel</button>
+  </mat-dialog-actions>
+</div>

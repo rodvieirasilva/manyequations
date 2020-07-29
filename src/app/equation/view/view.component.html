@@ -1,11 +1,20 @@
 <p>
-    <b>
-        {{equation?.name}}
-    </b>
+  <b>
+    {{equation?.name}}
+  </b>
 </p>
-<div class="app-math" [appMath]="equation?.formula">
-</div>
 
-<div [innerHTML]="equation?.description"></div>
+<app-math-value-group-view [mathValue]="equation?.mathValue"></app-math-value-group-view>
+
+<mat-tab-group>
+  <mat-tab label="Variables">
+    <mat-accordion *ngFor="let v of equation?.variables">
+      <app-variable-view [equation]="equation" [variable]="v"></app-variable-view>
+    </mat-accordion>
+  </mat-tab>
+  <mat-tab label="Description">
+    <div #description></div>
+  </mat-tab>
+</mat-tab-group>
 
 <div class="addthis_inline_share_toolbox"></div>

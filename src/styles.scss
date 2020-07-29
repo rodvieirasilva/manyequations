@@ -3,7 +3,7 @@
 @import "~codemirror/lib/codemirror";
 @import "~codemirror/theme/material";
 
-@import '~@angular/material/theming';
+@import "~@angular/material/theming";
 @include mat-core();
 
 /************************
@@ -18,8 +18,8 @@
 
 // Light theme
 $light-primary: mat-palette($mat-indigo);
-$light-accent:  mat-palette($mat-pink, A200, A100, A400);
-$light-theme:   mat-light-theme($light-primary, $light-accent);
+$light-accent: mat-palette($mat-pink, A200, A100, A400);
+$light-theme: mat-light-theme($light-primary, $light-accent);
 
 .light-theme {
   @include angular-material-theme($light-theme);
@@ -28,9 +28,9 @@ $light-theme:   mat-light-theme($light-primary, $light-accent);
 
 // Dark theme
 $dark-primary: mat-palette($mat-blue-grey);
-$dark-accent:  mat-palette($mat-amber, A200, A100, A400);
-$dark-warn:    mat-palette($mat-deep-orange);
-$dark-theme:   mat-dark-theme($dark-primary, $dark-accent, $dark-warn);
+$dark-accent: mat-palette($mat-amber, A200, A100, A400);
+$dark-warn: mat-palette($mat-deep-orange);
+$dark-theme: mat-dark-theme($dark-primary, $dark-accent, $dark-warn);
 
 .dark-theme {
   @include angular-material-theme($dark-theme);
@@ -50,5 +50,13 @@ body {
 }
 
 form button {
-  margin: 4px!important;
+  margin: 4px !important;
+}
+
+.mat-tab-body-content {
+  overflow-x: hidden !important;
+}
+
+mat-tab-body {
+  padding-top: 10px;
 }

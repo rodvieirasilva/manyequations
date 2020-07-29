@@ -30,7 +30,11 @@
   display: none;
 }
 
-// :host ::ng-deep
 .description .ck-editor__editable_inline {
   min-height: 500px;
+}
+
+.app-mathValue {
+  font-size: 2vw;
+  overflow-x: auto;
 }

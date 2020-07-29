@@ -1,2 +1,0 @@
-# manyequations
-Many Equations

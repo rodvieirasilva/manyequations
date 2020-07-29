@@ -26,7 +26,6 @@ export class SignInComponent implements OnInit {
 
   submit() {
     if (this.form.valid) {
-      console.log(this.route.snapshot.params.navigateTo);
       this.authService.SignIn(this.form.get('username').value, this.form.get('password').value, this.route.snapshot.params.navigateTo);
       this.finish.emit();
     }

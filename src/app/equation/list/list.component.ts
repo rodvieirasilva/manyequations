@@ -13,11 +13,11 @@ export class ListComponent implements OnInit {
   constructor(private service: EquationService) { }
 
   async ngOnInit() {
-    let data = await this.service.get().subscribe(data => {
-      this.equations = data.map(e => {
-        return this.service.fromFirestore(e.payload.doc);
-      })
-    });
+    // let data = await this.service.get().subscribe(data => {
+    //   this.equations = data.map(e => {
+    //     return this.service.fromFirestore(e.payload.doc);
+    //   })
+    // });
   }
 
   create(equation: Equation) {

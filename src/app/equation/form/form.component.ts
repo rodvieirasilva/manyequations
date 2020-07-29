@@ -1,13 +1,14 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, AfterViewInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroupDirective, FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
-import { ChangeEvent } from '@ckeditor/ckeditor5-angular/ckeditor.component';
-import * as Editor from '../../ckeditor5/ckEditor';
 
-import { AuthService } from '../../user/auth.service'
+import { AuthService } from '../../user/auth.service';
 import { EquationService } from '../equation.service';
 import { Equation } from '../equation.model';
+import { MathValue } from '../../math-value/math-value';
+import { MathValueType } from 'src/app/math-value/mathe-value-type.enum';
+import { ListComponent as VarListComponent } from '../../variable/list/list.component';
 
 
 export class MyErrorStateMatcher implements ErrorStateMatcher {
@@ -23,61 +24,13 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   styleUrls: ['./form.component.scss'],
   encapsulation: ViewEncapsulation.None
 })
-export class FormComponent implements OnInit {
+export class FormComponent implements OnInit, AfterViewInit {
 
-  Editor = Editor;
   form: FormGroup;
   id = '';
   mode = 'Edit';
   isLoadingResults = false;
-  description = '';
-  editorConfig = {
-    toolbar: {
-      items: [
-        'heading',
-        '|',
-        'bold',
-        'italic',
-        'link',
-        'bulletedList',
-        'numberedList',
-        '|',
-        'alignment',
-        'indent',
-        'outdent',
-        '|',
-        'MathType',
-        'ChemType',
-        'specialCharacters',
-        'blockQuote',
-        'insertTable',
-        'mediaEmbed',
-        'fontColor',
-        'fontSize',
-        'fontFamily',
-        'highlight',
-        'undo',
-        'redo'
-      ]
-    },
-    language: 'en',
-    image: {
-      toolbar: [
-        'imageTextAlternative',
-        'imageStyle:full',
-        'imageStyle:side'
-      ]
-    },
-    table: {
-      contentToolbar: [
-        'tableColumn',
-        'tableRow',
-        'mergeTableCells'
-      ]
-    },
-    licenseKey: '',
-
-  };
+  @ViewChild(VarListComponent) varListComponent: VarListComponent;
 
   matcher = new MyErrorStateMatcher();
 
@@ -87,56 +40,83 @@ export class FormComponent implements OnInit {
     private formBuilder: FormBuilder,
     private service: EquationService,
     private authService: AuthService
-  ) { }
-
-  async ngOnInit() {
+  ) {
     this.form = this.formBuilder.group({
-      id: [],
-      createAt: [],
       name: [null, Validators.required],
       description: [null, Validators.required],
-      formula: [null, Validators.required],
-      author_uid: [],
+      mathValue: [null, Validators.required]
     });
-    await this.getById(this.route.snapshot.params.id);
   }
 
-  async getById(id: any) {
-    let eq = new Equation();
-    eq.formula = "$$x = {-b \\pm \\sqrt{b^2-4ac} \\over 2a}$$";
-    if (id) {
-      eq = await this.service.getById(id);
+  ngAfterViewInit() {
+    setTimeout(() => this.getById(this.route.snapshot.params.id));
+  }
 
-      this.description = eq.description;
-      this.form.setValue(eq);
-      if (eq.author_uid !== this.authService.userData.uid) {
-        await this.onFormSubmit();
-        return;
+  ngOnInit(): void {
+
+  }
+
+  get name() {
+    return this.form.get("name");
+  }
+
+  get description() {
+    return this.form.get("description");
+  }
+
+  get mathValue() {
+    return this.form.get("mathValue");
+  }
+
+  async getById(id: string) {
+    if (this.authService.isLoggedIn) {
+      let eq = new Equation();
+      eq.mathValue = new MathValue(MathValueType.stex, '$$x = {-b \\pm \\sqrt{b^2-4ac} \\over 2a}$$', undefined);
+      if (id) {
+        id = id.split('#')[0];
+        eq = await this.service.getById(id);
+        if (eq.author_uid !== this.authService?.userData?.uid) {
+          await this.onFormSubmit(false);
+          this.router.navigate(['equation/detail', this.id]);
+        }
+        this.id = eq.id;
+        this.name.setValue(eq.name);
+        this.description.setValue(eq.description);
+        this.mathValue.setValue(eq.mathValue);
+        this.varListComponent.dataSource = eq.variables || [];
+      } else {
+        this.mode = 'Create';
+        this.mathValue.setValue(eq.mathValue);
       }
-      this.id = eq.id;
     } else {
-      this.mode = 'Create';
-      this.form.get("formula").setValue(eq.formula);
+      if (id) {
+        this.router.navigate(['equation', id]);
+      } else {
+        this.router.navigate(['home']);
+      }
     }
   }
 
-  async onFormSubmit() {
+  async onFormSubmit(redirect: boolean) {
     this.isLoadingResults = true;
     try {
-      let res = await this.service.merge({ id: this.id, author_uid: this.authService.userData.uid, ...this.form.value } as Equation);
-      const id = res.id;
-      this.isLoadingResults = false;
-      this.router.navigate(['/equation/detail', id]);
+      const eq = new Equation();
+      eq.id = this.id;
+      eq.author_uid = this.authService?.userData?.uid;
+      eq.name = this.name.value;
+      eq.description = this.description.value;
+      eq.mathValue = this.mathValue.value;
+      eq.variables = this.varListComponent.dataSource || [];
+      const res = await this.service.merge(eq);
+      this.id = res.id;
+      if (redirect) {
+        this.router.navigate(['equation', this.id + '#' + eq.name]);
+      }
     } catch (ex) {
       console.log(ex);
     } finally {
       this.isLoadingResults = false;
     }
-  }
-
-  onDescriptionChange({ editor }: ChangeEvent) {
-    const data = editor.getData();
-    this.form.get('description').setValue(data);
   }
 
 }
