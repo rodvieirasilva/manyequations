@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { environment } from '../environments/environment';
 import { FlexLayoutModule } from '@angular/flex-layout';
 
@@ -33,6 +33,7 @@ import { ThemingService } from './theming.service';
 import { ToolbarService } from './toolbar/toolbar.service';
 import { SidenavService } from './sidenav/sidenav.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ChartsModule } from 'ng2-charts';
 
 import { ListComponent as VarListComponent } from './variable/list/list.component';
 import { FormComponent as VarFormComponent } from './variable/form/form.component';
@@ -42,6 +43,10 @@ import { MathValueGroupViewComponent } from './math-value-group-view/math-value-
 import { SelectComponent as UnitSelectComponent } from './unit/select/select.component';
 import { SelectComponent as QuantitySelectComponent } from './quantity/select/select.component';
 import { SelectComponent as AxisSelectComponent } from './axis/select/select.component';
+
+import { NgAisModule } from 'angular-instantsearch';
+import { SafePipe } from './pipes/safe.pipe';
+import { RawHtmlComponent } from './raw-html/raw-html.component';
 
 @NgModule({
   declarations: [
@@ -64,7 +69,9 @@ import { SelectComponent as AxisSelectComponent } from './axis/select/select.com
     MathValueGroupViewComponent,
     UnitSelectComponent,
     QuantitySelectComponent,
-    AxisSelectComponent
+    AxisSelectComponent,
+    SafePipe,
+    RawHtmlComponent
   ],
   imports: [
     BrowserModule,
@@ -79,10 +86,13 @@ import { SelectComponent as AxisSelectComponent } from './axis/select/select.com
     CodemirrorModule,
     MatCodemirrorModule,
     CKEditorModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    ChartsModule,
+    NgAisModule.forRoot(),
   ],
   providers: [AuthService, ThemingService, SidenavService, ToolbarService],
   bootstrap: [AppComponent],
-  exports: []
+  exports: [],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }

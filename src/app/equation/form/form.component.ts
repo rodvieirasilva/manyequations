@@ -29,6 +29,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   form: FormGroup;
   id = '';
   mode = 'Edit';
+  fork: boolean;
   isLoadingResults = false;
   @ViewChild(VarListComponent) varListComponent: VarListComponent;
 
@@ -53,19 +54,19 @@ export class FormComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-
+    this.fork = this.route.snapshot.queryParams.fork;
   }
 
   get name() {
-    return this.form.get("name");
+    return this.form.get('name');
   }
 
   get description() {
-    return this.form.get("description");
+    return this.form.get('description');
   }
 
   get mathValue() {
-    return this.form.get("mathValue");
+    return this.form.get('mathValue');
   }
 
   async getById(id: string) {
@@ -75,15 +76,17 @@ export class FormComponent implements OnInit, AfterViewInit {
       if (id) {
         id = id.split('#')[0];
         eq = await this.service.getById(id);
-        if (eq.author_uid !== this.authService?.userData?.uid) {
-          await this.onFormSubmit(false);
-          this.router.navigate(['equation/detail', this.id]);
+        if (eq && eq.id) {
+          if (!this.fork && eq?.author_uid === this.authService?.userData?.uid) {
+            this.id = eq?.id;
+          }
+          this.name.setValue(eq?.name);
+          this.description.setValue(eq?.description);
+          this.mathValue.setValue(eq?.mathValue);
+          this.varListComponent.dataSource = eq?.variables || [];
+        } else {
+          this.router.navigate(['home'], { queryParams: { notFound: true, id: id } });
         }
-        this.id = eq.id;
-        this.name.setValue(eq.name);
-        this.description.setValue(eq.description);
-        this.mathValue.setValue(eq.mathValue);
-        this.varListComponent.dataSource = eq.variables || [];
       } else {
         this.mode = 'Create';
         this.mathValue.setValue(eq.mathValue);
@@ -92,7 +95,7 @@ export class FormComponent implements OnInit, AfterViewInit {
       if (id) {
         this.router.navigate(['equation', id]);
       } else {
-        this.router.navigate(['home']);
+        this.router.navigate(['home'], { queryParams: { notFound: true, id: id } });
       }
     }
   }
@@ -119,4 +122,7 @@ export class FormComponent implements OnInit, AfterViewInit {
     }
   }
 
+  cancel(): void {
+    this.router.navigate(['equation', this.id + '#' + this.name.value]);
+  }
 }

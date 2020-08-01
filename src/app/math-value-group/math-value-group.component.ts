@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, HostBinding, ViewChild, forwardRef, OnDestroy, ElementRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, Input, HostBinding, ViewChild, forwardRef, OnDestroy, ElementRef } from '@angular/core';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatTabGroup } from '@angular/material/tabs';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormControl } from '@angular/forms';
@@ -22,7 +22,8 @@ import { takeUntil } from 'rxjs/operators';
     }
   ],
 })
-export class MathValueGroupComponent extends MatFormFieldControl<MathValue> implements OnInit, ControlValueAccessor, OnDestroy {
+export class MathValueGroupComponent extends MatFormFieldControl<MathValue> implements OnInit, ControlValueAccessor,
+  OnDestroy, AfterViewInit {
 
   @HostBinding('attr.aria-describedby') describedBy = '';
   private static materialId = 0;
@@ -77,13 +78,16 @@ export class MathValueGroupComponent extends MatFormFieldControl<MathValue> impl
   constructor() {
     super();
   }
-
-  ngOnInit(): void {
+  ngAfterViewInit(): void {
     this.stexForm.valueChanges
       .pipe(takeUntil(this._onDestroy))
       .subscribe(() => {
         this.onChange(this.stexForm.value);
       });
+  }
+
+  ngOnInit(): void {
+
   }
 
   setDescribedByIds(ids: string[]): void {
@@ -117,7 +121,7 @@ export class MathValueGroupComponent extends MatFormFieldControl<MathValue> impl
         rendered = mjx.innerHTML;
       }
     }
-    this.mathValue = new MathValue(this.indexToVal(this.tabGroup.selectedIndex), text, rendered);
+    this.mathValue = new MathValue(this.indexToVal(this.tabGroup.selectedIndex), text, rendered || this.mathValue?.rendered);
     if (this.fnOnChange) {
       this.fnOnChange(this.mathValue);
     }
@@ -135,7 +139,6 @@ export class MathValueGroupComponent extends MatFormFieldControl<MathValue> impl
   writeValue(val: any): void {
     if (val && val.type && val.value && val.value.text) {
       this.tabGroup.selectedIndex = this.valToIndex(val);
-      // this[val.type] = val.value.text;
       if (val.type === MathValueType.stex) {
         this.stexForm.setValue(val.value.text);
       }

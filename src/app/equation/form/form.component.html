@@ -36,7 +36,10 @@
     </mat-tab-group>
     <div class="button-row">
       <button type="submit" [disabled]="!form.valid" mat-flat-button color="primary">
-        <mat-icon>save</mat-icon>
+        Save
+      </button>
+      <button type="button" [disabled]="!form.valid" mat-flat-button color="warn" (click)="cancel()">
+        Cancel
       </button>
     </div>
   </form>

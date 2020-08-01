@@ -25,11 +25,12 @@ export class SignUpComponent implements OnInit {
 
   submit() {
     if (this.form.valid && this.form.get('password').value == this.form.get('password').value) {
-      this.authService.SignUp(this.form.get('username').value, this.form.get('password').value, this.route.snapshot.params.navigateTo ?? ['home']);
+      this.authService.SignUp(this.form.get('username').value, this.form.get('password').value,
+        this.route.snapshot.queryParams.navigateTo ?? 'home');
     }
   }
 
   google() {
-    this.authService.GoogleAuth(this.route.snapshot.params.navigateTo);
+    this.authService.GoogleAuth(this.route.snapshot.queryParams.navigateTo);
   }
 }

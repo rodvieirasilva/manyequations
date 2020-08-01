@@ -35,10 +35,9 @@ export class AuthService {
   }
 
   // Sign in with email/password
-  SignIn(email, password, navigateTo: Array<any> = []) {
+  SignIn(email, password, navigateTo: string) {
     return this.afAuth.signInWithEmailAndPassword(email, password)
       .then((result) => {
-        console.log(result.user.emailVerified);
         this.SetUserData(result.user);
         this.navigate(navigateTo);
       }).catch((error) => {
@@ -47,7 +46,7 @@ export class AuthService {
   }
 
   // Sign up with email/password
-  SignUp(email, password, navigateTo: Array<any> = []) {
+  SignUp(email, password, navigateTo: string) {
     return this.afAuth.createUserWithEmailAndPassword(email, password)
       .then((result) => {
         /* Call the SendVerificaitonMail() function when new user sign
@@ -66,7 +65,7 @@ export class AuthService {
     return this.afAuth.currentUser.then(user => {
       user.sendEmailVerification()
         .then(() => {
-          this.navigate(['verify-email-address']);
+          this.navigate('verify-email-address');
         });
     });
   }
@@ -92,12 +91,12 @@ export class AuthService {
 
 
   // Sign in with Google
-  GoogleAuth(navigateTo: Array<any> = []) {
+  GoogleAuth(navigateTo: string) {
     return this.AuthLogin(new firebase.auth.GoogleAuthProvider(), navigateTo);
   }
 
   // Auth logic to run auth providers
-  AuthLogin(provider, navigateTo: Array<any> = []) {
+  AuthLogin(provider, navigateTo: string) {
     return this.afAuth.signInWithPopup(provider)
       .then((result) => {
         this.SetUserData(result.user);
@@ -129,7 +128,7 @@ export class AuthService {
   SignOut() {
     return this.afAuth.signOut().then(() => {
       localStorage.removeItem('user');
-      this.navigate(['sign-in']);
+      this.navigate('sign-in');
     });
   }
 
@@ -143,7 +142,7 @@ export class AuthService {
         navigateTo = [navigateTo];
       }
       this.ngZone.run(() => {
-        this.router.navigate(navigateTo);
+        this.router.navigate(navigateTo, { queryParams: { navigateTo: null }, queryParamsHandling: 'merge' });
       });
     }
   }

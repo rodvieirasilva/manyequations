@@ -3,6 +3,8 @@ import { AngularFirestore } from '@angular/fire/firestore';
 import { Equation } from './equation.model';
 import * as firebase from 'firebase/app';
 import 'firebase/firestore';
+import { _getOptionScrollPosition } from '@angular/material/core';
+
 
 @Injectable({
   providedIn: 'root'
@@ -12,12 +14,18 @@ export class EquationService {
   colletion = 'equations';
 
   constructor(private angFirestore: AngularFirestore) {
+
   }
 
   async getById(id: string): Promise<Equation> {
-    const docRef = this.angFirestore.collection(this.colletion).doc(id);
-    const doc = await docRef.get().toPromise();
-    return this.fromFirestore(doc);
+    try {
+      const docRef = this.angFirestore.collection(this.colletion).doc(id);
+      const doc = await docRef.get().toPromise();
+      return this.fromFirestore(doc);
+    } catch (ex) {
+      console.log('Not found', ex);
+      return undefined;
+    }
   }
 
   async create(equation: Equation): Promise<Equation> {

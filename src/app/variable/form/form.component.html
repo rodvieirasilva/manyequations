@@ -46,6 +46,15 @@
           <mat-tab label="Plot details">
 
             <mat-form-field>
+              <mat-label>Default Value</mat-label>
+              <input placeholder="{{action}} Default Value" matInput type="number"
+                formControlName="defaultValue" [errorStateMatcher]="matcher">
+              <mat-error>
+                <span *ngIf="!defaultValue.valid && defaultValue.touched">Please enter Default Value</span>
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
               <mat-label>Min Slider Range Value</mat-label>
               <input placeholder="{{action}} Min Slider Range Value" matInput type="number"
                 formControlName="minSliderValue" [errorStateMatcher]="matcher">

@@ -11,7 +11,7 @@
         <mat-form-field>
           <input type="password" matInput placeholder="Password" formControlName="password">
         </mat-form-field>
-      </p>      
+      </p>
       <p *ngIf="error" class="error">
         {{ error }}
       </p>
@@ -19,18 +19,21 @@
         <button type="button" mat-button (click)="forgot()">Forgot Password?</button>
         <button type="submit" mat-raised-button color="primary">Login</button>
       </div>
-
-      <div fxLayout="row">
-        <button type="button" mat-raised-button  (click)="registerUser()" class="fill-remaining-space">Sign
-          Up</button>
+      <div class="divider">
+        <mat-divider></mat-divider>
       </div>
-
       <div fxLayout="row">
         <button type="button" mat-raised-button class="fill-remaining-space" (click)="google()">
           <fa-icon [icon]="faGoogle"></fa-icon>
-            Log in with Google
+          Log in with Google
         </button>
       </div>
+
+      <div fxLayout="row">
+        <button type="button" mat-raised-button (click)="registerUser()" class="fill-remaining-space">Sign
+          Up</button>
+      </div>
+
     </form>
   </mat-card-content>
 </mat-card>

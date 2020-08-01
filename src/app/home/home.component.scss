@@ -1,19 +1,51 @@
-section div p{ 
-    color: #3f51b5; 
-    font-size: 30px; 
-    text-shadow: 2px 3px 5px grey; 
-    margin: 30px 0; 
-} 
-section div + p{ 
-    color: #3f51b5; 
-    font-weight: bold; 
-    font-size: 20px; 
-    padding-bottom: 20px; 
+.equation-card {
+  max-width: 400px;
 }
-mat-tab-group {
-    text-align: center;
+
+.mat-card-header-text {
+  width: 100%;
+  text-align: center;
 }
- 
-mat-tab-group p {
-    padding-top: 20px;
+.ais-SearchBox-reset {
+  display: none;
+}
+
+.ais-SearchBox-submit {
+  float: left;
+  border-left: none;
+  cursor: pointer;
+  margin: 0px !important;
+  border: 0;
+  height: 40px;
+  -webkit-appearance: none;
+}
+
+.ais-SearchBox-input {
+  padding: 10px;
+  float: left;
+  flex: auto;
+  box-sizing: border-box;
+  border: 1px solid grey;
+}
+
+.ais-SearchBox-submitIcon {
+  height: 20px;
+}
+
+.ais-SearchBox-form {
+  margin-bottom: 10px;
+  display: flex;
+}
+/* Clear floats */
+form.ais-SearchBox-form::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.app-math-value-card {
+  font-size: 1.5vw;
+  overflow: auto;
+  max-width: 100%;
+  max-height: 80px;
 }

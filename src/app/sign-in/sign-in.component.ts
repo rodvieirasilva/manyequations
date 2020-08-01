@@ -26,7 +26,11 @@ export class SignInComponent implements OnInit {
 
   submit() {
     if (this.form.valid) {
-      this.authService.SignIn(this.form.get('username').value, this.form.get('password').value, this.route.snapshot.params.navigateTo);
+      let navigateTo = this.route.snapshot.queryParams?.navigateTo;
+      if (!navigateTo && this.router.url === '/sign-in') {
+        navigateTo = 'home';
+      }
+      this.authService.SignIn(this.form.get('username').value, this.form.get('password').value, navigateTo);
       this.finish.emit();
     }
   }
@@ -35,17 +39,17 @@ export class SignInComponent implements OnInit {
     const formUser = this.form.get('username');
     if (formUser.valid && formUser.touched) {
       this.authService.ForgotPassword(this.form.get('username').value);
-      this.finish.emit()
+      this.finish.emit();
     }
   }
 
   registerUser() {
-    this.router.navigate(['register-user', { navigateTo: this.route.snapshot.params.navigateTo }]);
+    this.router.navigate(['register-user'], { queryParams: { navigateTo: this.route.snapshot.queryParams.navigateTo } });
     this.finish.emit();
   }
 
   google() {
-    this.authService.GoogleAuth(this.route.snapshot.params.navigateTo);
+    this.authService.GoogleAuth(this.route.snapshot.queryParams.navigateTo);
   }
 
 }

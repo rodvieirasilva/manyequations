@@ -49,16 +49,25 @@ export class ToolbarComponent implements OnInit {
       this.router.navigate(['equation/detail']);
     } else {
       window.alert('Log-in to create');
-      this.router.navigate(['sign-in', { navigateTo: 'equation/detail' }]);
+      this.router.navigate(['sign-in'], { queryParams: { navigateTo: 'equation/detail' } });
     }
   }
 
-  edit() {
+  edit(): void {
     if (this.authService.isLoggedIn) {
       this.router.navigate(['equation/detail/' + this.toolbarService.currentId]);
     } else {
-      window.alert('Log-in to edit/fork');
-      this.router.navigate(['sign-in', { navigateTo: 'equation/detail/' + this.toolbarService.currentId }]);
+      window.alert('Log-in to edit');
+      this.router.navigate(['sign-in'], { queryParams: { navigateTo: 'equation/detail/' + this.toolbarService.currentId } });
+    }
+  }
+
+  fork(): void {
+    if (this.authService.isLoggedIn) {
+      this.router.navigate(['equation/detail/' + this.toolbarService.currentId], { queryParams: { fork: true } });
+    } else {
+      window.alert('Log-in to fork');
+      this.router.navigate(['sign-in'], { queryParams: { fork: true, navigateTo: 'equation/detail/' + this.toolbarService.currentId } });
     }
   }
 }

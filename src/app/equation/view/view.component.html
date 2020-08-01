@@ -1,19 +1,42 @@
-<p>
-  <b>
-    {{equation?.name}}
-  </b>
-</p>
+<h1>
+  <p>
+    <b>
+      {{equation?.name}}
+    </b>
+  </p>
+</h1>
 
 <app-math-value-group-view [mathValue]="equation?.mathValue"></app-math-value-group-view>
 
 <mat-tab-group>
   <mat-tab label="Variables">
-    <mat-accordion *ngFor="let v of equation?.variables">
-      <app-variable-view [equation]="equation" [variable]="v"></app-variable-view>
-    </mat-accordion>
+    <ng-template matTabContent>
+      <mat-accordion *ngFor="let v of equation?.variables">
+        <app-variable-view [equation]="equation" [variable]="v"></app-variable-view>
+      </mat-accordion>
+    </ng-template>
   </mat-tab>
   <mat-tab label="Description">
-    <div #description></div>
+    <ng-template matTabContent>
+      <div [innerHTML]="equation?.description"></div>
+    </ng-template>
+  </mat-tab>
+  <mat-tab label="Chart">
+    <ng-template matTabContent>
+      <div>
+        <form class="variable-form" [formGroup]="form">
+          <ng-container *ngFor="let v of equation?.variables">
+            <mat-form-field>
+              <mat-label>{{v.name}}</mat-label>
+              <input type="number" matInput placeholder="{{v.name}}" [formControlName]="v.id">
+            </mat-form-field>
+            <mat-slider [name]="v.id" (input)="onSliderChange($event)" [min]="v.minSliderValue" [max]="v.maxSliderValue"
+              [step]="v.stepSliderValue" [value]="v.defaultValue"></mat-slider>
+          </ng-container>
+        </form>
+        <div echarts [options]="options" [merge]="updateOptions" class="chart"></div>
+      </div>
+    </ng-template>
   </mat-tab>
 </mat-tab-group>
 

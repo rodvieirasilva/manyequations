@@ -5,7 +5,8 @@
     ],
     "prettier.singleQuote": true,
     "files.exclude": {
-        ".vscode/chrome/**/*": true
+        ".vscode/chrome/**/*": true,
+        "**/node_modules": true,
     },
     "search.exclude": {
         ".vscode/chrome/**/*": true,
