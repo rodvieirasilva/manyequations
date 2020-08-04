@@ -27,9 +27,10 @@ export class ViewComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     const groupConfig = {};
+    this.variable.siblings = [];
     for (const v of this.equation.variables) {
       if (v !== this.variable) {
-        this.siblingVariables.push(v);
+        this.variable.siblings.push(v);
         groupConfig[v.id] = [v.defaultValue, Validators.compose([Validators.required])];
       }
     }
@@ -44,13 +45,7 @@ export class ViewComponent implements OnInit, AfterViewInit {
   }
 
   calc(): void {
-    let command = ``;
-    for (const v of this.siblingVariables) {
-      command += `var ${v.id}= ${this.form.get(v.id).value};`;
-    }
-    command += this.variable.toCalc;
-    // tslint:disable-next-line: no-eval
-    this.result = eval(command);
+    this.result = this.variable.calc((vId) => this.form.get(vId).value);
     console.log(this.result);
   }
 

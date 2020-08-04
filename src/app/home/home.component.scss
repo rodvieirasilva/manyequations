@@ -1,5 +1,21 @@
 .equation-card {
   max-width: 400px;
+  max-height: 450px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+}
+
+.equation-card mat-card-content {
+  max-height: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+}
+
+.equation-card mat-card-content p {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mat-card-header-text {
@@ -47,5 +63,5 @@ form.ais-SearchBox-form::after {
   font-size: 1.5vw;
   overflow: auto;
   max-width: 100%;
-  max-height: 80px;
+  max-height: 96px;
 }

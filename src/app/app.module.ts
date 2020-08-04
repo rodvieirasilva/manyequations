@@ -33,7 +33,6 @@ import { ThemingService } from './theming.service';
 import { ToolbarService } from './toolbar/toolbar.service';
 import { SidenavService } from './sidenav/sidenav.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { ChartsModule } from 'ng2-charts';
 
 import { ListComponent as VarListComponent } from './variable/list/list.component';
 import { FormComponent as VarFormComponent } from './variable/form/form.component';
@@ -47,6 +46,8 @@ import { SelectComponent as AxisSelectComponent } from './axis/select/select.com
 import { NgAisModule } from 'angular-instantsearch';
 import { SafePipe } from './pipes/safe.pipe';
 import { RawHtmlComponent } from './raw-html/raw-html.component';
+import { ChartsModule } from 'ng2-charts';
+import { ChartComponent } from './equation/chart/chart.component';
 
 @NgModule({
   declarations: [
@@ -71,7 +72,8 @@ import { RawHtmlComponent } from './raw-html/raw-html.component';
     QuantitySelectComponent,
     AxisSelectComponent,
     SafePipe,
-    RawHtmlComponent
+    RawHtmlComponent,
+    ChartComponent
   ],
   imports: [
     BrowserModule,
@@ -88,7 +90,7 @@ import { RawHtmlComponent } from './raw-html/raw-html.component';
     CKEditorModule,
     FontAwesomeModule,
     ChartsModule,
-    NgAisModule.forRoot(),
+    NgAisModule.forRoot()
   ],
   providers: [AuthService, ThemingService, SidenavService, ToolbarService],
   bootstrap: [AppComponent],

@@ -23,19 +23,8 @@
   </mat-tab>
   <mat-tab label="Chart">
     <ng-template matTabContent>
-      <div>
-        <form class="variable-form" [formGroup]="form">
-          <ng-container *ngFor="let v of equation?.variables">
-            <mat-form-field>
-              <mat-label>{{v.name}}</mat-label>
-              <input type="number" matInput placeholder="{{v.name}}" [formControlName]="v.id">
-            </mat-form-field>
-            <mat-slider [name]="v.id" (input)="onSliderChange($event)" [min]="v.minSliderValue" [max]="v.maxSliderValue"
-              [step]="v.stepSliderValue" [value]="v.defaultValue"></mat-slider>
-          </ng-container>
-        </form>
-        <div echarts [options]="options" [merge]="updateOptions" class="chart"></div>
-      </div>
+      <app-equation-chart [equation]='equation'>
+      </app-equation-chart>
     </ng-template>
   </mat-tab>
 </mat-tab-group>

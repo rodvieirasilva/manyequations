@@ -13,7 +13,7 @@
     <mat-tab label="Calculator">
       <ng-template matTabContent>
         <form class="variable-form" [formGroup]="form">
-          <mat-form-field *ngFor="let v of siblingVariables">
+          <mat-form-field *ngFor="let v of variable.siblings">
             <mat-label>{{v.name}}</mat-label>
             <input type="number" required matInput placeholder="{{v.name}}" [formControlName]="v.id">
           </mat-form-field>

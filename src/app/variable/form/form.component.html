@@ -21,7 +21,7 @@
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field class="example-full-width" floatLabel="always">
+        <mat-form-field class="full-width" floatLabel="always">
           <mat-label>MathValue</mat-label>
           <app-math-value-group formControlName="mathValue" [errorStateMatcher]="matcher"></app-math-value-group>
           <mat-error>
@@ -32,7 +32,7 @@
         <mat-tab-group #tabGroup>
 
           <mat-tab label="Description" class="description">
-            <mat-form-field class="example-full-width" floatLabel="always">
+            <mat-form-field class="full-width" floatLabel="always">
               <mat-label>Description</mat-label>
               <app-ckeditor5 class="description" [formControl]="description" [errorStateMatcher]="matcher">
               </app-ckeditor5>
@@ -88,7 +88,7 @@
 
             <app-unit-select [form]="form" [control]="defaultUnit" [errorStateMatcher]="matcher"></app-unit-select>
 
-            <mat-form-field class="example-full-width">
+            <mat-form-field class="full-width">
               <mat-label>toCalc</mat-label>
               <mat-codemirror [options]="{ theme: 'material', mode: 'javascript' }" placeholder="toCalc"
                 formControlName="toCalc" [errorStateMatcher]="matcher">

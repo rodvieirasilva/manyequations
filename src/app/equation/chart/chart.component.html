@@ -1,0 +1,48 @@
+<div>
+  <form class="variable-form" [formGroup]="form">
+    <p>
+      <mat-form-field>
+        <mat-label>Select Y axis</mat-label>
+        <mat-select [formControl]="axisY">
+          <mat-option [value]="v.id" *ngFor="let v of equation?.variables">{{v.name}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </p>
+
+    <p>
+
+      <mat-form-field>
+        <mat-label>Select X axis</mat-label>
+        <mat-select [formControl]="axisX">
+          <mat-option [value]="v.id" *ngFor="let v of equation?.variables">{{v.name}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </p>
+    <p>
+      <mat-form-field>
+        <mat-label>Start Value</mat-label>
+        <input type="number" matInput placeholder="Start Value" [formControl]="minValue">
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Final Value</mat-label>
+        <input type="number" matInput placeholder="Final Value" [formControl]="maxValue">
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Step Value</mat-label>
+        <input type="number" matInput placeholder="Step Value" [formControl]="stepValue">
+      </mat-form-field>
+    </p>
+
+    <mat-form-field *ngFor="let v of getSiblingsForm()">
+      <mat-label>{{v.name}}</mat-label>
+      <input type="number" required matInput placeholder="{{v.name}}" [formControlName]="v.id">
+    </mat-form-field>
+
+    <div style="display: block;" class="chart">
+      <canvas baseChart [datasets]="data" [labels]="lineChartLabels" [options]="lineChartOptions"
+        [colors]="lineChartColors" [chartType]="lineChartType"></canvas>
+    </div>
+  </form>
+</div>

@@ -17,7 +17,7 @@ export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private overlayContainer: OverlayContainer,
     private router: Router,
-    private themingService: ThemingService,    
+    private themingService: ThemingService,
     private toolbarService: ToolbarService
   ) {
     this.router.events.subscribe((event: Event) => {

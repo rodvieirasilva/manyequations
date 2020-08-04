@@ -1,17 +1,14 @@
 <h2>{{mode}} Equation</h2>
-<div class="example-loading-shade" *ngIf="isLoadingResults">
-  <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
-</div>
-<mat-card class="example-card" *ngIf="!isLoadingResults">
+<mat-card class="equation-form-card">
   <form [formGroup]="form" (ngSubmit)="onFormSubmit(true)">
-    <mat-form-field class="example-full-width">
+    <mat-form-field class="full-width">
       <mat-label>Name</mat-label>
       <input matInput placeholder="Name" [formControl]="name" [errorStateMatcher]="matcher">
       <mat-error>
         <span *ngIf="!name.valid && name.touched">Please enter Name</span>
       </mat-error>
     </mat-form-field>
-    <mat-form-field class="example-full-width" floatLabel="always">
+    <mat-form-field class="full-width" floatLabel="always">
       <mat-label>MathValue</mat-label>
       <app-math-value-group [formControl]="mathValue" [errorStateMatcher]="matcher"></app-math-value-group>
       <mat-error>
@@ -20,7 +17,7 @@
     </mat-form-field>
     <mat-tab-group #tabGroup>
       <mat-tab label="Description">
-        <mat-form-field class="example-full-width" floatLabel="always">
+        <mat-form-field class="full-width" floatLabel="always">
           <mat-label>Description</mat-label>
           <app-ckeditor5 class="description" [formControl]="description" [errorStateMatcher]="matcher">
           </app-ckeditor5>

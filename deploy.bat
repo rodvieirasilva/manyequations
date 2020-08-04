@@ -1,2 +1,2 @@
-call npm build --prod
+call ng build --prod
 call firebase deploy --only hosting
