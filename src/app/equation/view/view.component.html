@@ -8,7 +8,7 @@
 
 <app-math-value-group-view [mathValue]="equation?.mathValue"></app-math-value-group-view>
 
-<mat-tab-group>
+<mat-tab-group (selectedTabChange)="onTabChanged($event);">
   <mat-tab label="Variables">
     <ng-template matTabContent>
       <mat-accordion *ngFor="let v of equation?.variables">

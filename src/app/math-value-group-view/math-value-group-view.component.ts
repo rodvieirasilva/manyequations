@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, AfterContentInit, AfterContentChecked } from '@angular/core';
 import { MathValue } from '../math-value/math-value';
 import { MatTabGroup } from '@angular/material/tabs';
 
@@ -23,7 +23,5 @@ export class MathValueGroupViewComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onTabChanged($event): void {
-    //setTimeout(() => { this.autoFocus = this.tabGroup.selectedIndex === 1; }, 500);
-  }
+  onTabChanged(event): void { }
 }

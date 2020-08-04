@@ -2,3 +2,9 @@
   font-size: 3.5vw;
   overflow-x: auto;
 }
+
+@media screen and (max-width: 600px) {
+  .app-math-value {
+    font-size: 6vw;
+  }
+}

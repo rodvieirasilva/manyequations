@@ -69,3 +69,12 @@ mat-tab-body {
 .mat-content > mat-panel-description {
   flex: 0 0 auto;
 }
+
+.ellipsis p {
+  margin-top: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+mjx-container mjx-container {
+  display: none !important;
+}

@@ -40,7 +40,7 @@ export class MathValueService {
   }
 
   render(element: HTMLElement, mathValue: string) {
-    this.typeset(element, mathValue);
+    return this.typeset(element, mathValue);
   }
 
   tex2svg(element, tex) {

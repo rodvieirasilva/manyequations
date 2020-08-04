@@ -6,6 +6,7 @@ import * as shareButtons from '../../../../node_modules/share-buttons/dist/share
 import { ToolbarService } from '../../toolbar/toolbar.service';
 import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
+import { MathValueService } from 'src/app/math-value/math-value.service';
 
 @Component({
   selector: 'app-view',
@@ -26,7 +27,8 @@ export class ViewComponent implements OnInit, AfterViewInit, OnDestroy {
     private toolbarService: ToolbarService,
     private router: Router,
     private route: ActivatedRoute,
-    private service: EquationService) {
+    private service: EquationService,
+    private mathValueService: MathValueService) {
   }
 
   ngOnDestroy(): void {
@@ -50,5 +52,9 @@ export class ViewComponent implements OnInit, AfterViewInit, OnDestroy {
     } else {
       this.router.navigate(['home'], { queryParams: { notFound: true, id } });
     }
+  }
+
+  onTabChanged(event): void {
+    this.mathValueService.typeset(undefined, undefined);
   }
 }

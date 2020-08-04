@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, Output } from '@angular/core';
+import { Directive, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, Output, AfterContentChecked } from '@angular/core';
 import { MathValueService } from './math-value.service';
 import { Subject } from 'rxjs';
 import { take, takeUntil } from 'rxjs/operators';
@@ -7,8 +7,12 @@ import { take, takeUntil } from 'rxjs/operators';
 @Directive({
   selector: '[appMathValue]'
 })
-export class MathValueDirective implements OnInit, OnChanges, OnDestroy {
+export class MathValueDirective implements OnInit, OnChanges, OnDestroy, AfterContentChecked {
   private alive$ = new Subject<boolean>();
+
+  private ready: boolean;
+  private limit = 5;
+  private count = 0;
 
   @Input()
   private appMathValue: string;
@@ -21,7 +25,11 @@ export class MathValueDirective implements OnInit, OnChanges, OnDestroy {
     this._el = el.nativeElement as HTMLElement;
   }
 
-  ngOnInit() {
+  ngAfterContentChecked(): void {
+
+  }
+
+  ngOnInit(): void {
     this.service
       .ready()
       .pipe(
@@ -30,7 +38,7 @@ export class MathValueDirective implements OnInit, OnChanges, OnDestroy {
       ).subscribe(() => this.service.render(this._el, this.appMathValue));
   }
 
-  async ngOnChanges(changes: SimpleChanges) {
+  async ngOnChanges(changes: SimpleChanges): Promise<void> {
     const delay = (function () {
       let timer = undefined;
       return function (callback, ms) {
@@ -38,9 +46,11 @@ export class MathValueDirective implements OnInit, OnChanges, OnDestroy {
         timer = setTimeout(callback, ms);
       };
     })();
-
     delay(() => {
-      this.service.render(this._el, changes.appMathValue.currentValue);
+      this.service.render(this._el, changes.appMathValue.currentValue).then(() => {
+        this.ready = true;
+      }
+      );
     }, 500);
   }
 

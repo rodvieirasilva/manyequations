@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef, AfterViewInit, ViewEncapsulation } from '@angular/core';
 import { Variable } from '../variable';
 import { Equation } from 'src/app/equation/equation.model';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
