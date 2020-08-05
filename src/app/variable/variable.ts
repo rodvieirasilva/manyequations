@@ -7,9 +7,9 @@ export class Variable {
   mathValue: MathValue;
   toCalc: string;
   description: string;
-  minSliderValue: number;
-  maxSliderValue: number;
-  stepSliderValue: number;
+  startDefaultValue: number;
+  endDefaultValue: number;
+  ticksDefaultValue: number;
   defaultAxis: Axis;
   defaultValue: number;
   defaultUnit: string;
@@ -26,15 +26,13 @@ export class Variable {
     return eval(command);
   }
 
-  plot(funcGetValue, minValue: number, maxValue: number, stepValue: number, stepIdVar): any {
+  plot(funcGetValue, labels, stepIdVar): any {
     const data = [];
-    const labels = [];
-    for (let i = minValue; i <= maxValue && stepValue > 0; i += stepValue) {
-      labels.push(i);
+    for (const value of labels) {
       data.push(
         this.calc((vId) => {
           if (vId === stepIdVar) {
-            return i;
+            return value;
           }
           return funcGetValue(vId);
         })

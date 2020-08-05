@@ -6,6 +6,7 @@ import { BaseChartDirective, Label, Color } from 'ng2-charts';
 import { Equation } from '../equation.model';
 import { Axis } from 'src/app/axis/axis.enum';
 import { Variable } from '../../variable/variable';
+import { LooseLabelMethod } from './loose-label-method';
 
 @Component({
   selector: 'app-equation-chart',
@@ -21,7 +22,7 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
 
   data = [{
     data: [],
-    label: ""
+    label: ''
   }];
 
   public lineChartLabels: Label[] = [];
@@ -39,14 +40,6 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   };
 
-  // public chartColors = [{
-  //   backgroundColor: 'transparent',
-  //   borderColor: 'red',
-  //   pointBackgroundColor: '#ff0000',
-  //   pointHoverBackgroundColor: '#fff',
-  //   pointHoverBorderColor: '#ff0000'
-  // }];
-
   public lineChartColors: Color[] = [
     { // grey
       backgroundColor: 'rgba(148,159,177,0.2)',
@@ -62,7 +55,8 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
   public lineChartType = 'line';
 
   constructor(
-    private formBuilder: FormBuilder) {
+    private formBuilder: FormBuilder,
+    private looseLabelMethod: LooseLabelMethod) {
 
   }
 
@@ -72,7 +66,7 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const groupConfig = { axisX: [], axisY: [], minValue: [], maxValue: [], stepValue: [] };
+    const groupConfig = { axisX: [], axisY: [], startValue: [], endValue: [], ticksValue: [] };
     for (const v of this.equation.variables) {
       groupConfig[v.id] = [v.defaultValue];
     }
@@ -89,16 +83,16 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.form?.get('axisY');
   }
 
-  get minValue(): AbstractControl {
-    return this.form?.get('minValue');
+  get startValue(): AbstractControl {
+    return this.form?.get('startValue');
   }
 
-  get maxValue(): AbstractControl {
-    return this.form?.get('maxValue');
+  get endValue(): AbstractControl {
+    return this.form?.get('endValue');
   }
 
-  get stepValue(): AbstractControl {
-    return this.form?.get('stepValue');
+  get ticksValue(): AbstractControl {
+    return this.form?.get('ticksValue');
   }
 
   ngAfterViewInit(): void {
@@ -110,9 +104,9 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
       .pipe(takeUntil(this._onDestroy))
       .subscribe(() => {
         const v = this.getVarById(this.axisX.value);
-        this.maxValue.setValue(v.maxSliderValue);
-        this.minValue.setValue(v.minSliderValue);
-        this.stepValue.setValue(v.stepSliderValue);
+        this.endValue.setValue(v.endDefaultValue);
+        this.startValue.setValue(v.startDefaultValue);
+        this.ticksValue.setValue(v.ticksDefaultValue);
       });
     for (const v of this.equation?.variables) {
       if (v.defaultAxis === Axis.X) {
@@ -160,25 +154,25 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }
     if (x && y) {
-      if (this.stepValue.value > 0) {
-        const steps = ((this.maxValue.value - this.minValue.value) / this.stepValue.value);
-        if (steps <= 31) {
-          const dataSet = y.plot(
-            (idV) => this.form.get(idV).value,
-            this.minValue.value,
-            this.maxValue.value,
-            this.stepValue.value,
-            x.id
-          );
-          this.data = [{
-            data: dataSet.data,
-            label: y.name
-          }];
-          this.lineChartLabels = dataSet.labels;
-        } else {
-          this.stepValue.setValue((this.maxValue.value - this.minValue.value) / 30);
-        }
+      if (this.ticksValue.value <= 0) {
+        this.ticksValue.setValue(1);
+        return;
       }
+      if (this.ticksValue.value > 30) {
+        this.ticksValue.setValue(30);
+        return;
+      }
+      const labels = this.looseLabelMethod.labels(this.startValue.value, this.endValue.value, this.ticksValue.value);
+      const dataSet = y.plot(
+        (idV) => this.form.get(idV).value,
+        labels,
+        x.id
+      );
+      this.data = [{
+        data: dataSet.data,
+        label: y.name
+      }];
+      this.lineChartLabels = dataSet.labels;
     }
   }
 

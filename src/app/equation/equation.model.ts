@@ -34,9 +34,9 @@ export class Equation {
             mathValue: va.mathValue.value,
             toCalc: va.toCalc,
             description: va.description,
-            minSliderValue: va.minSliderValue,
-            maxSliderValue: va.maxSliderValue,
-            stepSliderValue: va.stepSliderValue,
+            startDefaultValue: va.startDefaultValue,
+            endDefaultValue: va.endDefaultValue,
+            ticksDefaultValue: va.ticksDefaultValue,
             defaultAxis: Axis[va.defaultAxis],
             defaultValue: va.defaultValue,
             defaultUnit: va.defaultUnit,
@@ -67,9 +67,9 @@ export class Equation {
       variable.mathValue = new MathValue(v.mathValue?.type, v.mathValue?.text, v.mathValue?.rendered);
       variable.toCalc = v.toCalc;
       variable.description = v.description;
-      variable.minSliderValue = v.minSliderValue;
-      variable.maxSliderValue = v.maxSliderValue;
-      variable.stepSliderValue = v.stepSliderValue;
+      variable.startDefaultValue = v.startDefaultValue;
+      variable.endDefaultValue = v.endDefaultValue;
+      variable.ticksDefaultValue = v.ticksDefaultValue;
       variable.defaultAxis = Axis[v.defaultAxis as string];
       variable.defaultValue = v.defaultValue;
       variable.defaultUnit = v.defaultUnit;

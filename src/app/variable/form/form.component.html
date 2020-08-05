@@ -47,37 +47,39 @@
 
             <mat-form-field>
               <mat-label>Default Value</mat-label>
-              <input placeholder="{{action}} Default Value" matInput type="number"
-                formControlName="defaultValue" [errorStateMatcher]="matcher">
+              <input placeholder="{{action}} Default Value" matInput type="number" formControlName="defaultValue"
+                [errorStateMatcher]="matcher">
               <mat-error>
                 <span *ngIf="!defaultValue.valid && defaultValue.touched">Please enter Default Value</span>
               </mat-error>
             </mat-form-field>
 
             <mat-form-field>
-              <mat-label>Min Slider Range Value</mat-label>
-              <input placeholder="{{action}} Min Slider Range Value" matInput type="number"
-                formControlName="minSliderValue" [errorStateMatcher]="matcher">
+              <mat-label>Start Default Value</mat-label>
+              <input placeholder="{{action}} Start Default Value" matInput type="number"
+                formControlName="startDefaultValue" [errorStateMatcher]="matcher">
               <mat-error>
-                <span *ngIf="!minSliderValue.valid && minSliderValue.touched">Please enter minSliderValue</span>
+                <span *ngIf="!startDefaultValue.valid && startDefaultValue.touched">Please enter
+                  startDefaultValue</span>
               </mat-error>
             </mat-form-field>
 
             <mat-form-field>
-              <mat-label>Max Slider Range Value</mat-label>
-              <input placeholder="{{action}} Max Slider Range Value" matInput type="number"
-                formControlName="maxSliderValue" [errorStateMatcher]="matcher">
+              <mat-label>End Default Value</mat-label>
+              <input placeholder="{{action}} End Default Value" matInput type="number" formControlName="endDefaultValue"
+                [errorStateMatcher]="matcher">
               <mat-error>
-                <span *ngIf="!maxSliderValue.valid && maxSliderValue.touched">Please enter maxSliderValue</span>
+                <span *ngIf="!endDefaultValue.valid && endDefaultValue.touched">Please enter endDefaultValue</span>
               </mat-error>
             </mat-form-field>
 
             <mat-form-field>
-              <mat-label>Step Slider Range Value</mat-label>
-              <input placeholder="{{action}} Max Slider Range Value" matInput type="number"
-                formControlName="stepSliderValue" [errorStateMatcher]="matcher">
+              <mat-label>Number of Ticks Default Value</mat-label>
+              <input placeholder="{{action}} Ticks Default Value" matInput type="number"
+                formControlName="ticksDefaultValue" [errorStateMatcher]="matcher">
               <mat-error>
-                <span *ngIf="!stepSliderValue.valid && stepSliderValue.touched">Please enter stepSliderValue</span>
+                <span *ngIf="!ticksDefaultValue.valid && ticksDefaultValue.touched">Please enter Number of Ticks Default
+                  Value</span>
               </mat-error>
             </mat-form-field>
             <app-axis-select [form]="form" [control]="defaultAxis" [errorStateMatcher]="matcher"></app-axis-select>
@@ -97,6 +99,13 @@
                 <span *ngIf="!quantity.valid && quantity.touched">Please enter quantity</span>
               </mat-error>
             </mat-form-field>
+            <p>Ids to calc:</p>
+            <div class="divider">
+              <mat-divider></mat-divider>
+            </div>
+            <mat-list>
+              <mat-list-item *ngFor="let item of variable?.siblings"> {{item.id}} - {{item.defaultUnit}} </mat-list-item>
+            </mat-list>
 
           </mat-tab>
 

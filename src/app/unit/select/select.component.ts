@@ -14,12 +14,11 @@ import { ErrorStateMatcher } from '@angular/material/core';
 export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @Input() form: FormGroup;
-  @Input() public formControlName: string;
   @Input() public control: FormControl;
   @Input() public errorStateMatcher: ErrorStateMatcher;
 
-
   itens: Array<string>;
+  last = 0;
 
   public filterCtrl: FormControl = new FormControl();
 
@@ -47,8 +46,28 @@ export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
     this._onDestroy.next();
     this._onDestroy.complete();
   }
+
   ngAfterViewInit(): void {
+    if (this.control.value) {
+      this.itens.push(this.control.value);
+    }
+    this.last = this.itens.length;
     this.setInitialValue();
+  }
+
+  setValue(value: string): void {
+    if (value) {
+      for (const item of this.itens) {
+        if (item === value) {
+          this.control.setValue(value);
+          return;
+        }
+      }
+      this.itens.push(value);
+      this.filteredItens.next(this.itens.slice());
+      this.control.setValue(value);
+      this.last = this.itens.length;
+    }
   }
 
   ngOnInit(): void {
@@ -62,15 +81,10 @@ export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
       });
   }
 
-  protected setInitialValue() {
+  protected setInitialValue(): void {
     this.filteredItens
       .pipe(take(1), takeUntil(this._onDestroy))
       .subscribe(() => {
-        // setting the compareWith property to a comparison function
-        // triggers initializing the selection according to the initial value of
-        // the form control (i.e. _initializeSelection())
-        // this needs to be done after the filteredBanks are loaded initially
-        // and after the mat-option elements are available
         this.select.compareWith = (a: string, b: string) => a && b && a === b;
       });
   }
@@ -88,6 +102,7 @@ export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
     const filtered = this.itens.filter(unit => this.indexOf(unit, search));
     if (search.length > 2 && filtered.indexOf(search) === -1) {
       filtered.push(search);
+      this.itens[this.last] = search;
     }
     this.filteredItens.next(
       filtered
@@ -97,8 +112,7 @@ export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
   private indexOf(unit, search): boolean {
     return this.
       normalize(unit).
-      indexOf(this.normalize(search)) > -1
-      ;
+      indexOf(this.normalize(search)) > -1;
   }
 
   private normalize(val): string {

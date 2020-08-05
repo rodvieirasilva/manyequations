@@ -2,7 +2,7 @@
   <mat-expansion-panel-header class="right-aligned-header">
     <mat-panel-title class="ellipsis">
       <div #mathValue class="mathValue"></div>
-      <p class="ellipsis">: {{variable.name}}</p>
+      <p class="ellipsis">: {{variable.name}} - {{variable.defaultUnit}}</p>
     </mat-panel-title>
     <mat-panel-description class="ellipsis">
       <div class="ellipsis" #description></div>
@@ -14,8 +14,9 @@
       <ng-template matTabContent>
         <form class="variable-form" [formGroup]="form">
           <mat-form-field *ngFor="let v of variable.siblings">
-            <mat-label>{{v.name}}</mat-label>
-            <input type="number" required matInput placeholder="{{v.name}}" [formControlName]="v.id">
+            <mat-label>{{v.name}} - {{v.defaultUnit}}</mat-label>
+            <input type="number" required matInput placeholder="{{v.name}} - {{v.defaultUnit}}"
+              [formControlName]="v.id">
           </mat-form-field>
           <div class="button-row">
             <button mat-button type="button" (click)="calc()" mat-flat-button color="primary">Calculate</button>
@@ -34,7 +35,8 @@
     <mat-tab label="Source">
       <ng-template matTabContent>
         <mat-codemirror class="mathValue" name="mathValue"
-          [options]="{ theme: 'material', mode: 'javascript', readOnly: true }" placeholder="Source code" [ngModel]="variable.toCalc">
+          [options]="{ theme: 'material', mode: 'javascript', readOnly: true }" placeholder="Source code"
+          [ngModel]="variable.toCalc">
         </mat-codemirror>
       </ng-template>
     </mat-tab>

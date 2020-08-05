@@ -12,7 +12,7 @@ import { Equation } from 'src/app/equation/equation.model';
 })
 export class ListComponent implements OnInit {
 
-  displayedColumns: string[] = ['name', 'id', 'action'];
+  displayedColumns: string[] = ['name', 'id', 'math', 'action'];
   @Input() dataSource = [];
 
   @ViewChild(MatTable, { static: true }) table: MatTable<Variable>;
@@ -22,7 +22,13 @@ export class ListComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  openDialog(action: string, variable: Equation): void {
+  openDialog(action: string, variable: Variable): void {
+    variable.siblings = [];
+    for (const v of this.dataSource || []) {
+      if (v !== variable) {
+        variable.siblings.push(v);
+      }
+    }
     const dialogRef = this.dialog.open(FormComponent, {
       width: '70%',
       height: '80%',

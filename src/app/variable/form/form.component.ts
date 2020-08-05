@@ -5,8 +5,9 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Variable } from '../variable';
 import { MathValue } from 'src/app/math-value/math-value';
 import { MathValueType } from 'src/app/math-value/mathe-value-type.enum';
-import { MatSelect } from '@angular/material/select';
-import { ReplaySubject, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
+import { SelectComponent as QuantitySelect } from '../../quantity/select/select.component';
+import { SelectComponent as UnitSelect } from '../../unit/select/select.component';
 import { Axis } from '../../axis/axis.enum';
 import { takeUntil } from 'rxjs/operators';
 
@@ -25,6 +26,9 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   encapsulation: ViewEncapsulation.None
 })
 export class FormComponent implements OnInit, AfterViewInit, OnDestroy, AfterContentChecked {
+
+  @ViewChild(QuantitySelect) quantitySelect: QuantitySelect;
+  @ViewChild(UnitSelect) unitSelect: UnitSelect;
 
   matcher = new MyErrorStateMatcher();
 
@@ -54,16 +58,16 @@ export class FormComponent implements OnInit, AfterViewInit, OnDestroy, AfterCon
     return this.form.get('description');
   }
 
-  get minSliderValue(): AbstractControl {
-    return this.form.get('minSliderValue');
+  get startDefaultValue(): AbstractControl {
+    return this.form.get('startDefaultValue');
   }
 
-  get maxSliderValue(): AbstractControl {
-    return this.form.get('maxSliderValue');
+  get endDefaultValue(): AbstractControl {
+    return this.form.get('endDefaultValue');
   }
 
-  get stepSliderValue(): AbstractControl {
-    return this.form.get('stepSliderValue');
+  get ticksDefaultValue(): AbstractControl {
+    return this.form.get('ticksDefaultValue');
   }
 
   get defaultAxis(): FormControl {
@@ -93,9 +97,9 @@ export class FormComponent implements OnInit, AfterViewInit, OnDestroy, AfterCon
       mathValue: [null, Validators.required],
       toCalc: [null],
       description: [null],
-      minSliderValue: [null],
-      maxSliderValue: [null],
-      stepSliderValue: [null],
+      startDefaultValue: [null],
+      endDefaultValue: [null],
+      ticksDefaultValue: [null],
       defaultAxis: [null],
       defaultValue: [null],
       defaultUnit: [null],
@@ -133,13 +137,13 @@ export class FormComponent implements OnInit, AfterViewInit, OnDestroy, AfterCon
     this.mathValue.setValue(this.variable.mathValue);
     this.toCalc.setValue(this.variable.toCalc || '\n\n\n\n');
     this.description.setValue(this.variable.description);
-    this.minSliderValue.setValue(this.variable.minSliderValue || 0);
-    this.maxSliderValue.setValue(this.variable.maxSliderValue || 0);
-    this.stepSliderValue.setValue(this.variable.stepSliderValue || 0);
+    this.startDefaultValue.setValue(this.variable.startDefaultValue || 0);
+    this.endDefaultValue.setValue(this.variable.endDefaultValue || 0);
+    this.ticksDefaultValue.setValue(this.variable.ticksDefaultValue || 0);
     this.defaultAxis.setValue(Axis[(this.variable.defaultAxis || Axis.undefined) as Axis]);
     this.defaultValue.setValue(this.variable.defaultValue || 0);
-    this.defaultUnit.setValue(this.variable.defaultUnit);
-    this.quantity.setValue(this.variable.quantity);
+    this.unitSelect.setValue(this.variable.defaultUnit);
+    this.quantitySelect.setValue(this.variable.quantity);
 
     this.name.valueChanges
       .pipe(takeUntil(this._onDestroy))
@@ -160,9 +164,9 @@ export class FormComponent implements OnInit, AfterViewInit, OnDestroy, AfterCon
     }
     this.variable.toCalc = toCalcStr;
     this.variable.description = this.description.value;
-    this.variable.minSliderValue = this.minSliderValue.value;
-    this.variable.maxSliderValue = this.maxSliderValue.value;
-    this.variable.stepSliderValue = this.stepSliderValue.value;
+    this.variable.startDefaultValue = this.startDefaultValue.value;
+    this.variable.endDefaultValue = this.endDefaultValue.value;
+    this.variable.ticksDefaultValue = this.ticksDefaultValue.value;
     this.variable.defaultAxis = Axis[(this.defaultAxis.value || 'undefined') as string];
     this.variable.defaultValue = this.defaultValue.value;
     this.variable.defaultUnit = this.defaultUnit.value;

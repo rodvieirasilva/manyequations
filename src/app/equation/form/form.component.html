@@ -15,7 +15,7 @@
         <span *ngIf="!mathValue.valid && mathValue.touched">Please enter mathValue</span>
       </mat-error>
     </mat-form-field>
-    <mat-tab-group #tabGroup>
+    <mat-tab-group #tabGroup (selectedTabChange)="onTabChanged($event);">
       <mat-tab label="Description">
         <mat-form-field class="full-width" floatLabel="always">
           <mat-label>Description</mat-label>

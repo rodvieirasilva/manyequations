@@ -14,29 +14,27 @@
       <mat-form-field>
         <mat-label>Select X axis</mat-label>
         <mat-select [formControl]="axisX">
-          <mat-option [value]="v.id" *ngFor="let v of equation?.variables">{{v.name}}</mat-option>
+          <mat-option [value]="v.id" *ngFor="let v of equation?.variables">{{v.name}} - {{v.defaultUnit}}</mat-option>
         </mat-select>
       </mat-form-field>
-    </p>
-    <p>
       <mat-form-field>
         <mat-label>Start Value</mat-label>
-        <input type="number" matInput placeholder="Start Value" [formControl]="minValue">
+        <input type="number" matInput placeholder="Start Value" [formControl]="startValue">
       </mat-form-field>
 
       <mat-form-field>
-        <mat-label>Final Value</mat-label>
-        <input type="number" matInput placeholder="Final Value" [formControl]="maxValue">
+        <mat-label>End Value</mat-label>
+        <input type="number" matInput placeholder="End Value" [formControl]="endValue">
       </mat-form-field>
 
       <mat-form-field>
-        <mat-label>Step Value</mat-label>
-        <input type="number" matInput placeholder="Step Value" [formControl]="stepValue">
+        <mat-label>Number of Ticks</mat-label>
+        <input type="number" matInput placeholder="Ticks Value" [formControl]="ticksValue">
       </mat-form-field>
     </p>
 
     <mat-form-field *ngFor="let v of getSiblingsForm()">
-      <mat-label>{{v.name}}</mat-label>
+      <mat-label>{{v.name}} - {{v.defaultUnit}}</mat-label>
       <input type="number" required matInput placeholder="{{v.name}}" [formControlName]="v.id">
     </mat-form-field>
 

@@ -20,6 +20,7 @@ export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   itens: Array<string>;
+  last = 0;
 
   public filterCtrl: FormControl = new FormControl();
 
@@ -41,6 +42,22 @@ export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }
     this.itens = Object.keys(dict);
+    this.last = this.itens.length;
+  }
+
+  setValue(value: string): void {
+    if (value) {
+      for (const item of this.itens) {
+        if (item === value) {
+          this.control.setValue(value);
+          return;
+        }
+      }
+      this.itens.push(value);
+      this.filteredItens.next(this.itens.slice());
+      this.control.setValue(value);
+      this.last = this.itens.length;
+    }
   }
 
   ngOnDestroy(): void {
@@ -88,6 +105,7 @@ export class SelectComponent implements OnInit, AfterViewInit, OnDestroy {
     const filtered = this.itens.filter(unit => this.indexOf(unit, search));
     if (search.length > 2 && filtered.indexOf(search) === -1) {
       filtered.push(search);
+      this.itens[this.last] = search;
     }
     this.filteredItens.next(
       filtered

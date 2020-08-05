@@ -27,7 +27,7 @@ export class MathValueModule {
         }
       },
       tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
+        //inlineMath: [['$', '$'], ['\\(', '\\)']]
       },
       svg: {
         fontCache: 'global'

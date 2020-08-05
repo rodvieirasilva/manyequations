@@ -9,6 +9,7 @@ import { Equation } from '../equation.model';
 import { MathValue } from '../../math-value/math-value';
 import { MathValueType } from 'src/app/math-value/mathe-value-type.enum';
 import { ListComponent as VarListComponent } from '../../variable/list/list.component';
+import { MathValueService } from 'src/app/math-value/math-value.service';
 
 
 export class MyErrorStateMatcher implements ErrorStateMatcher {
@@ -40,7 +41,8 @@ export class FormComponent implements OnInit, AfterViewInit {
     private route: ActivatedRoute,
     private formBuilder: FormBuilder,
     private service: EquationService,
-    private authService: AuthService
+    private authService: AuthService,
+    private mathValueService: MathValueService
   ) {
     this.form = this.formBuilder.group({
       name: [null, Validators.required],
@@ -124,5 +126,9 @@ export class FormComponent implements OnInit, AfterViewInit {
 
   cancel(): void {
     this.router.navigate(['equation', this.id + '#' + this.name.value]);
+  }
+
+  onTabChanged(event): void {
+    this.mathValueService.typeset(undefined, undefined);
   }
 }
