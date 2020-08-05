@@ -127,8 +127,7 @@ export class FormComponent implements OnInit, AfterViewInit, OnDestroy, AfterCon
   fillForm(): void {
     this.action = this.data.action;
     this.variable = this.data.variable;
-    if (!this.variable) {
-      this.variable = new Variable();
+    if (!this.variable.id) {
       this.variable.name = 'example';
       this.variable.mathValue = new MathValue(MathValueType.stex, '$$e$$', undefined);
     }

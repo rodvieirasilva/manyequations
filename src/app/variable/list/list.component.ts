@@ -23,6 +23,9 @@ export class ListComponent implements OnInit {
   }
 
   openDialog(action: string, variable: Variable): void {
+    if (!variable) {
+      variable = new Variable();
+    }
     variable.siblings = [];
     for (const v of this.dataSource || []) {
       if (v !== variable) {

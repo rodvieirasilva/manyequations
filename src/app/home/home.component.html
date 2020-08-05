@@ -4,14 +4,18 @@
   <ais-search-box></ais-search-box>
   <ais-hits>
     <ng-template let-hits="hits">
-      <mat-card class="equation-card" *ngFor="let hit of hits">
-        <mat-card-header>
-          <mat-card-title><a [routerLink]="['/equation', hit.id + '#' + hit.name]">{{hit.name}}</a></mat-card-title>
-        </mat-card-header>
-        <div class="app-math-value-card" [appMathValue]="hit.mathValue.text"></div>
-        <mat-card-content [innerHTML]="hit.description">
-        </mat-card-content>
-      </mat-card>
+      <div fxLayout>
+        <div *ngFor="let hit of hits" class="ais-Hits-item">
+          <mat-card class="equation-card">
+            <mat-card-header>
+              <mat-card-title><a [routerLink]="['/equation', hit.id + '#' + hit.name]">{{hit.name}}</a></mat-card-title>
+            </mat-card-header>
+            <div class="app-math-value-card" [appMathValue]="hit.mathValue.text"></div>
+            <mat-card-content [innerHTML]="hit.description">
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
     </ng-template>
   </ais-hits>
   <!-- <ais-pagination></ais-pagination> -->

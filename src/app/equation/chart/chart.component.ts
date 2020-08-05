@@ -29,8 +29,8 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
   public lineChartOptions: any = {
     responsive: true,
     scales: {
-      yAxes: [{}],
-      xAxes: [{}],
+      yAxes: [],
+      xAxes: [],
     },
     plugins: {
       datalabels: {
@@ -162,6 +162,30 @@ export class ChartComponent implements OnInit, AfterViewInit, OnDestroy {
         this.ticksValue.setValue(30);
         return;
       }
+
+      this.lineChartOptions = {
+        responsive: true,
+        scales: {
+          yAxes: [{
+            scaleLabel: {
+              display: true,
+              labelString: y.name + ' - ' + y.defaultUnit,
+            }
+          }],
+          xAxes: [{
+            scaleLabel: {
+              display: true,
+              labelString: x.name + ' - ' + x.defaultUnit,
+            }
+          }],
+        },
+        plugins: {
+          datalabels: {
+            anchor: 'end',
+            align: 'end',
+          }
+        }
+      };
       const labels = this.looseLabelMethod.labels(this.startValue.value, this.endValue.value, this.ticksValue.value);
       const dataSet = y.plot(
         (idV) => this.form.get(idV).value,
