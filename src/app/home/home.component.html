@@ -4,7 +4,7 @@
   <ais-search-box></ais-search-box>
   <ais-hits>
     <ng-template let-hits="hits">
-      <div fxLayout>
+      <div fxLayout="row wrap" fxLayoutGap="16px grid">
         <div *ngFor="let hit of hits" class="ais-Hits-item">
           <mat-card class="equation-card">
             <mat-card-header>

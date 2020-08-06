@@ -1,13 +1,24 @@
 .equation-card {
-  max-width: 400px;
+  max-width: 360px;
   max-height: 450px;
   overflow: hidden;
   text-overflow: ellipsis;
   -o-text-overflow: ellipsis;
 }
 
+@media only screen and (max-width: 450px) {
+  .equation-card  {
+    max-width: 260px;
+  }
+}
+
+@media only screen and (max-width: 320px) {
+  .equation-card  {
+    max-width: 200px;
+  }
+}
+
 .equation-card mat-card-content {
-  max-height: 300px;
   overflow: hidden;
   text-overflow: ellipsis;
   -o-text-overflow: ellipsis;
@@ -63,7 +74,6 @@ form.ais-SearchBox-form::after {
   font-size: 1.5vw;
   overflow: auto;
   max-width: 100%;
-  max-height: 96px;
 }
 
 @media screen and (max-width: 600px) {
