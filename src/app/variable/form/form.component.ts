@@ -129,7 +129,7 @@ export class FormComponent implements OnInit, AfterViewInit, OnDestroy, AfterCon
     this.variable = this.data.variable;
     if (!this.variable.id) {
       this.variable.name = 'example';
-      this.variable.mathValue = new MathValue(MathValueType.stex, '$$e$$', undefined);
+      this.variable.mathValue = new MathValue(MathValueType.stex, '$$e$$');
     }
     this.name.setValue(this.variable.name);
     this.id.setValue(this.variable.id || this.normalizeId(this.name.value));

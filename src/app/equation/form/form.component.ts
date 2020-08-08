@@ -74,7 +74,7 @@ export class FormComponent implements OnInit, AfterViewInit {
   async getById(id: string) {
     if (this.authService.isLoggedIn) {
       let eq = new Equation();
-      eq.mathValue = new MathValue(MathValueType.stex, '$$x = {-b \\pm \\sqrt{b^2-4ac} \\over 2a}$$', undefined);
+      eq.mathValue = new MathValue(MathValueType.stex, '$$x = {-b \\pm \\sqrt{b^2-4ac} \\over 2a}$$');
       if (id) {
         id = id.split('#')[0];
         eq = await this.service.getById(id);

@@ -1,6 +1,6 @@
 <mat-tab-group #tabGroup (selectedTabChange)="onTabChanged($event);" *ngIf="viewSource">
   <mat-tab label="Math">
-    <div class="app-math-value" [appMathValue]="stex"></div>
+    <div class="app-math-value-{{size}}" [appMathValue]="stex"></div>
     <mat-codemirror class="mathValue" name="mathValue" [options]="{ theme: 'material', mode: 'stex', readOnly: true }"
       placeholder="MathValue" [ngModel]="stex">
     </mat-codemirror>
@@ -8,4 +8,4 @@
   <!-- <mat-tab label="Source Code">
   </mat-tab> -->
 </mat-tab-group>
-<div class="app-math-value" [appMathValue]="stex" *ngIf="!viewSource"></div>
+<div class="app-math-value-{{size}}" [appMathValue]="stex" *ngIf="!viewSource"></div>

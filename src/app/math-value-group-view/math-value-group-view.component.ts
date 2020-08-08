@@ -12,6 +12,7 @@ export class MathValueGroupViewComponent implements OnInit {
   autoFocus = false;
   @Input() viewSource = true;
   @Input() mathValue: MathValue;
+  @Input() size = 'big';
   @ViewChild(MatTabGroup) tabGroup;
 
   get stex(): string {

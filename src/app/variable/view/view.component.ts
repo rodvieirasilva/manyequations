@@ -13,8 +13,6 @@ export class ViewComponent implements OnInit, AfterViewInit {
 
   @Input() variable: Variable;
   @Input() equation: Equation;
-
-  @ViewChild('mathValue') mathValue: ElementRef;
   @ViewChild('description') description: ElementRef;
 
   siblingVariables: Array<Variable> = [];
@@ -40,7 +38,6 @@ export class ViewComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.mathValue.nativeElement.innerHTML = this.variable.mathValue.rendered;
     this.description.nativeElement.innerHTML = this.variable.description;
   }
 

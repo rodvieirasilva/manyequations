@@ -55,7 +55,7 @@ export class Equation {
   fromFirestore(data: any): Equation {
     this.id = data.id;
     this.name = data.name;
-    this.mathValue = new MathValue(data.mathValue?.type, data.mathValue?.text, data.mathValue?.rendered);
+    this.mathValue = new MathValue(data.mathValue?.type, data.mathValue?.text);
     this.description = data.description;
     this.createAt = data.createAt;
     this.updateAt = data.updateAt;
@@ -64,7 +64,7 @@ export class Equation {
       const variable = new Variable();
       variable.name = v.name;
       variable.id = v.id;
-      variable.mathValue = new MathValue(v.mathValue?.type, v.mathValue?.text, v.mathValue?.rendered);
+      variable.mathValue = new MathValue(v.mathValue?.type, v.mathValue?.text);
       variable.toCalc = v.toCalc;
       variable.description = v.description;
       variable.startDefaultValue = v.startDefaultValue;

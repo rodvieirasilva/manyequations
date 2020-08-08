@@ -1,7 +1,7 @@
 <mat-expansion-panel hideToggle>
   <mat-expansion-panel-header class="right-aligned-header">
     <mat-panel-title class="ellipsis">
-      <div #mathValue class="mathValue"></div>
+      <app-math-value-group-view [viewSource]="false" [mathValue]="variable.mathValue" size="small"></app-math-value-group-view>
       <p class="ellipsis">: {{variable.name}} - {{variable.defaultUnit}}</p>
     </mat-panel-title>
     <mat-panel-description class="ellipsis">

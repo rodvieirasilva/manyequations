@@ -114,14 +114,10 @@ export class MathValueGroupComponent extends MatFormFieldControl<MathValue> impl
   }
 
   onChange(text): void {
-    let rendered;
     if (this.appMathValueElement?.nativeElement) {
       const mjx = this.appMathValueElement.nativeElement.getElementsByTagName('mjx-container')[0];
-      if (mjx) {
-        rendered = mjx.innerHTML;
-      }
     }
-    this.mathValue = new MathValue(this.indexToVal(this.tabGroup.selectedIndex), text, rendered || this.mathValue?.rendered);
+    this.mathValue = new MathValue(this.indexToVal(this.tabGroup.selectedIndex), text);
     if (this.fnOnChange) {
       this.fnOnChange(this.mathValue);
     }
