@@ -8,7 +8,7 @@
         <div *ngFor="let hit of hits" class="ais-Hits-item">
           <mat-card class="equation-card">
             <mat-card-header>
-              <mat-card-title><a [routerLink]="['/equation', hit.id + '#' + hit.name]">{{hit.name}}</a></mat-card-title>
+              <mat-card-title><a [routerLink]="['/equation', hit.objectID + '#' + hit.name]">{{hit.name}}</a></mat-card-title>
             </mat-card-header>
             <div class="app-math-value-card" [appMathValue]="hit.mathValue.text"></div>
             <mat-card-content [innerHTML]="hit.description">
