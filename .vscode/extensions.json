@@ -2,7 +2,6 @@
     "recommendations": [
       "GregorBiswanger.json2ts",
       "stringham.move-ts",
-      "joelday.docthis",
       "wallabyjs.quokka-vscode",
       "visualstudioexptteam.vscodeintellicode",
       "ms-vscode.vscode-typescript-tslint-plugin",
@@ -31,4 +30,3 @@
       "knisterpeter.vscode-commitizen"
     ]
   }
-  
