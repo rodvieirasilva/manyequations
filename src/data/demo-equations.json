@@ -406,5 +406,233 @@
         "quantity": "length"
       }
     ]
+  },
+  {
+    "id": "displacement-uniform-motion",
+    "name": "Uniform Motion Displacement",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$s = s_0 + v \\cdot \\Delta t$$"
+    },
+    "description": "<!-- lang:en --><p>Calculates the final position <code>s</code> of an object moving at constant velocity <code>v</code> from initial position <code>s₀</code> over time <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Função horária do deslocamento (MRU): calcula a posição final <code>s</code> de um corpo com velocidade constante <code>v</code> a partir de <code>s₀</code> no intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Función horaria de posición (MRU): calcula la posición final <code>s</code> de un cuerpo con velocidad constante <code>v</code> desde <code>s₀</code> en el intervalo <code>Δt</code>.</p><!-- /lang -->",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "s",
+        "name": "Final Position",
+        "mathValue": { "type": "stex", "text": "s" },
+        "toCalc": "s0 + (v * dt)",
+        "description": "<!-- lang:en --><p>Position of the object at the end of interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição final do objeto ao término do intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición final del objeto al término del intervalo <code>Δt</code>.</p><!-- /lang -->",
+        "defaultValue": 40,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "s0",
+        "name": "Initial Position",
+        "mathValue": { "type": "stex", "text": "s_0" },
+        "toCalc": "s - (v * dt)",
+        "description": "<!-- lang:en --><p>Starting position at <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição inicial em <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición inicial en <code>t = 0</code>.</p><!-- /lang -->",
+        "defaultValue": 0,
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "v",
+        "name": "Constant Velocity",
+        "mathValue": { "type": "stex", "text": "v" },
+        "toCalc": "(s - s0) / dt",
+        "description": "<!-- lang:en --><p>Constant velocity along the path.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade escalar constante durante o movimento.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad constante durante el movimiento.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "dt",
+        "name": "Time Interval",
+        "mathValue": { "type": "stex", "text": "\\Delta t" },
+        "toCalc": "(s - s0) / v",
+        "description": "<!-- lang:en --><p>Elapsed duration of motion.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Intervalo de tempo decorrido.</p><!-- /lang -->\n<!-- lang:es --><p>Intervalo de tiempo transcurrido.</p><!-- /lang -->",
+        "defaultValue": 4,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 20,
+        "defaultAxis": "X",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      }
+    ]
+  },
+  {
+    "id": "average-velocity",
+    "name": "Average Velocity",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\overline{v} = \\frac{\\Delta d}{\\Delta t}$$"
+    },
+    "description": "<!-- lang:en --><p>Computes average velocity <code>v̄</code> as the ratio of total displacement <code>Δd</code> to elapsed time <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a velocidade média <code>v̄</code> pela razão entre a variação da distância <code>Δd</code> e o intervalo de tempo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula la velocidad media <code>v̄</code> como la razón entre el desplazamiento <code>Δd</code> y el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "v",
+        "name": "Average Velocity",
+        "mathValue": { "type": "stex", "text": "\\overline{v}" },
+        "toCalc": "dd / dt",
+        "description": "<!-- lang:en --><p>Mean rate of change of position over time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Taxa média de variação da posição no tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Tasa media de cambio de la posición respecto al tiempo.</p><!-- /lang -->",
+        "defaultValue": 20,
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "dd",
+        "name": "Distance Change",
+        "mathValue": { "type": "stex", "text": "\\Delta d" },
+        "toCalc": "v * dt",
+        "description": "<!-- lang:en --><p>Net distance traveled (<code>d_final - d_initial</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Variação da distância percorrida (<code>d_final - d_inicial</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Cambio en la distancia recorrida (<code>d_final - d_inicial</code>).</p><!-- /lang -->",
+        "defaultValue": 100,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "dt",
+        "name": "Time Interval",
+        "mathValue": { "type": "stex", "text": "\\Delta t" },
+        "toCalc": "dd / v",
+        "description": "<!-- lang:en --><p>Duration of the trip (<code>t_final - t_initial</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Intervalo de tempo (<code>t_final - t_inicial</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Intervalo de tiempo (<code>t_final - t_inicial</code>).</p><!-- /lang -->",
+        "defaultValue": 5,
+        "startDefaultValue": 1,
+        "endDefaultValue": 60,
+        "ticksDefaultValue": 20,
+        "defaultAxis": "X",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      }
+    ]
+  },
+  {
+    "id": "average-acceleration",
+    "name": "Average Acceleration",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\overline{a} = \\frac{\\Delta v}{\\Delta t}$$"
+    },
+    "description": "<!-- lang:en --><p>Computes average acceleration <code>ā</code> from the change in velocity <code>Δv</code> over time interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a aceleração média <code>ā</code> a partir da variação de velocidade <code>Δv</code> no intervalo de tempo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula la aceleración media <code>ā</code> a partir del cambio de velocidad <code>Δv</code> en el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "a",
+        "name": "Average Acceleration",
+        "mathValue": { "type": "stex", "text": "\\overline{a}" },
+        "toCalc": "dv / dt",
+        "description": "<!-- lang:en --><p>Rate at which velocity changes over time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Taxa de variação da velocidade ao longo do tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Tasa de cambio de la velocidad a lo largo del tiempo.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "dv",
+        "name": "Velocity Change",
+        "mathValue": { "type": "stex", "text": "\\Delta v" },
+        "toCalc": "a * dt",
+        "description": "<!-- lang:en --><p>Difference between final and initial velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Diferença entre a velocidade final e a velocidade inicial.</p><!-- /lang -->\n<!-- lang:es --><p>Diferencia entre la velocidad final y la velocidad inicial.</p><!-- /lang -->",
+        "defaultValue": 40,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "dt",
+        "name": "Time Interval",
+        "mathValue": { "type": "stex", "text": "\\Delta t" },
+        "toCalc": "dv / a",
+        "description": "<!-- lang:en --><p>Time elapsed during the change in velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Tempo decorrido durante a variação de velocidade.</p><!-- /lang -->\n<!-- lang:es --><p>Tiempo transcurrido durante el cambio de velocidad.</p><!-- /lang -->",
+        "defaultValue": 4,
+        "startDefaultValue": 1,
+        "endDefaultValue": 60,
+        "ticksDefaultValue": 20,
+        "defaultAxis": "X",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      }
+    ]
+  },
+  {
+    "id": "wave-function",
+    "name": "Sinusoidal Wave Function",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$y(x,t) = A \\sin(kx + kvt)$$"
+    },
+    "description": "<!-- lang:en --><p>Models a traveling sinusoidal wave with amplitude <code>A</code>, wave number <code>k</code>, position <code>x</code>, propagation speed <code>v</code>, and time <code>t</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Descreve uma onda senoidal progressiva com amplitude <code>A</code>, número de onda <code>k</code>, posição <code>x</code>, velocidade de propagação <code>v</code> e tempo <code>t</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Modela una onda sinusoidal viajera con amplitud <code>A</code>, número de onda <code>k</code>, posición <code>x</code>, velocidad de propagación <code>v</code> y tiempo <code>t</code>.</p><!-- /lang -->",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "y",
+        "name": "Wave Displacement",
+        "mathValue": { "type": "stex", "text": "y(x,t)" },
+        "toCalc": "A * Math.sin(k * x + k * v * t)",
+        "description": "<!-- lang:en --><p>Transverse displacement at position <code>x</code> and time <code>t</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Deslocamento transversal na posição <code>x</code> e instante <code>t</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Desplazamiento transversal en la posición <code>x</code> e instante <code>t</code>.</p><!-- /lang -->",
+        "defaultValue": 0,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "A",
+        "name": "Amplitude",
+        "mathValue": { "type": "stex", "text": "A" },
+        "toCalc": "y / Math.sin(k * x + k * v * t)",
+        "description": "<!-- lang:en --><p>Peak displacement from equilibrium.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Amplitude máxima da onda em relação ao equilíbrio.</p><!-- /lang -->\n<!-- lang:es --><p>Amplitud máxima de la onda respecto al equilibrio.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "k",
+        "name": "Wave Number",
+        "mathValue": { "type": "stex", "text": "k" },
+        "toCalc": "",
+        "description": "<!-- lang:en --><p>Spatial angular frequency (<code>2π / λ</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Número de onda angular (<code>2π / λ</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Número de onda angular (<code>2π / λ</code>).</p><!-- /lang -->",
+        "defaultValue": 1,
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      },
+      {
+        "id": "x",
+        "name": "Position",
+        "mathValue": { "type": "stex", "text": "x" },
+        "toCalc": "",
+        "description": "<!-- lang:en --><p>Spatial coordinate along the wave propagation axis.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coordenada espacial ao longo do eixo de propagação.</p><!-- /lang -->\n<!-- lang:es --><p>Coordenada espacial a lo largo del eje de propagación.</p><!-- /lang -->",
+        "defaultValue": 0,
+        "startDefaultValue": 0,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 25,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "v",
+        "name": "Wave Speed",
+        "mathValue": { "type": "stex", "text": "v" },
+        "toCalc": "",
+        "description": "<!-- lang:en --><p>Propagation speed of the wave.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade de propagação da onda.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad de propagación de la onda.</p><!-- /lang -->",
+        "defaultValue": 1,
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "t",
+        "name": "Time",
+        "mathValue": { "type": "stex", "text": "t" },
+        "toCalc": "",
+        "description": "<!-- lang:en --><p>Elapsed time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Instante de tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Instante de tiempo.</p><!-- /lang -->",
+        "defaultValue": 0,
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      }
+    ]
   }
 ]
