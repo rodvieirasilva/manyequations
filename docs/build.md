@@ -8,7 +8,7 @@ This document describes how to build, version, regenerate assets/demos, and depl
 
 - [`mise`](https://mise.jdx.dev/) (pins Node.js 24 via `mise.toml`)
 - `ffmpeg` (only required when regenerating `docs/demo.gif`)
-- Firebase CLI (`firebase login`) for manual deploys
+- `firebase`, `gcloud`, and `gh` CLIs (for `mise run sync:secrets`)
 
 Install dependencies:
 
@@ -98,23 +98,28 @@ Review `docs/demo.gif` and commit it in your PR.
 
 ---
 
-## 6. Deploying
+## 6. Indexing Demo Equations
 
-### Preview Channel (Safe Staging)
-
-```bash
-mise run build
-firebase hosting:channel:deploy v2-preview --expires 7d
-```
-
-### Production (Local)
+Each built-in equation lives in its own file under `src/data/demo-equations/<id>.json`. After adding or editing an equation JSON file, regenerate `src/data/demo-equations.json`:
 
 ```bash
-mise run deploy
+mise run index-demo
 ```
 
-This runs all quality checks, verifies zero `data-testid`s in `dist/`, and deploys Firebase Hosting + Firestore rules & indexes (`scripts/deploy.sh`).
+---
 
-### Production (GitHub Actions)
+## 7. Syncing GitHub Secrets & Deploying (GitHub Actions)
 
-Pushes to `master` trigger `.github/workflows/deploy.yml`, which builds with `VITE_FIREBASE_*` GitHub Secrets, verifies `check-no-testids.sh`, and deploys to Firebase Hosting (`live`).
+Production deploys run exclusively via GitHub Actions (`.github/workflows/deploy.yml`) on pushes to `master` (not locally).
+
+### Syncing Secrets (`mise run sync:secrets`)
+
+To sync the 6 `VITE_FIREBASE_*` Web App config secrets and `FIREBASE_SERVICE_ACCOUNT_MANYEQUATIONS` from Firebase/GCP into GitHub Actions Secrets:
+
+```bash
+mise run sync:secrets
+```
+
+### Triggering Deployment
+
+Push to `master` or trigger manually via `gh workflow run deploy.yml`. The workflow builds with `VITE_FIREBASE_*` GitHub Secrets, verifies `scripts/check-no-testids.sh`, and deploys to Firebase Hosting (`live`).

@@ -14,7 +14,9 @@ Live app: [https://manyequations.web.app](https://manyequations.web.app)
 
 ## Features (v2.0)
 
-- **Instant Fuzzy Search**: Client-side search across equation titles, descriptions, formulas, and variables powered by `fuse.js` + TanStack Query caching.
+- **Instant Fuzzy Search & Tags**: Client-side search across equation titles, `#tags`, descriptions, formulas, and variables powered by `fuse.js` + TanStack Query caching.
+- **Multi-Language (`EN`, `PT-BR`, `ES`)**: Auto-detects browser locale with a header/mobile switcher, localized UI, toasts, 62 physical quantities & 63 SI units, and per-equation/variable `<!-- lang:code -->` descriptions.
+- **Friendly URL Slugs**: Auto-calculated kebab-case shareable IDs when creating or forking equations (customizable).
 - **Safe Math Evaluation**: Sandboxed formula evaluation with `mathjs` (backward-compatible with legacy `Math.*` expressions, zero `eval()`).
 - **Interactive Charting**: Plot any variable against another with Chart.js v4, nice tick intervals, and Light/Dark adaptive themes.
 - **Authoring, Editing & Forking**: TipTap rich-text editor, live KaTeX preview, SI unit/quantity catalog, and live formula syntax validation.
@@ -61,12 +63,14 @@ Live app: [https://manyequations.web.app](https://manyequations.web.app)
 | Task                | Command                  | Description                                                                          |
 | ------------------- | ------------------------ | ------------------------------------------------------------------------------------ |
 | Dev server          | `mise run dev`           | Start Vite dev server                                                                |
+| Full verify         | `mise run verify`        | Format, `check`, and Playwright E2E tests (including WCAG 2.1 AA)                    |
 | Quality gate        | `mise run check`         | Lint, Prettier, Typecheck, Knip, `jscpd`, >=80% Coverage, Build, `data-testid` check |
+| Index demo data     | `mise run index-demo`    | Combine `src/data/demo-equations/*.json` into `src/data/demo-equations.json`         |
+| Sync GH secrets     | `mise run sync:secrets`  | Sync Firebase SDK & deploy service account to GitHub Secrets                         |
 | Unit & Integration  | `mise run test:coverage` | Run Vitest with V8 coverage (>= 80% threshold)                                       |
 | E2E tests           | `mise run test:e2e`      | Run Playwright E2E suite against demo mode                                           |
 | Regenerate favicons | `mise run gen:favicons`  | Generate all favicons, OG image & manifest from `assets/logo.svg`                    |
 | Regenerate GIF      | `mise run gen:gif`       | Record Playwright walkthrough and encode `docs/demo.gif`                             |
-| Deploy              | `mise run deploy`        | Run all checks and deploy to Firebase Hosting & Firestore rules                      |
 
 ---
 
