@@ -189,6 +189,14 @@ test.describe('ManyEquations v2 E2E', () => {
       ),
     ).toBe(true);
 
+    // Share dropdown fits inside mobile viewport (390px)
+    await page.getByTestId('share-menu-trigger').click();
+    const mobileShareBox = await page.getByTestId('share-menu-dropdown').boundingBox();
+    expect(mobileShareBox).not.toBeNull();
+    expect(mobileShareBox!.x).toBeGreaterThanOrEqual(0);
+    expect(mobileShareBox!.x + mobileShareBox!.width).toBeLessThanOrEqual(390);
+    await page.getByTestId('share-menu-trigger').click();
+
     await page.getByTestId('tab-chart').click();
     await expect(page.getByTestId('equation-chart')).toBeVisible();
     expect(
@@ -214,6 +222,14 @@ test.describe('ManyEquations v2 E2E', () => {
         () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
       ),
     ).toBe(true);
+
+    // Share dropdown fits inside tablet viewport (768px)
+    await page.getByTestId('share-menu-trigger').click();
+    const tabletShareBox = await page.getByTestId('share-menu-dropdown').boundingBox();
+    expect(tabletShareBox).not.toBeNull();
+    expect(tabletShareBox!.x).toBeGreaterThanOrEqual(0);
+    expect(tabletShareBox!.x + tabletShareBox!.width).toBeLessThanOrEqual(768);
+    await page.getByTestId('copy-link-btn').click();
   });
 
   test('passes WCAG 2.1 AA accessibility checks in light and dark modes', async ({ page }) => {

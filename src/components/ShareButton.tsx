@@ -13,21 +13,33 @@ export function ShareButton({ equation }: ShareButtonProps) {
   const { t } = useLocale();
   const { showToast } = useToast();
   const [open, setOpen] = useState(false);
+  const [alignRight, setAlignRight] = useState(true);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onOutside = (e: MouseEvent) => {
+    const onOutside = (e: Event) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
-    window.addEventListener('mousedown', onOutside);
-    return () => window.removeEventListener('mousedown', onOutside);
+    window.addEventListener('pointerdown', onOutside);
+    return () => window.removeEventListener('pointerdown', onOutside);
   }, []);
 
   const copyText = async (text: string) => {
-    await navigator.clipboard.writeText(text);
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
     setCopied(true);
     showToast(t.toastCopiedToClipboard, 'success');
     window.setTimeout(() => setCopied(false), 2000);
@@ -64,11 +76,24 @@ export function ShareButton({ equation }: ShareButtonProps) {
     setOpen(false);
   };
 
+  const toggleOpen = () => {
+    setOpen((prev) => {
+      const next = !prev;
+      if (next && menuRef.current) {
+        const rect = menuRef.current.getBoundingClientRect();
+        const fitsLeft = rect.left + 224 <= window.innerWidth - 16;
+        const fitsRight = rect.right >= 240;
+        setAlignRight(!fitsLeft && fitsRight);
+      }
+      return next;
+    });
+  };
+
   return (
     <div className="relative" ref={menuRef}>
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={toggleOpen}
         aria-expanded={open}
         aria-haspopup="menu"
         data-testid="share-menu-trigger"
@@ -81,7 +106,8 @@ export function ShareButton({ equation }: ShareButtonProps) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+          data-testid="share-menu-dropdown"
+          className={`absolute ${alignRight ? 'right-0' : 'left-0'} z-30 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg dark:border-slate-800 dark:bg-slate-900`}
         >
           <button
             type="button"
