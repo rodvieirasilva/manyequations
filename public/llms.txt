@@ -1,0 +1,26 @@
+# Many Equations
+
+> Study, create, compute, plot, and share mathematical and scientific equations.
+
+## Overview
+Many Equations is an open web catalog of interactive mathematical and scientific formulas.
+Every equation contains:
+- A LaTeX (`stex`) or HTML representation (`mathValue`)
+- A human-readable description
+- A list of variables (`variables[]`), each with:
+  - `id`: symbol identifier used in expressions
+  - `name`: display name
+  - `toCalc`: safe `mathjs`-compatible expression solving for that variable
+  - `defaultValue`, `defaultUnit`, `quantity`, `defaultAxis`
+
+## URL Patterns for AI Agents & Deep Linking
+- Search equations: `/?q=<search-term>`
+- View equation: `/equations/<equationId>`
+- Pre-fill variable values for calculation: `/equations/<equationId>?<varId>=<number>`
+  Example: `/equations/quadratic-formula?a=1&b=-3&c=2`
+- Create new equation (requires auth): `/equations/new`
+- Edit or fork equation (requires auth): `/equations/<equationId>/edit?fork=true`
+
+## Machine-Readable Data
+- Every equation page embeds a `<script type="application/ld+json">` block using `schema.org/MathSolver` + `schema.org/CreativeWork`.
+- Users and agents can also export any equation directly from the page's Share/Export menu as **Markdown** or **JSON**.

@@ -1,0 +1,41 @@
+import { createFileRoute, Navigate, useNavigate } from '@tanstack/react-router';
+import { useAuth } from '@/hooks/useAuth';
+import { useCreateEquation } from '@/hooks/useEquations';
+import { EquationForm } from '@/components/EquationForm';
+import { useToast } from '@/components/Toast';
+import type { EquationInput } from '@/types/equation';
+
+export const Route = createFileRoute('/equations/new')({
+  component: NewEquationPage,
+});
+
+function NewEquationPage() {
+  const { user, isLoggedIn, loading } = useAuth();
+  const navigate = useNavigate();
+  const { showToast } = useToast();
+  const createMutation = useCreateEquation();
+
+  if (loading) {
+    return <div className="py-12 text-center text-sm text-slate-500">Loading...</div>;
+  }
+
+  if (!isLoggedIn || !user) {
+    return <Navigate to="/auth/sign-in" search={{ redirect: '/equations/new' }} />;
+  }
+
+  const handleSubmit = async (data: EquationInput) => {
+    const created = await createMutation.mutateAsync(data);
+    showToast('Equation created!', 'success');
+    void navigate({ to: '/equations/$equationId', params: { equationId: created.id } });
+  };
+
+  return (
+    <EquationForm
+      mode="create"
+      authorUid={user.uid}
+      isSubmitting={createMutation.isPending}
+      onSubmit={handleSubmit}
+      onCancel={() => void navigate({ to: '/' })}
+    />
+  );
+}

@@ -1,0 +1,14 @@
+{
+  "threshold": 5,
+  "reporters": ["console"],
+  "path": ["src"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "src/routeTree.gen.ts",
+    "src/data/**",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
+}

@@ -1,0 +1,83 @@
+[tools]
+node = "24"
+
+[tasks.dev]
+description = "Start Vite development server"
+run = "npm run dev"
+
+[tasks.build]
+description = "Build production bundle (strips data-testid)"
+run = "npm run build"
+
+[tasks.lint]
+description = "Run ESLint with zero warnings"
+run = "npm run lint"
+
+[tasks.format]
+description = "Format codebase with Prettier"
+run = "npm run format"
+
+[tasks."format:check"]
+description = "Check formatting with Prettier"
+run = "npm run format:check"
+
+[tasks.typecheck]
+description = "Run TypeScript compiler check"
+run = "npm run typecheck"
+
+[tasks.knip]
+description = "Detect unused files, dependencies, and exports"
+run = "npm run knip"
+
+[tasks.dupcheck]
+description = "Detect duplicated code with jscpd"
+run = "npm run dupcheck"
+
+[tasks.test]
+description = "Run unit and integration tests"
+run = "npm run test"
+
+[tasks."test:coverage"]
+description = "Run tests with 80% coverage threshold"
+run = "npm run test:coverage"
+
+[tasks."test:e2e"]
+description = "Run Playwright E2E tests"
+run = "npm run test:e2e"
+
+[tasks."gen:favicons"]
+description = "Regenerate favicons and OG image from assets/logo.svg"
+run = "node scripts/generate-favicons.mjs"
+
+[tasks."gen:gif"]
+description = "Record Playwright walkthrough and generate docs/demo.gif"
+run = "./scripts/generate-gif.sh"
+
+[tasks.check]
+description = "Run all quality, lint, dead-code, duplicate, and coverage checks"
+run = """
+npm run lint
+npm run format:check
+npm run typecheck
+npm run knip
+npm run dupcheck
+npm run test:coverage
+npm run build
+./scripts/check-no-testids.sh
+"""
+
+[tasks.verify]
+description = "Format, run all quality/coverage/build checks, and run E2E tests"
+run = """
+mise run format
+mise run check
+mise run test:e2e
+"""
+
+[tasks.seed]
+description = "Seed starter equations into Firestore (idempotent)"
+run = "node scripts/seed-firestore.mjs"
+
+[tasks.deploy]
+description = "Build and deploy to Firebase Hosting and Firestore rules"
+run = "./scripts/deploy.sh"

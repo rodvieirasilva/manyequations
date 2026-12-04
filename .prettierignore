@@ -1,0 +1,11 @@
+dist
+coverage
+node_modules
+package-lock.json
+playwright-report
+test-results
+.firebase
+.tanstack
+src/routeTree.gen.ts
+src/data/si-units.json
+public/manifest.webmanifest

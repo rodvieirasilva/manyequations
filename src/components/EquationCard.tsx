@@ -1,0 +1,47 @@
+import { Link } from '@tanstack/react-router';
+import { ArrowRight, SlidersHorizontal } from 'lucide-react';
+import type { Equation } from '@/types/equation';
+import { stripHtml } from '@/lib/sanitize';
+import { MathDisplay } from './MathDisplay';
+
+interface EquationCardProps {
+  equation: Equation;
+}
+
+export function EquationCard({ equation }: EquationCardProps) {
+  const summary = stripHtml(equation.description);
+
+  return (
+    <Link
+      to="/equations/$equationId"
+      params={{ equationId: equation.id }}
+      data-testid={`equation-card-${equation.id}`}
+      className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-indigo-500/60"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <h2 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-400">
+            {equation.name}
+          </h2>
+          <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-500 mt-1" />
+        </div>
+
+        <div className="my-4 flex min-h-16 items-center justify-center rounded-xl bg-slate-50 px-3 py-2 text-slate-900 dark:bg-slate-950/70 dark:text-slate-100">
+          <MathDisplay value={equation.mathValue} />
+        </div>
+
+        {summary && (
+          <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{summary}</p>
+        )}
+      </div>
+
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <span className="inline-flex items-center gap-1.5">
+          <SlidersHorizontal className="h-3.5 w-3.5" />
+          {equation.variables.length} {equation.variables.length === 1 ? 'variable' : 'variables'}
+        </span>
+        <span className="font-medium text-indigo-600 dark:text-indigo-400">Compute & Plot</span>
+      </div>
+    </Link>
+  );
+}

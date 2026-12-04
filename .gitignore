@@ -1,49 +1,25 @@
-# See http://help.github.com/ignore-files/ for more about ignoring files.
-
-# compiled output
-/dist
-/tmp
-/out-tsc
-# Only exists if Bazel was run
-/bazel-out
-
-# dependencies
+# Dependencies
 /node_modules
 
-# profiling files
-chrome-profiler-events*.json
-speed-measure-plugin*.json
-
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# IDE - VSCode
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.history/*
-
-# misc
-/.sass-cache
-/connect.lock
+# Build & test outputs
+/dist
 /coverage
-/libpeerconnection.log
-npm-debug.log
-yarn-error.log
-testem.log
-/typings
+/playwright-report
+/test-results
+/e2e/videos
+/.tanstack
+/.firebase
+tsconfig.tsbuildinfo
 
-# System Files
+# Env & credential files
+.env
+.env.local
+.env.*.local
+.algolia
+
+# Generated TanStack Router tree
+/src/routeTree.gen.ts
+
+# Misc
 .DS_Store
-Thumbs.db
-src/environments/environment.prod.ts
-src/environments/environment.ts
-.firebase/
+*.log

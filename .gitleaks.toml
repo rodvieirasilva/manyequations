@@ -1,0 +1,12 @@
+title = "ManyEquations Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore example env, demo fixtures, and lockfiles"
+paths = [
+  '''^\.env\.example$''',
+  '''^src/data/demo-equations\.json$''',
+  '''^package-lock\.json$'''
+]

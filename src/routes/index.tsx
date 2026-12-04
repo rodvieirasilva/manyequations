@@ -1,0 +1,206 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import Fuse from 'fuse.js';
+import { PlusCircle, Search, Sparkles, X } from 'lucide-react';
+import { useEquationsList } from '@/hooks/useEquations';
+import { useAuth } from '@/hooks/useAuth';
+import { stripHtml } from '@/lib/sanitize';
+import { EquationCard } from '@/components/EquationCard';
+import type { Equation } from '@/types/equation';
+
+const EMPTY_EQUATIONS: Equation[] = [];
+
+interface HomeSearch {
+  q?: string;
+}
+
+export const Route = createFileRoute('/')({
+  validateSearch: (search: Record<string, unknown>): HomeSearch => ({
+    q: typeof search.q === 'string' ? search.q : undefined,
+  }),
+  component: HomePage,
+});
+
+function HomePage() {
+  const { q = '' } = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  const { user, isLoggedIn } = useAuth();
+  const { data: equationsData, isLoading, isError } = useEquationsList();
+  const equations = equationsData ?? EMPTY_EQUATIONS;
+  const [onlyMine, setOnlyMine] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        (e.key === '/' && document.activeElement?.tagName !== 'INPUT') ||
+        ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const scopedEquations = useMemo(() => {
+    if (!onlyMine || !user?.uid) return equations;
+    return equations.filter((eq) => eq.author_uid === user.uid);
+  }, [equations, onlyMine, user]);
+
+  const fuse = useMemo(() => {
+    const searchable = scopedEquations.map((eq) => ({
+      eq,
+      name: eq.name,
+      description: stripHtml(eq.description),
+      formula: eq.mathValue.text,
+      variables: eq.variables.map((v) => `${v.id} ${v.name}`).join(' '),
+    }));
+    return new Fuse(searchable, {
+      keys: [
+        { name: 'name', weight: 0.45 },
+        { name: 'variables', weight: 0.25 },
+        { name: 'description', weight: 0.2 },
+        { name: 'formula', weight: 0.1 },
+      ],
+      threshold: 0.35,
+      ignoreLocation: true,
+    });
+  }, [scopedEquations]);
+
+  const filteredEquations = useMemo(() => {
+    const query = q.trim();
+    if (!query) return scopedEquations;
+    return fuse.search(query).map((r) => r.item.eq);
+  }, [q, scopedEquations, fuse]);
+
+  const setSearchQuery = (nextQ: string) => {
+    void navigate({
+      search: nextQ ? { q: nextQ } : {},
+      replace: true,
+    });
+  };
+
+  return (
+    <div className="space-y-8">
+      <section className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-indigo-50 via-white to-blue-50 p-6 sm:p-10 dark:border-slate-800 dark:from-slate-900 dark:via-slate-950 dark:to-indigo-950/30">
+        <div className="mx-auto max-w-2xl text-center">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white/80 px-3 py-1 text-xs font-medium text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/60 dark:text-indigo-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            Interactive Equations & Plotting
+          </div>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+            Study, compute, and share equations
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-400">
+            Search formulas by name, variable, or topic—calculate values and plot curves instantly.
+          </p>
+
+          <div className="mt-6 relative">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={q}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search equations (press / or Ctrl+K)..."
+              aria-label="Search equations"
+              data-testid="home-search-input"
+              className="w-full rounded-2xl border border-slate-300 bg-white py-3.5 pl-12 pr-12 text-base text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            />
+            {q && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                data-testid="home-search-clear"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-slate-600 dark:text-slate-400" data-testid="equations-count">
+          Showing{' '}
+          <span className="font-semibold text-slate-900 dark:text-white">
+            {filteredEquations.length}
+          </span>{' '}
+          {filteredEquations.length === 1 ? 'equation' : 'equations'}
+        </p>
+
+        {isLoggedIn && (
+          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+            <button
+              type="button"
+              onClick={() => setOnlyMine(false)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                !onlyMine
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              All Equations
+            </button>
+            <button
+              type="button"
+              onClick={() => setOnlyMine(true)}
+              data-testid="filter-my-equations"
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                onlyMine
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              My Equations
+            </button>
+          </div>
+        )}
+      </div>
+
+      {isLoading ? (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <div
+              key={idx}
+              className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+            />
+          ))}
+        </div>
+      ) : isError ? (
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+          Failed to load equations. Check your Firebase configuration or network connection.
+        </div>
+      ) : filteredEquations.length === 0 ? (
+        <div
+          data-testid="empty-equations"
+          className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-12 text-center dark:border-slate-700 dark:bg-slate-900/40"
+        >
+          <p className="text-base font-medium text-slate-900 dark:text-white">
+            No matching equations found
+          </p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Try clearing your search or create a new equation.
+          </p>
+          <Link
+            to="/equations/new"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+          >
+            <PlusCircle className="h-4 w-4" />
+            New Equation
+          </Link>
+        </div>
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-testid="equations-grid">
+          {filteredEquations.map((eq) => (
+            <EquationCard key={eq.id} equation={eq} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

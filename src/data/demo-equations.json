@@ -1,0 +1,313 @@
+[
+  {
+    "id": "quadratic-formula",
+    "name": "Quadratic Formula",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
+    },
+    "description": "<p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "x",
+        "name": "Root (positive branch)",
+        "mathValue": { "type": "stex", "text": "x" },
+        "toCalc": "(-b + Math.sqrt(b*b - 4*a*c)) / (2*a)",
+        "description": "<p>The principal root computed using the positive discriminant branch.</p>",
+        "defaultValue": 2,
+        "defaultAxis": "Y",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      },
+      {
+        "id": "a",
+        "name": "Quadratic Coefficient",
+        "mathValue": { "type": "stex", "text": "a" },
+        "toCalc": "-(b*x + c) / (x*x)",
+        "description": "<p>Leading coefficient of <code>x²</code>.</p>",
+        "defaultValue": 1,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      },
+      {
+        "id": "b",
+        "name": "Linear Coefficient",
+        "mathValue": { "type": "stex", "text": "b" },
+        "toCalc": "-(a*x*x + c) / x",
+        "description": "<p>Coefficient of <code>x</code>.</p>",
+        "defaultValue": -3,
+        "startDefaultValue": -10,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      },
+      {
+        "id": "c",
+        "name": "Constant Term",
+        "mathValue": { "type": "stex", "text": "c" },
+        "toCalc": "-(a*x*x + b*x)",
+        "description": "<p>Constant y-intercept term.</p>",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      }
+    ]
+  },
+  {
+    "id": "kinetic-energy",
+    "name": "Kinetic Energy",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$E_k = \\frac{1}{2} m v^2$$"
+    },
+    "description": "<p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "Ek",
+        "name": "Kinetic Energy",
+        "mathValue": { "type": "stex", "text": "E_k" },
+        "toCalc": "0.5 * m * v * v",
+        "description": "<p>Energy possessed due to motion.</p>",
+        "defaultValue": 50,
+        "defaultAxis": "Y",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "m",
+        "name": "Mass",
+        "mathValue": { "type": "stex", "text": "m" },
+        "toCalc": "(2 * Ek) / (v * v)",
+        "description": "<p>Inertial mass of the object.</p>",
+        "defaultValue": 4,
+        "startDefaultValue": 1,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "",
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "v",
+        "name": "Velocity",
+        "mathValue": { "type": "stex", "text": "v" },
+        "toCalc": "Math.sqrt((2 * Ek) / m)",
+        "description": "<p>Speed of the object.</p>",
+        "defaultValue": 5,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      }
+    ]
+  },
+  {
+    "id": "ohms-law",
+    "name": "Ohm's Law",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$V = I \\cdot R$$"
+    },
+    "description": "<p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p>",
+    "author_uid": "other-user",
+    "variables": [
+      {
+        "id": "V",
+        "name": "Voltage",
+        "mathValue": { "type": "stex", "text": "V" },
+        "toCalc": "I * R",
+        "description": "<p>Electric potential difference across the conductor.</p>",
+        "defaultValue": 12,
+        "defaultAxis": "Y",
+        "defaultUnit": "volt (V)",
+        "quantity": "electric potential difference, electromotive force"
+      },
+      {
+        "id": "I",
+        "name": "Current",
+        "mathValue": { "type": "stex", "text": "I" },
+        "toCalc": "V / R",
+        "description": "<p>Electric current flowing through the circuit.</p>",
+        "defaultValue": 2,
+        "startDefaultValue": 0,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "ampere (A)",
+        "quantity": "electric current"
+      },
+      {
+        "id": "R",
+        "name": "Resistance",
+        "mathValue": { "type": "stex", "text": "R" },
+        "toCalc": "V / I",
+        "description": "<p>Electrical resistance.</p>",
+        "defaultValue": 6,
+        "defaultAxis": "",
+        "defaultUnit": "ohm (Ω)",
+        "quantity": "electric resistance"
+      }
+    ]
+  },
+  {
+    "id": "compound-interest",
+    "name": "Compound Interest",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$"
+    },
+    "description": "<p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "A",
+        "name": "Final Amount",
+        "mathValue": { "type": "stex", "text": "A" },
+        "toCalc": "P * Math.pow(1 + r / n, n * t)",
+        "description": "<p>Total accumulated value after <code>t</code> years.</p>",
+        "defaultValue": 1647,
+        "defaultAxis": "Y"
+      },
+      {
+        "id": "P",
+        "name": "Principal",
+        "mathValue": { "type": "stex", "text": "P" },
+        "toCalc": "A / Math.pow(1 + r / n, n * t)",
+        "defaultValue": 1000
+      },
+      {
+        "id": "r",
+        "name": "Annual Rate",
+        "mathValue": { "type": "stex", "text": "r" },
+        "toCalc": "n * (Math.pow(A / P, 1 / (n * t)) - 1)",
+        "defaultValue": 0.05
+      },
+      {
+        "id": "n",
+        "name": "Compounds / Year",
+        "mathValue": { "type": "stex", "text": "n" },
+        "toCalc": "12",
+        "defaultValue": 12
+      },
+      {
+        "id": "t",
+        "name": "Time (Years)",
+        "mathValue": { "type": "stex", "text": "t" },
+        "toCalc": "Math.log(A / P) / (n * Math.log(1 + r / n))",
+        "defaultValue": 10,
+        "startDefaultValue": 1,
+        "endDefaultValue": 30,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X"
+      }
+    ]
+  },
+  {
+    "id": "ideal-gas-law",
+    "name": "Ideal Gas Law",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$P V = n R T$$"
+    },
+    "description": "<p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P",
+        "name": "Pressure",
+        "mathValue": { "type": "stex", "text": "P" },
+        "toCalc": "(n * 8.314462618 * T) / V",
+        "defaultValue": 101325,
+        "defaultAxis": "Y",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "V",
+        "name": "Volume",
+        "mathValue": { "type": "stex", "text": "V" },
+        "toCalc": "(n * 8.314462618 * T) / P",
+        "defaultValue": 0.024465,
+        "startDefaultValue": 0.01,
+        "endDefaultValue": 0.1,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
+      },
+      {
+        "id": "n",
+        "name": "Amount of Substance",
+        "mathValue": { "type": "stex", "text": "n" },
+        "toCalc": "(P * V) / (8.314462618 * T)",
+        "defaultValue": 1,
+        "defaultUnit": "mole (mol)",
+        "quantity": "amount of substance"
+      },
+      {
+        "id": "T",
+        "name": "Temperature",
+        "mathValue": { "type": "stex", "text": "T" },
+        "toCalc": "(P * V) / (n * 8.314462618)",
+        "defaultValue": 298.15,
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      }
+    ]
+  },
+  {
+    "id": "newtons-second-law",
+    "name": "Newton's Second Law",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$F = m \\cdot a$$"
+    },
+    "description": "<p>Force equals mass times acceleration.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "F",
+        "name": "Force",
+        "mathValue": { "type": "stex", "text": "F" },
+        "toCalc": "m * a",
+        "defaultValue": 20,
+        "defaultAxis": "Y",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "m",
+        "name": "Mass",
+        "mathValue": { "type": "stex", "text": "m" },
+        "toCalc": "F / a",
+        "defaultValue": 2,
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "a",
+        "name": "Acceleration",
+        "mathValue": { "type": "stex", "text": "a" },
+        "toCalc": "F / m",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      }
+    ]
+  }
+]

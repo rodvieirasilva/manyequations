@@ -1,0 +1,29 @@
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { EquationCard } from './EquationCard';
+import type { Equation } from '@/types/equation';
+
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({ children, ...props }: { children: React.ReactNode; to: string }) => (
+    <a href={props.to}>{children}</a>
+  ),
+}));
+
+describe('EquationCard', () => {
+  it('renders equation title, formula, and singular/plural variable count', () => {
+    const eq1: Equation = {
+      id: 'e1',
+      name: 'Single Var',
+      mathValue: { type: 'stex', text: 'x = 1' },
+      description: '<p>Test</p>',
+      author_uid: 'u1',
+      variables: [{ id: 'x', name: 'X', mathValue: { type: 'stex', text: 'x' }, toCalc: '1' }],
+    };
+    const { rerender } = render(<EquationCard equation={eq1} />);
+    expect(screen.getByText('Single Var')).toBeInTheDocument();
+    expect(screen.getByText('1 variable')).toBeInTheDocument();
+
+    rerender(<EquationCard equation={{ ...eq1, description: '', variables: [] }} />);
+    expect(screen.getByText('0 variables')).toBeInTheDocument();
+  });
+});
