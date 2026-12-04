@@ -11,15 +11,7 @@ import {
   type DocumentData,
 } from 'firebase/firestore';
 import demoEquationsRaw from '@/data/demo-equations.json';
-import type {
-  Axis,
-  Equation,
-  EquationInput,
-  Locale,
-  LocalizedTextMap,
-  MathValueType,
-  Variable,
-} from '@/types/equation';
+import type { Axis, Equation, EquationInput, MathValueType, Variable } from '@/types/equation';
 import { db, isFirebaseConfigured } from './firebase';
 
 const COLLECTION_NAME = 'equations';
@@ -69,18 +61,6 @@ function normalizeVariable(raw: unknown): Variable {
   };
 }
 
-function normalizeDescriptions(raw: unknown): LocalizedTextMap | undefined {
-  if (!raw || typeof raw !== 'object') return undefined;
-  const out: LocalizedTextMap = {};
-  for (const loc of ['en', 'pt-BR', 'es'] as Locale[]) {
-    const val = (raw as Record<string, unknown>)[loc];
-    if (typeof val === 'string' && val.trim()) {
-      out[loc] = val;
-    }
-  }
-  return Object.keys(out).length > 0 ? out : undefined;
-}
-
 export function fromFirestore(id: string, data: DocumentData): Equation {
   const variables = Array.isArray(data.variables) ? data.variables.map(normalizeVariable) : [];
   return {
@@ -88,7 +68,6 @@ export function fromFirestore(id: string, data: DocumentData): Equation {
     name: typeof data.name === 'string' ? data.name : 'Untitled Equation',
     mathValue: normalizeMathValue(data.mathValue),
     description: typeof data.description === 'string' ? data.description : '',
-    descriptions: normalizeDescriptions(data.descriptions),
     author_uid: typeof data.author_uid === 'string' ? data.author_uid : '',
     createAt: (data.createAt as Equation['createAt']) ?? null,
     updateAt: (data.updateAt as Equation['updateAt']) ?? null,
@@ -104,7 +83,6 @@ export function toFirestore(input: EquationInput): Record<string, unknown> {
       text: input.mathValue.text,
     },
     description: input.description,
-    descriptions: input.descriptions,
     author_uid: input.author_uid,
     variables: input.variables.map((v) =>
       stripUndefined({

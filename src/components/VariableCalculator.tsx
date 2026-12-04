@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Calculator, ChevronDown } from 'lucide-react';
 import type { Variable } from '@/types/equation';
 import { evaluateFormula } from '@/lib/math-eval';
+import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { sanitizeHtml } from '@/lib/sanitize';
 import { MathDisplay } from './MathDisplay';
 
@@ -18,6 +19,7 @@ export function VariableCalculator({
   initialValues = {},
   defaultExpanded = false,
 }: VariableCalculatorProps) {
+  const { locale } = useLocale();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [values, setValues] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
@@ -45,10 +47,10 @@ export function VariableCalculator({
     return evaluateFormula(variable.toCalc, scope);
   })();
 
-  const cleanDesc = useMemo(
-    () => (variable.description ? sanitizeHtml(variable.description) : ''),
-    [variable.description],
-  );
+  const cleanDesc = useMemo(() => {
+    const resolved = resolveLocalizedText(variable.description, locale);
+    return resolved ? sanitizeHtml(resolved) : '';
+  }, [variable.description, locale]);
 
   return (
     <div

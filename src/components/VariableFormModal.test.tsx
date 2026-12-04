@@ -18,6 +18,9 @@ describe('VariableFormModal', () => {
     expect(screen.getByTestId('var-save-btn')).toBeDisabled();
     expect(screen.getByText(/Value expected/i)).toBeInTheDocument();
 
+    await user.click(screen.getByTestId('var-desc-lang-pt-BR'));
+    expect(screen.getByTestId('var-desc-lang-pt-BR')).toHaveAttribute('aria-pressed', 'true');
+
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(onClose).toHaveBeenCalledTimes(1);
 

@@ -22,6 +22,8 @@ describe('equations converters and demo store', () => {
           name: 'Alpha',
           mathValue: { type: 'stex', text: 'a' },
           toCalc: 'b + 1',
+          description:
+            '<!-- lang:en --><p>Alpha</p><!-- /lang --><!-- lang:pt-BR --><p>Alfa</p><!-- /lang -->',
           defaultAxis: 'X',
           defaultValue: 5,
         },
@@ -36,6 +38,7 @@ describe('equations converters and demo store', () => {
     expect(eq.id).toBe('abc');
     expect(eq.variables).toHaveLength(2);
     expect(eq.variables[0].defaultAxis).toBe('X');
+    expect(eq.variables[0].description).toContain('<!-- lang:pt-BR -->');
     expect(eq.variables[1].defaultAxis).toBe('');
     expect(eq.variables[1].mathValue).toEqual({ type: 'stex', text: '' });
 

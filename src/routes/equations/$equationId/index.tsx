@@ -80,9 +80,7 @@ function EquationDetailPage() {
   }
 
   const isOwner = Boolean(isLoggedIn && user?.uid && user.uid === equation.author_uid);
-  const cleanDescription = sanitizeHtml(
-    resolveLocalizedText(equation.description, equation.descriptions, locale),
-  );
+  const cleanDescription = sanitizeHtml(resolveLocalizedText(equation.description, locale));
 
   const handleDelete = async () => {
     await deleteMutation.mutateAsync(equation.id);

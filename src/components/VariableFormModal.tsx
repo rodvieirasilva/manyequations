@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import type { Axis, MathValueType, Variable } from '@/types/equation';
 import { validateFormulaSyntax } from '@/lib/math-eval';
 import { MathDisplay } from './MathDisplay';
-import { RichTextEditor } from './RichTextEditor';
+import { MultiLangDescriptionField } from './MultiLangDescriptionField';
 import { UnitSelect } from './UnitSelect';
 
 interface VariableFormModalProps {
@@ -220,12 +220,12 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
             </label>
           </div>
 
-          <div>
-            <span className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-              Description
-            </span>
-            <RichTextEditor value={description} onChange={setDescription} />
-          </div>
+          <MultiLangDescriptionField
+            label="Description (Multi-language)"
+            value={description}
+            onChange={setDescription}
+            testIdPrefix="var-desc-lang"
+          />
 
           <div className="flex justify-end gap-2 pt-2">
             <button

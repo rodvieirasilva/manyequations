@@ -33,7 +33,6 @@ export interface Equation {
   name: string;
   mathValue: MathValue;
   description: string;
-  descriptions?: LocalizedTextMap;
   author_uid: string;
   createAt?: Timestamp | Date | string | null;
   updateAt?: Timestamp | Date | string | null;

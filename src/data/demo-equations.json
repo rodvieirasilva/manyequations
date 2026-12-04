@@ -6,12 +6,7 @@
       "type": "stex",
       "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
     },
-    "description": "<p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p>",
-    "descriptions": {
-      "en": "<p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p>",
-      "pt-BR": "<p>Resolve qualquer equação do segundo grau na forma <code>ax² + bx + c = 0</code> com <code>a ≠ 0</code>.</p>",
-      "es": "<p>Resuelve cualquier ecuación cuadrática de la forma <code>ax² + bx + c = 0</code> donde <code>a ≠ 0</code>.</p>"
-    },
+    "description": "<!-- lang:en --><p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Resolve qualquer equação do segundo grau na forma <code>ax² + bx + c = 0</code> com <code>a ≠ 0</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Resuelve cualquier ecuación cuadrática de la forma <code>ax² + bx + c = 0</code> donde <code>a ≠ 0</code>.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
       {
@@ -19,7 +14,7 @@
         "name": "Root (positive branch)",
         "mathValue": { "type": "stex", "text": "x" },
         "toCalc": "(-b + Math.sqrt(b*b - 4*a*c)) / (2*a)",
-        "description": "<p>The principal root computed using the positive discriminant branch.</p>",
+        "description": "<!-- lang:en --><p>The principal root computed using the positive discriminant branch.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>A raiz principal calculada usando o ramo positivo do discriminante.</p><!-- /lang -->\n<!-- lang:es --><p>La raíz principal calculada usando la rama positiva del discriminante.</p><!-- /lang -->",
         "defaultValue": 2,
         "defaultAxis": "Y",
         "defaultUnit": "dimensionless",
@@ -30,7 +25,7 @@
         "name": "Quadratic Coefficient",
         "mathValue": { "type": "stex", "text": "a" },
         "toCalc": "-(b*x + c) / (x*x)",
-        "description": "<p>Leading coefficient of <code>x²</code>.</p>",
+        "description": "<!-- lang:en --><p>Leading coefficient of <code>x²</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coeficiente líder de <code>x²</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Coeficiente principal de <code>x²</code>.</p><!-- /lang -->",
         "defaultValue": 1,
         "startDefaultValue": 1,
         "endDefaultValue": 10,
@@ -44,7 +39,7 @@
         "name": "Linear Coefficient",
         "mathValue": { "type": "stex", "text": "b" },
         "toCalc": "-(a*x*x + c) / x",
-        "description": "<p>Coefficient of <code>x</code>.</p>",
+        "description": "<!-- lang:en --><p>Coefficient of <code>x</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coeficiente de <code>x</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Coeficiente de <code>x</code>.</p><!-- /lang -->",
         "defaultValue": -3,
         "startDefaultValue": -10,
         "endDefaultValue": 10,
@@ -58,7 +53,7 @@
         "name": "Constant Term",
         "mathValue": { "type": "stex", "text": "c" },
         "toCalc": "-(a*x*x + b*x)",
-        "description": "<p>Constant y-intercept term.</p>",
+        "description": "<!-- lang:en --><p>Constant y-intercept term.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Termo constante (intercepto em y).</p><!-- /lang -->\n<!-- lang:es --><p>Término constante (intersección con y).</p><!-- /lang -->",
         "defaultValue": 2,
         "defaultAxis": "",
         "defaultUnit": "dimensionless",
@@ -73,12 +68,7 @@
       "type": "stex",
       "text": "$$E_k = \\frac{1}{2} m v^2$$"
     },
-    "description": "<p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p>",
-    "descriptions": {
-      "en": "<p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p>",
-      "pt-BR": "<p>Energia cinética clássica de um corpo rígido de massa <strong>m</strong> movendo-se à velocidade <strong>v</strong>.</p>",
-      "es": "<p>Energía cinética clásica de un cuerpo rígido con masa <strong>m</strong> moviéndose a velocidad <strong>v</strong>.</p>"
-    },
+    "description": "<!-- lang:en --><p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Energia cinética clássica de um corpo rígido de massa <strong>m</strong> movendo-se à velocidade <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:es --><p>Energía cinética clásica de un cuerpo rígido con masa <strong>m</strong> moviéndose a velocidad <strong>v</strong>.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
       {

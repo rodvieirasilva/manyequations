@@ -11,9 +11,7 @@ interface EquationCardProps {
 
 export function EquationCard({ equation }: EquationCardProps) {
   const { locale, t } = useLocale();
-  const summary = stripHtml(
-    resolveLocalizedText(equation.description, equation.descriptions, locale),
-  );
+  const summary = stripHtml(resolveLocalizedText(equation.description, locale));
 
   return (
     <Link
