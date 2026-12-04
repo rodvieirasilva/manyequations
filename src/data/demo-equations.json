@@ -7,6 +7,11 @@
       "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
     },
     "description": "<p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p>",
+    "descriptions": {
+      "en": "<p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p>",
+      "pt-BR": "<p>Resolve qualquer equação do segundo grau na forma <code>ax² + bx + c = 0</code> com <code>a ≠ 0</code>.</p>",
+      "es": "<p>Resuelve cualquier ecuación cuadrática de la forma <code>ax² + bx + c = 0</code> donde <code>a ≠ 0</code>.</p>"
+    },
     "author_uid": "demo-user",
     "variables": [
       {
@@ -69,6 +74,11 @@
       "text": "$$E_k = \\frac{1}{2} m v^2$$"
     },
     "description": "<p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p>",
+    "descriptions": {
+      "en": "<p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p>",
+      "pt-BR": "<p>Energia cinética clássica de um corpo rígido de massa <strong>m</strong> movendo-se à velocidade <strong>v</strong>.</p>",
+      "es": "<p>Energía cinética clásica de un cuerpo rígido con masa <strong>m</strong> moviéndose a velocidad <strong>v</strong>.</p>"
+    },
     "author_uid": "demo-user",
     "variables": [
       {

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { SUPPORTED_LOCALES, useLocale } from '@/lib/i18n';
 import { useTheme } from '@/hooks/useTheme';
 import {
   APP_VERSION,
@@ -23,6 +24,7 @@ import {
 
 export function Layout({ children }: { children: ReactNode }) {
   const { user, isLoggedIn, signOut } = useAuth();
+  const { locale, setLocale, t } = useLocale();
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -69,7 +71,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 to="/"
                 className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
               >
-                Explore
+                {t.navExplore}
               </Link>
               <Link
                 to="/equations/new"
@@ -77,12 +79,33 @@ export function Layout({ children }: { children: ReactNode }) {
                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/50"
               >
                 <PlusCircle className="h-4 w-4" />
-                New Equation
+                {t.navNew}
               </Link>
             </nav>
           </div>
 
           <div className="hidden md:flex items-center gap-2">
+            <div
+              role="group"
+              aria-label="Language"
+              className="inline-flex rounded-lg border border-slate-200 p-0.5 dark:border-slate-800"
+            >
+              {SUPPORTED_LOCALES.map((loc) => (
+                <button
+                  key={loc.code}
+                  type="button"
+                  onClick={() => setLocale(loc.code)}
+                  data-testid={`locale-${loc.code}`}
+                  className={`rounded-md px-2 py-1 text-xs font-medium transition ${
+                    locale === loc.code
+                      ? 'bg-indigo-600 text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  }`}
+                >
+                  {loc.label}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={toggleTheme}
@@ -146,7 +169,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white shadow-xs hover:bg-indigo-500"
               >
                 <LogIn className="h-4 w-4" />
-                Sign In
+                {t.navSignIn}
               </Link>
             )}
           </div>

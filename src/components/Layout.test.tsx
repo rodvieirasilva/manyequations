@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AuthProvider, useAuth } from '@/hooks/useAuth';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { Layout } from './Layout';
 
@@ -26,14 +27,16 @@ describe('Layout', () => {
   it('renders navbar, footer version, theme toggle, user menu, and mobile drawer', async () => {
     const user = userEvent.setup();
     render(
-      <ThemeProvider>
-        <AuthProvider>
-          <Layout>
-            <div>Main Content</div>
-            <SignInHelper />
-          </Layout>
-        </AuthProvider>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <Layout>
+              <div>Main Content</div>
+              <SignInHelper />
+            </Layout>
+          </AuthProvider>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     expect(screen.getByText('Main Content')).toBeInTheDocument();

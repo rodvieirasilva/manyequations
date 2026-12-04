@@ -4,6 +4,7 @@ import Fuse from 'fuse.js';
 import { PlusCircle, Search, Sparkles, X } from 'lucide-react';
 import { useEquationsList } from '@/hooks/useEquations';
 import { useAuth } from '@/hooks/useAuth';
+import { useLocale } from '@/lib/i18n';
 import { stripHtml } from '@/lib/sanitize';
 import { EquationCard } from '@/components/EquationCard';
 import type { Equation } from '@/types/equation';
@@ -25,6 +26,7 @@ function HomePage() {
   const { q = '' } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const { user, isLoggedIn } = useAuth();
+  const { t } = useLocale();
   const { data: equationsData, isLoading, isError } = useEquationsList();
   const equations = equationsData ?? EMPTY_EQUATIONS;
   const [onlyMine, setOnlyMine] = useState(false);
@@ -88,13 +90,13 @@ function HomePage() {
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white/80 px-3 py-1 text-xs font-medium text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/60 dark:text-indigo-300">
             <Sparkles className="h-3.5 w-3.5" />
-            Interactive Equations & Plotting
+            {t.heroBadge}
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Study, compute, and share equations
+            {t.heroTitle}
           </h1>
           <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-400">
-            Search formulas by name, variable, or topic—calculate values and plot curves instantly.
+            {t.heroSubtitle}
           </p>
 
           <div className="mt-6 relative">
@@ -104,7 +106,7 @@ function HomePage() {
               type="search"
               value={q}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search equations (press / or Ctrl+K)..."
+              placeholder={t.searchPlaceholder}
               aria-label="Search equations"
               data-testid="home-search-input"
               className="w-full rounded-2xl border border-slate-300 bg-white py-3.5 pl-12 pr-12 text-base text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
@@ -121,16 +123,29 @@ function HomePage() {
               </button>
             )}
           </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {['Quadratic', 'Kinetic', 'Ohm', 'Gas', 'Pythagorean'].map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => setSearchQuery(chip)}
+                className="rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-xs font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:text-indigo-400"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-slate-600 dark:text-slate-400" data-testid="equations-count">
-          Showing{' '}
+          {t.showing}{' '}
           <span className="font-semibold text-slate-900 dark:text-white">
             {filteredEquations.length}
           </span>{' '}
-          {filteredEquations.length === 1 ? 'equation' : 'equations'}
+          {filteredEquations.length === 1 ? t.equationSingular : t.equationPlural}
         </p>
 
         {isLoggedIn && (
@@ -144,7 +159,7 @@ function HomePage() {
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
-              All Equations
+              {t.allEquations}
             </button>
             <button
               type="button"
@@ -156,7 +171,7 @@ function HomePage() {
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
-              My Equations
+              {t.myEquations}
             </button>
           </div>
         )}

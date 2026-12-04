@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { EquationCard } from './EquationCard';
 import type { Equation } from '@/types/equation';
 
@@ -19,11 +20,19 @@ describe('EquationCard', () => {
       author_uid: 'u1',
       variables: [{ id: 'x', name: 'X', mathValue: { type: 'stex', text: 'x' }, toCalc: '1' }],
     };
-    const { rerender } = render(<EquationCard equation={eq1} />);
+    const { rerender } = render(
+      <LocaleProvider>
+        <EquationCard equation={eq1} />
+      </LocaleProvider>,
+    );
     expect(screen.getByText('Single Var')).toBeInTheDocument();
     expect(screen.getByText('1 variable')).toBeInTheDocument();
 
-    rerender(<EquationCard equation={{ ...eq1, description: '', variables: [] }} />);
+    rerender(
+      <LocaleProvider>
+        <EquationCard equation={{ ...eq1, description: '', variables: [] }} />
+      </LocaleProvider>,
+    );
     expect(screen.getByText('0 variables')).toBeInTheDocument();
   });
 });

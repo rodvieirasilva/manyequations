@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 import { AuthProvider } from '@/hooks/useAuth';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { ToastProvider } from '@/components/Toast';
 import { Layout } from '@/components/Layout';
@@ -37,15 +38,17 @@ function NotFoundView() {
 export const Route = createRootRoute({
   component: () => (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <AuthProvider>
-          <ToastProvider>
-            <Layout>
-              <Outlet />
-            </Layout>
-          </ToastProvider>
-        </AuthProvider>
-      </ThemeProvider>
+      <LocaleProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <ToastProvider>
+              <Layout>
+                <Outlet />
+              </Layout>
+            </ToastProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </LocaleProvider>
     </QueryClientProvider>
   ),
   notFoundComponent: NotFoundView,

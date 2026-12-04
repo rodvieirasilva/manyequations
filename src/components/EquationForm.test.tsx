@@ -31,6 +31,9 @@ describe('EquationForm', () => {
     await user.type(screen.getByTestId('var-tocalc-input'), 'Math.PI * r * r');
     await user.click(screen.getByTestId('var-save-btn'));
 
+    await user.click(screen.getByTestId('desc-lang-pt-BR'));
+    expect(screen.getByTestId('desc-lang-pt-BR')).toHaveAttribute('aria-pressed', 'true');
+
     await user.click(screen.getByTestId('eq-submit-btn'));
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -88,6 +91,9 @@ describe('EquationForm', () => {
       />,
     );
     expect(screen.queryByTestId('eq-id-input')).toBeNull();
+    await user.click(screen.getByTestId('desc-lang-pt-BR'));
+    expect(screen.getByTestId('desc-lang-pt-BR')).toHaveAttribute('aria-pressed', 'true');
+
     await user.click(screen.getByTestId('eq-submit-btn'));
     expect(await screen.findByRole('alert')).toHaveTextContent('Network fail');
   });

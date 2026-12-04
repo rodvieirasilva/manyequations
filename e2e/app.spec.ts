@@ -246,4 +246,29 @@ test.describe('ManyEquations v2 E2E', () => {
     await page.goto('/auth/sign-in');
     await assertAccessible();
   });
+
+  test('switches between EN, PT-BR, and ES locales for UI and equation descriptions', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Study');
+
+    await page.getByTestId('locale-pt-BR').click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Estude');
+    await expect(page.getByTestId('nav-new-equation')).toContainText('Nova Equação');
+
+    await page.getByTestId('locale-es').click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Estudia');
+    await expect(page.getByTestId('nav-new-equation')).toContainText('Nueva Ecuación');
+
+    await page.goto('/equations/quadratic-formula');
+    await page.getByTestId('tab-description').click();
+    await expect(page.locator('body')).toContainText('Resuelve cualquier');
+
+    await page.getByTestId('locale-pt-BR').click();
+    await expect(page.locator('body')).toContainText('Resolve qualquer');
+
+    await page.getByTestId('locale-en').click();
+    await expect(page.locator('body')).toContainText('Solves any quadratic');
+  });
 });

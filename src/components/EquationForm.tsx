@@ -1,6 +1,13 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Save, Trash2 } from 'lucide-react';
-import type { EquationInput, MathValueType, Variable } from '@/types/equation';
+import type {
+  EquationInput,
+  Locale,
+  LocalizedTextMap,
+  MathValueType,
+  Variable,
+} from '@/types/equation';
+import { SUPPORTED_LOCALES } from '@/lib/i18n';
 import { isValidSlug, toSlug } from '@/lib/slugify';
 import { MathDisplay } from './MathDisplay';
 import { RichTextEditor } from './RichTextEditor';
@@ -35,7 +42,11 @@ export function EquationForm({
   const [mathText, setMathText] = useState(
     initial?.mathValue?.text ?? '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$',
   );
-  const [description, setDescription] = useState(initial?.description ?? '');
+  const [descriptions, setDescriptions] = useState<LocalizedTextMap>(() => ({
+    ...(initial?.descriptions ?? {}),
+    ...(initial?.description && !initial?.descriptions?.en ? { en: initial.description } : {}),
+  }));
+  const [descLocale, setDescLocale] = useState<Locale>('en');
   const [variables, setVariables] = useState<Variable[]>(initial?.variables ?? []);
 
   const [editingVarIdx, setEditingVarIdx] = useState<number | null>(null);
@@ -77,11 +88,14 @@ export function EquationForm({
     if (idError) return;
     setSubmitError('');
     try {
+      const primaryDesc =
+        descriptions.en?.trim() || descriptions['pt-BR']?.trim() || descriptions.es?.trim() || '';
       await onSubmit(
         {
           name: name.trim(),
           mathValue: { type: mathType, text: mathText },
-          description,
+          description: primaryDesc,
+          descriptions,
           author_uid: authorUid,
           variables,
         },
@@ -178,8 +192,36 @@ export function EquationForm({
           </div>
 
           <div>
-            <span className="mb-1.5 block text-sm font-medium">Description</span>
-            <RichTextEditor value={description} onChange={setDescription} testId="eq-desc-editor" />
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm font-medium">Description (Multi-language)</span>
+              <div className="inline-flex rounded-lg border border-slate-200 p-0.5 dark:border-slate-700">
+                {SUPPORTED_LOCALES.map((loc) => {
+                  const hasContent = Boolean(descriptions[loc.code]?.trim());
+                  return (
+                    <button
+                      key={loc.code}
+                      type="button"
+                      onClick={() => setDescLocale(loc.code)}
+                      aria-pressed={descLocale === loc.code}
+                      data-testid={`desc-lang-${loc.code}`}
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition ${
+                        descLocale === loc.code
+                          ? 'bg-indigo-600 text-white'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                      }`}
+                    >
+                      {loc.label}
+                      {hasContent && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <RichTextEditor
+              value={descriptions[descLocale] ?? ''}
+              onChange={(html) => setDescriptions((prev) => ({ ...prev, [descLocale]: html }))}
+              testId="eq-desc-editor"
+            />
           </div>
         </div>
 

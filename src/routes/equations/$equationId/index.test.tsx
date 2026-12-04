@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from '@/hooks/useAuth';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { ToastProvider } from '@/components/Toast';
 
@@ -49,14 +50,16 @@ describe('Equation Detail Page', () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={qc}>
-        <ThemeProvider>
-          <AuthProvider>
-            <ToastProvider>
-              <SignInTrigger />
-              <DetailComp />
-            </ToastProvider>
-          </AuthProvider>
-        </ThemeProvider>
+        <LocaleProvider>
+          <ThemeProvider>
+            <AuthProvider>
+              <ToastProvider>
+                <SignInTrigger />
+                <DetailComp />
+              </ToastProvider>
+            </AuthProvider>
+          </ThemeProvider>
+        </LocaleProvider>
       </QueryClientProvider>,
     );
 

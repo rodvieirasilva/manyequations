@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { ArrowRight, SlidersHorizontal } from 'lucide-react';
 import type { Equation } from '@/types/equation';
 import { stripHtml } from '@/lib/sanitize';
+import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { MathDisplay } from './MathDisplay';
 
 interface EquationCardProps {
@@ -9,7 +10,10 @@ interface EquationCardProps {
 }
 
 export function EquationCard({ equation }: EquationCardProps) {
-  const summary = stripHtml(equation.description);
+  const { locale, t } = useLocale();
+  const summary = stripHtml(
+    resolveLocalizedText(equation.description, equation.descriptions, locale),
+  );
 
   return (
     <Link
@@ -40,7 +44,7 @@ export function EquationCard({ equation }: EquationCardProps) {
           <SlidersHorizontal className="h-3.5 w-3.5" />
           {equation.variables.length} {equation.variables.length === 1 ? 'variable' : 'variables'}
         </span>
-        <span className="font-medium text-indigo-600 dark:text-indigo-400">Compute & Plot</span>
+        <span className="font-medium text-indigo-600 dark:text-indigo-400">{t.computeAndPlot}</span>
       </div>
     </Link>
   );

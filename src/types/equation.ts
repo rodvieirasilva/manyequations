@@ -1,5 +1,9 @@
 import type { Timestamp } from 'firebase/firestore';
 
+export type Locale = 'en' | 'pt-BR' | 'es';
+
+export type LocalizedTextMap = Partial<Record<Locale, string>>;
+
 export type MathValueType = 'stex' | 'html';
 
 export interface MathValue {
@@ -29,6 +33,7 @@ export interface Equation {
   name: string;
   mathValue: MathValue;
   description: string;
+  descriptions?: LocalizedTextMap;
   author_uid: string;
   createAt?: Timestamp | Date | string | null;
   updateAt?: Timestamp | Date | string | null;

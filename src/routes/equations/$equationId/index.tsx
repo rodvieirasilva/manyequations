@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useDeleteEquation, useEquation } from '@/hooks/useEquations';
 import { useAuth } from '@/hooks/useAuth';
+import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { sanitizeHtml } from '@/lib/sanitize';
 import { MathDisplay } from '@/components/MathDisplay';
 import { VariableCalculator } from '@/components/VariableCalculator';
@@ -31,6 +32,7 @@ function EquationDetailPage() {
   const rawSearch = Route.useSearch();
   const navigate = useNavigate();
   const { user, isLoggedIn } = useAuth();
+  const { locale, t } = useLocale();
   const { showToast } = useToast();
   const cleanId = equationId.split('#')[0];
 
@@ -78,7 +80,9 @@ function EquationDetailPage() {
   }
 
   const isOwner = Boolean(isLoggedIn && user?.uid && user.uid === equation.author_uid);
-  const cleanDescription = sanitizeHtml(equation.description);
+  const cleanDescription = sanitizeHtml(
+    resolveLocalizedText(equation.description, equation.descriptions, locale),
+  );
 
   const handleDelete = async () => {
     await deleteMutation.mutateAsync(equation.id);
@@ -159,9 +163,9 @@ function EquationDetailPage() {
         <nav className="-mb-px flex gap-4 overflow-x-auto sm:gap-6" aria-label="Equation sections">
           {(
             [
-              { id: 'variables', label: 'Variables & Calculator', icon: SlidersHorizontal },
-              { id: 'description', label: 'Description', icon: FileText },
-              { id: 'chart', label: 'Interactive Chart', icon: LineChart },
+              { id: 'variables', label: t.tabVariables, icon: SlidersHorizontal },
+              { id: 'description', label: t.tabDescription, icon: FileText },
+              { id: 'chart', label: t.tabChart, icon: LineChart },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const active = activeTab === id;
@@ -190,6 +194,9 @@ function EquationDetailPage() {
 
       {activeTab === 'variables' && (
         <div className="space-y-3" data-testid="tab-panel-variables">
+          {equation.variables.length > 0 && (
+            <p className="text-xs text-slate-600 dark:text-slate-400">{t.solveHint}</p>
+          )}
           {equation.variables.length === 0 ? (
             <p className="text-sm text-slate-500">No variables defined for this equation.</p>
           ) : (
