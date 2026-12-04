@@ -33,7 +33,8 @@ export function useEquation(id: string) {
 export function useCreateEquation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: EquationInput) => createEquation(input),
+    mutationFn: ({ input, customId }: { input: EquationInput; customId?: string }) =>
+      createEquation(input, customId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: equationKeys.all });
     },

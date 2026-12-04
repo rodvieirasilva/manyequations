@@ -20,6 +20,7 @@ describe('EquationForm', () => {
     );
 
     await user.type(screen.getByTestId('eq-name-input'), 'Area of Circle');
+    expect(screen.getByTestId('eq-id-input')).toHaveValue('area-of-circle');
     const mathInput = screen.getByTestId('eq-math-input');
     await user.clear(mathInput);
     await user.type(mathInput, 'A = \\pi r^2');
@@ -37,6 +38,7 @@ describe('EquationForm', () => {
         author_uid: 'u1',
         variables: [expect.objectContaining({ id: 'A', name: 'Area' })],
       }),
+      'area-of-circle',
     );
 
     await user.click(screen.getByRole('button', { name: 'Edit Area' }));
@@ -45,11 +47,13 @@ describe('EquationForm', () => {
     expect(screen.getByText(/Add variables so users can calculate/i)).toBeInTheDocument();
   }, 15000);
 
-  it('prefills fork mode with (Fork) suffix', () => {
+  it('prefills fork mode with (Fork) suffix and validates duplicate IDs', async () => {
+    const user = userEvent.setup();
     render(
       <EquationForm
         mode="fork"
         initial={{ name: 'Ohm Law', mathValue: { type: 'stex', text: 'V=IR' }, variables: [] }}
+        existingIds={['taken-id']}
         authorUid="u2"
         isSubmitting={false}
         onSubmit={vi.fn()}
@@ -58,5 +62,33 @@ describe('EquationForm', () => {
     );
 
     expect(screen.getByTestId('eq-name-input')).toHaveValue('Ohm Law (Fork)');
+    const idInput = screen.getByTestId('eq-id-input');
+    expect(idInput).toHaveValue('ohm-law-fork');
+    await user.clear(idInput);
+    await user.type(idInput, 'bad_slug');
+    expect(screen.getByTestId('eq-id-error')).toHaveTextContent(/lowercase/i);
+
+    await user.clear(idInput);
+    await user.type(idInput, 'taken-id');
+    expect(screen.getByTestId('eq-id-error')).toHaveTextContent(/already taken/i);
+    expect(screen.getByTestId('eq-submit-btn')).toBeDisabled();
+  });
+
+  it('supports edit mode and displays submit errors', async () => {
+    const user = userEvent.setup();
+    const failingSubmit = vi.fn().mockRejectedValue(new Error('Network fail'));
+    render(
+      <EquationForm
+        mode="edit"
+        initial={{ name: 'Ohm Law', mathValue: { type: 'stex', text: 'V=IR' }, variables: [] }}
+        authorUid="u2"
+        isSubmitting={false}
+        onSubmit={failingSubmit}
+        onCancel={vi.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('eq-id-input')).toBeNull();
+    await user.click(screen.getByTestId('eq-submit-btn'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Network fail');
   });
 });

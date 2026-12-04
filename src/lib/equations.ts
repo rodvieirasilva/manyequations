@@ -6,6 +6,7 @@ import {
   getDoc,
   getDocs,
   serverTimestamp,
+  setDoc,
   updateDoc,
   type DocumentData,
 } from 'firebase/firestore';
@@ -136,11 +137,15 @@ export async function getEquationById(id: string): Promise<Equation | null> {
   return fromFirestore(snap.id, snap.data());
 }
 
-export async function createEquation(input: EquationInput): Promise<Equation> {
+export async function createEquation(input: EquationInput, customId?: string): Promise<Equation> {
+  const cleanId = customId?.trim();
   if (!isFirebaseConfigured || !db) {
+    if (cleanId && demoStore.some((eq) => eq.id === cleanId)) {
+      throw new Error(`Equation ID "${cleanId}" is already taken.`);
+    }
     const newEq: Equation = {
       ...input,
-      id: `eq-${Date.now()}`,
+      id: cleanId || `eq-${Date.now()}`,
       createAt: new Date().toISOString(),
       updateAt: new Date().toISOString(),
     };
@@ -152,6 +157,16 @@ export async function createEquation(input: EquationInput): Promise<Equation> {
     createAt: serverTimestamp(),
     updateAt: serverTimestamp(),
   };
+  if (cleanId) {
+    const ref = doc(db, COLLECTION_NAME, cleanId);
+    const existing = await getDoc(ref);
+    if (existing.exists()) {
+      throw new Error(`Equation ID "${cleanId}" is already taken.`);
+    }
+    await setDoc(ref, payload);
+    const created = await getDoc(ref);
+    return fromFirestore(cleanId, created.data() ?? payload);
+  }
   const ref = await addDoc(collection(db, COLLECTION_NAME), payload);
   const created = await getDoc(ref);
   return fromFirestore(ref.id, created.data() ?? payload);

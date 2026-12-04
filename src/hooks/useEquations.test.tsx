@@ -25,11 +25,13 @@ function EquationsProbe() {
         type="button"
         onClick={() =>
           void createMut.mutateAsync({
-            name: 'Hook Eq',
-            mathValue: { type: 'stex', text: 'x=1' },
-            description: '',
-            author_uid: 'u1',
-            variables: [],
+            input: {
+              name: 'Hook Eq',
+              mathValue: { type: 'stex', text: 'x=1' },
+              description: '',
+              author_uid: 'u1',
+              variables: [],
+            },
           })
         }
       >

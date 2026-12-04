@@ -92,5 +92,30 @@ describe('equations converters and demo store', () => {
 
     await deleteEquation(created.id);
     expect(await getEquationById(created.id)).toBeNull();
+
+    const custom = await createEquation(
+      {
+        name: 'Custom Slug',
+        mathValue: { type: 'stex', text: 'x=2' },
+        description: '',
+        author_uid: 'demo-user',
+        variables: [],
+      },
+      'my-custom-slug',
+    );
+    expect(custom.id).toBe('my-custom-slug');
+    await expect(
+      createEquation(
+        {
+          name: 'Dup',
+          mathValue: { type: 'stex', text: 'x=3' },
+          description: '',
+          author_uid: 'demo-user',
+          variables: [],
+        },
+        'my-custom-slug',
+      ),
+    ).rejects.toThrow(/already taken/i);
+    await deleteEquation('my-custom-slug');
   });
 });

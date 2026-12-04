@@ -1,6 +1,6 @@
 import { createFileRoute, Navigate, useNavigate } from '@tanstack/react-router';
 import { useAuth } from '@/hooks/useAuth';
-import { useCreateEquation } from '@/hooks/useEquations';
+import { useCreateEquation, useEquationsList } from '@/hooks/useEquations';
 import { EquationForm } from '@/components/EquationForm';
 import { useToast } from '@/components/Toast';
 import type { EquationInput } from '@/types/equation';
@@ -13,6 +13,7 @@ function NewEquationPage() {
   const { user, isLoggedIn, loading } = useAuth();
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { data: equations } = useEquationsList();
   const createMutation = useCreateEquation();
 
   if (loading) {
@@ -23,8 +24,8 @@ function NewEquationPage() {
     return <Navigate to="/auth/sign-in" search={{ redirect: '/equations/new' }} />;
   }
 
-  const handleSubmit = async (data: EquationInput) => {
-    const created = await createMutation.mutateAsync(data);
+  const handleSubmit = async (data: EquationInput, customId?: string) => {
+    const created = await createMutation.mutateAsync({ input: data, customId });
     showToast('Equation created!', 'success');
     void navigate({ to: '/equations/$equationId', params: { equationId: created.id } });
   };
@@ -32,6 +33,7 @@ function NewEquationPage() {
   return (
     <EquationForm
       mode="create"
+      existingIds={(equations ?? []).map((eq) => eq.id)}
       authorUid={user.uid}
       isSubmitting={createMutation.isPending}
       onSubmit={handleSubmit}

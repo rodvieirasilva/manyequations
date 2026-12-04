@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import type { EquationInput, MathValueType, Variable } from '@/types/equation';
+import { isValidSlug, toSlug } from '@/lib/slugify';
 import { MathDisplay } from './MathDisplay';
 import { RichTextEditor } from './RichTextEditor';
 import { VariableFormModal } from './VariableFormModal';
@@ -8,23 +9,28 @@ import { VariableFormModal } from './VariableFormModal';
 interface EquationFormProps {
   mode: 'create' | 'edit' | 'fork';
   initial?: Partial<EquationInput>;
+  existingIds?: string[];
   authorUid: string;
   isSubmitting: boolean;
-  onSubmit: (data: EquationInput) => Promise<void>;
+  onSubmit: (data: EquationInput, customId?: string) => Promise<void>;
   onCancel: () => void;
 }
 
 export function EquationForm({
   mode,
   initial,
+  existingIds = [],
   authorUid,
   isSubmitting,
   onSubmit,
   onCancel,
 }: EquationFormProps) {
-  const [name, setName] = useState(
-    mode === 'fork' && initial?.name ? `${initial.name} (Fork)` : (initial?.name ?? ''),
-  );
+  const initialName =
+    mode === 'fork' && initial?.name ? `${initial.name} (Fork)` : (initial?.name ?? '');
+  const [name, setName] = useState(initialName);
+  const [customId, setCustomId] = useState(() => (mode === 'edit' ? '' : toSlug(initialName)));
+  const [idTouched, setIdTouched] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [mathType, setMathType] = useState<MathValueType>(initial?.mathValue?.type ?? 'stex');
   const [mathText, setMathText] = useState(
     initial?.mathValue?.text ?? '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$',
@@ -46,15 +52,44 @@ export function EquationForm({
     setEditingVarIdx(null);
   };
 
+  const idError = useMemo(() => {
+    if (mode === 'edit') return '';
+    const trimmed = customId.trim();
+    if (!trimmed) return '';
+    if (!isValidSlug(trimmed)) {
+      return 'Use lowercase letters, numbers, and hyphens only (e.g. quadratic-formula).';
+    }
+    if (existingIds.includes(trimmed)) {
+      return `ID "${trimmed}" is already taken.`;
+    }
+    return '';
+  }, [mode, customId, existingIds]);
+
+  const handleNameChange = (nextName: string) => {
+    setName(nextName);
+    if (mode !== 'edit' && !idTouched) {
+      setCustomId(toSlug(nextName));
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await onSubmit({
-      name: name.trim(),
-      mathValue: { type: mathType, text: mathText },
-      description,
-      author_uid: authorUid,
-      variables,
-    });
+    if (idError) return;
+    setSubmitError('');
+    try {
+      await onSubmit(
+        {
+          name: name.trim(),
+          mathValue: { type: mathType, text: mathText },
+          description,
+          author_uid: authorUid,
+          variables,
+        },
+        mode === 'edit' ? undefined : customId.trim() || undefined,
+      );
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Failed to save equation');
+    }
   };
 
   const title =
@@ -65,18 +100,57 @@ export function EquationForm({
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
 
       <form onSubmit={handleSubmit} className="space-y-6">
+        {submitError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300"
+          >
+            {submitError}
+          </div>
+        )}
         <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <label className="block">
             <span className="text-sm font-medium">Equation Name *</span>
             <input
               required
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => handleNameChange(e.target.value)}
               placeholder="e.g. Quadratic Formula"
               data-testid="eq-name-input"
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950"
             />
           </label>
+
+          {mode !== 'edit' && (
+            <label className="block">
+              <span className="text-sm font-medium">Friendly URL ID (optional)</span>
+              <div className="mt-1 flex items-center rounded-xl border border-slate-300 bg-white px-3.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950">
+                <span className="text-xs text-slate-400 select-none mr-1">/equations/</span>
+                <input
+                  value={customId}
+                  onChange={(e) => {
+                    setIdTouched(true);
+                    setCustomId(e.target.value.toLowerCase());
+                  }}
+                  placeholder="auto-generated-from-name"
+                  data-testid="eq-id-input"
+                  className="w-full bg-transparent py-2.5 font-mono text-sm outline-none"
+                />
+              </div>
+              {idError ? (
+                <p
+                  className="mt-1 text-xs text-red-600 dark:text-red-400"
+                  data-testid="eq-id-error"
+                >
+                  {idError}
+                </p>
+              ) : (
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Leave blank for an auto-generated ID, or customize a shareable slug.
+                </p>
+              )}
+            </label>
+          )}
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
@@ -184,7 +258,7 @@ export function EquationForm({
           </button>
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || Boolean(idError)}
             data-testid="eq-submit-btn"
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
           >

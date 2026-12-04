@@ -57,9 +57,10 @@ test.describe('ManyEquations v2 E2E', () => {
     await page.getByTestId('filter-my-equations').click();
     await expect(page.getByTestId('equation-card-ohms-law')).toBeHidden();
 
-    // Create a new equation with a variable
+    // Create a new equation with auto-generated friendly ID
     await page.getByTestId('nav-new-equation').click();
     await page.getByTestId('eq-name-input').fill('E2E Circle Area');
+    await expect(page.getByTestId('eq-id-input')).toHaveValue('e2e-circle-area');
     await page.getByTestId('eq-math-input').fill('$$A = \\pi r^2$$');
     await page.getByTestId('add-variable-btn').click();
     await page.getByTestId('var-id-input').fill('A');
@@ -68,6 +69,7 @@ test.describe('ManyEquations v2 E2E', () => {
     await page.getByTestId('var-save-btn').click();
     await page.getByTestId('eq-submit-btn').click();
 
+    await expect(page).toHaveURL(/\/equations\/e2e-circle-area$/);
     await expect(page.getByTestId('equation-title')).toHaveText('E2E Circle Area');
 
     // Edit equation

@@ -6,6 +6,7 @@ vi.mock('./firebase', () => ({
 }));
 
 const mockAddDoc = vi.fn().mockResolvedValue({ id: 'new-id' });
+const mockSetDoc = vi.fn().mockResolvedValue(undefined);
 const mockUpdateDoc = vi.fn().mockResolvedValue(undefined);
 const mockDeleteDoc = vi.fn().mockResolvedValue(undefined);
 const mockGetDoc = vi.fn().mockResolvedValue({
@@ -41,6 +42,7 @@ vi.mock('firebase/firestore', () => ({
   collection: vi.fn((_db, name) => ({ name })),
   doc: vi.fn((_db, col, id) => ({ col, id })),
   addDoc: (...args: unknown[]) => mockAddDoc(...args),
+  setDoc: (...args: unknown[]) => mockSetDoc(...args),
   updateDoc: (...args: unknown[]) => mockUpdateDoc(...args),
   deleteDoc: (...args: unknown[]) => mockDeleteDoc(...args),
   getDoc: (...args: unknown[]) => mockGetDoc(...args),
@@ -75,6 +77,20 @@ describe('equations Firestore integration (mocked SDK)', () => {
       variables: [],
     });
     expect(created.id).toBe('new-id');
+
+    mockGetDoc.mockResolvedValueOnce({ exists: () => false });
+    const createdCustom = await createEquation(
+      {
+        name: 'Custom',
+        mathValue: { type: 'stex', text: 'a=b' },
+        description: '',
+        author_uid: 'u1',
+        variables: [],
+      },
+      'custom-slug',
+    );
+    expect(createdCustom.id).toBe('custom-slug');
+    expect(mockSetDoc).toHaveBeenCalled();
 
     const updated = await updateEquation('doc-1', {
       name: 'Updated',
