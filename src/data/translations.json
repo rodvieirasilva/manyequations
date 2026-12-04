@@ -67,7 +67,18 @@
     "saveVariable": "Save Variable",
     "tagsLabel": "Tags",
     "tagsPlaceholder": "Add a tag (e.g. physics, algebra)...",
-    "addTag": "Add"
+    "addTag": "Add",
+    "toastEquationCreated": "Equation created!",
+    "toastEquationUpdated": "Equation updated!",
+    "toastEquationForked": "Equation forked!",
+    "toastEquationDeleted": "Equation deleted.",
+    "toastSignedIn": "Signed in successfully.",
+    "toastSignedInGoogle": "Signed in with Google.",
+    "toastVerificationSent": "Verification email sent!",
+    "toastVerificationResent": "Verification email resent.",
+    "toastPasswordResetSent": "Password reset email sent.",
+    "toastCopiedToClipboard": "Copied to clipboard.",
+    "toastJsonDownloaded": "JSON downloaded."
   },
   "pt-BR": {
     "appName": "Many Equations",
@@ -137,7 +148,18 @@
     "saveVariable": "Salvar Variável",
     "tagsLabel": "Tags",
     "tagsPlaceholder": "Adicionar tag (ex.: física, álgebra)...",
-    "addTag": "Adicionar"
+    "addTag": "Adicionar",
+    "toastEquationCreated": "Equação criada!",
+    "toastEquationUpdated": "Equação atualizada!",
+    "toastEquationForked": "Equação ramificada!",
+    "toastEquationDeleted": "Equação excluída.",
+    "toastSignedIn": "Login realizado com sucesso.",
+    "toastSignedInGoogle": "Login com Google realizado.",
+    "toastVerificationSent": "E-mail de verificação enviado!",
+    "toastVerificationResent": "E-mail de verificação reenviado.",
+    "toastPasswordResetSent": "E-mail de redefinição de senha enviado.",
+    "toastCopiedToClipboard": "Copiado para a área de transferência.",
+    "toastJsonDownloaded": "JSON baixado."
   },
   "es": {
     "appName": "Many Equations",
@@ -207,6 +229,17 @@
     "saveVariable": "Guardar Variable",
     "tagsLabel": "Etiquetas",
     "tagsPlaceholder": "Agregar etiqueta (ej.: física, álgebra)...",
-    "addTag": "Agregar"
+    "addTag": "Agregar",
+    "toastEquationCreated": "¡Ecuación creada!",
+    "toastEquationUpdated": "¡Ecuación actualizada!",
+    "toastEquationForked": "¡Ecuación bifurcada!",
+    "toastEquationDeleted": "Ecuación eliminada.",
+    "toastSignedIn": "Sesión iniciada correctamente.",
+    "toastSignedInGoogle": "Sesión iniciada con Google.",
+    "toastVerificationSent": "¡Correo de verificación enviado!",
+    "toastVerificationResent": "Correo de verificación reenviado.",
+    "toastPasswordResetSent": "Correo para restablecer la contraseña enviado.",
+    "toastCopiedToClipboard": "Copiado al portapapeles.",
+    "toastJsonDownloaded": "JSON descargado."
   }
 }

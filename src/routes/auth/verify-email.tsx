@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { MailCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useLocale } from '@/lib/i18n';
 import { useToast } from '@/components/Toast';
 
 export const Route = createFileRoute('/auth/verify-email')({
@@ -10,10 +11,11 @@ export const Route = createFileRoute('/auth/verify-email')({
 function VerifyEmailPage() {
   const { user, resendVerification } = useAuth();
   const { showToast } = useToast();
+  const { t } = useLocale();
 
   const handleResend = async () => {
     await resendVerification();
-    showToast('Verification email resent.', 'success');
+    showToast(t.toastVerificationResent, 'success');
   };
 
   return (

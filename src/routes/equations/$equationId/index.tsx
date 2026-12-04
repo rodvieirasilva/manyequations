@@ -84,7 +84,7 @@ function EquationDetailPage() {
 
   const handleDelete = async () => {
     await deleteMutation.mutateAsync(equation.id);
-    showToast('Equation deleted.', 'success');
+    showToast(t.toastEquationDeleted, 'success');
     void navigate({ to: '/' });
   };
 

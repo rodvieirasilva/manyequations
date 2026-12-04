@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Mail } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useLocale } from '@/lib/i18n';
 import { useToast } from '@/components/Toast';
 
 export const Route = createFileRoute('/auth/forgot-password')({
@@ -11,6 +12,7 @@ export const Route = createFileRoute('/auth/forgot-password')({
 function ForgotPasswordPage() {
   const { resetPassword } = useAuth();
   const { showToast } = useToast();
+  const { t } = useLocale();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -18,7 +20,7 @@ function ForgotPasswordPage() {
     e.preventDefault();
     await resetPassword(email);
     setSent(true);
-    showToast('Password reset email sent.', 'success');
+    showToast(t.toastPasswordResetSent, 'success');
   };
 
   return (

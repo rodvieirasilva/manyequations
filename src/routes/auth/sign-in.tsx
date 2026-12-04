@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { LogIn } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useAuthForm } from '@/hooks/useAuthForm';
+import { useLocale } from '@/lib/i18n';
 import { useToast } from '@/components/Toast';
 import { AuthFormShell } from '@/components/AuthFormShell';
 
@@ -17,19 +18,20 @@ function SignInPage() {
   const navigate = useNavigate();
   const { signIn, signInWithGoogle } = useAuth();
   const { showToast } = useToast();
+  const { t } = useLocale();
   const { email, setEmail, password, setPassword, submitting, error, runAction, handleSubmit } =
     useAuthForm();
 
   const onSubmit = handleSubmit(async () => {
     await signIn(email, password);
-    showToast('Signed in successfully.', 'success');
+    showToast(t.toastSignedIn, 'success');
     void navigate({ to: redirect || '/' });
   }, 'Sign-in failed');
 
   const handleGoogle = () =>
     runAction(async () => {
       await signInWithGoogle();
-      showToast('Signed in with Google.', 'success');
+      showToast(t.toastSignedInGoogle, 'success');
       void navigate({ to: redirect || '/' });
     }, 'Google sign-in failed');
 

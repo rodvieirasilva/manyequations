@@ -26,10 +26,10 @@ export function ShareButton({ equation }: ShareButtonProps) {
     return () => window.removeEventListener('mousedown', onOutside);
   }, []);
 
-  const copyText = async (text: string, label: string) => {
+  const copyText = async (text: string) => {
     await navigator.clipboard.writeText(text);
     setCopied(true);
-    showToast(`${label} copied to clipboard.`, 'success');
+    showToast(t.toastCopiedToClipboard, 'success');
     window.setTimeout(() => setCopied(false), 2000);
     setOpen(false);
   };
@@ -48,7 +48,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
         // Fallback to copy link if user cancels or share fails
       }
     }
-    await copyText(window.location.href, 'Link');
+    await copyText(window.location.href);
   };
 
   const handleDownloadJson = () => {
@@ -60,7 +60,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
     a.download = `${equation.id || 'equation'}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('JSON downloaded.', 'success');
+    showToast(t.toastJsonDownloaded, 'success');
     setOpen(false);
   };
 
@@ -96,7 +96,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
             type="button"
             role="menuitem"
             data-testid="copy-link-btn"
-            onClick={() => void copyText(window.location.href, 'Link')}
+            onClick={() => void copyText(window.location.href)}
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <Copy className="h-4 w-4 text-slate-500" />
@@ -106,7 +106,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
             type="button"
             role="menuitem"
             data-testid="copy-ai-markdown-btn"
-            onClick={() => void copyText(equationToMarkdown(equation), 'AI Markdown')}
+            onClick={() => void copyText(equationToMarkdown(equation))}
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <FileText className="h-4 w-4 text-emerald-500" />

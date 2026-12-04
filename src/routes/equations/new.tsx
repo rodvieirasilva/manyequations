@@ -1,5 +1,6 @@
 import { createFileRoute, Navigate, useNavigate } from '@tanstack/react-router';
 import { useAuth } from '@/hooks/useAuth';
+import { useLocale } from '@/lib/i18n';
 import { useCreateEquation, useEquationsList } from '@/hooks/useEquations';
 import { EquationForm } from '@/components/EquationForm';
 import { useToast } from '@/components/Toast';
@@ -13,6 +14,7 @@ function NewEquationPage() {
   const { user, isLoggedIn, loading } = useAuth();
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { t } = useLocale();
   const { data: equations } = useEquationsList();
   const createMutation = useCreateEquation();
 
@@ -26,7 +28,7 @@ function NewEquationPage() {
 
   const handleSubmit = async (data: EquationInput, customId?: string) => {
     const created = await createMutation.mutateAsync({ input: data, customId });
-    showToast('Equation created!', 'success');
+    showToast(t.toastEquationCreated, 'success');
     void navigate({ to: '/equations/$equationId', params: { equationId: created.id } });
   };
 

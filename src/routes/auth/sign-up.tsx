@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { UserPlus } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useAuthForm } from '@/hooks/useAuthForm';
+import { useLocale } from '@/lib/i18n';
 import { useToast } from '@/components/Toast';
 import { AuthFormShell } from '@/components/AuthFormShell';
 
@@ -13,11 +14,12 @@ function SignUpPage() {
   const navigate = useNavigate();
   const { signUp } = useAuth();
   const { showToast } = useToast();
+  const { t } = useLocale();
   const { email, setEmail, password, setPassword, submitting, error, handleSubmit } = useAuthForm();
 
   const onSubmit = handleSubmit(async () => {
     await signUp(email, password);
-    showToast('Verification email sent!', 'success');
+    showToast(t.toastVerificationSent, 'success');
     void navigate({ to: '/auth/verify-email' });
   }, 'Sign-up failed');
 

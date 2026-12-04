@@ -1,5 +1,6 @@
 import { createFileRoute, Navigate, useNavigate } from '@tanstack/react-router';
 import { useAuth } from '@/hooks/useAuth';
+import { useLocale } from '@/lib/i18n';
 import {
   useCreateEquation,
   useEquation,
@@ -23,6 +24,7 @@ function EditEquationPage() {
   const navigate = useNavigate();
   const { user, isLoggedIn, loading } = useAuth();
   const { showToast } = useToast();
+  const { t } = useLocale();
   const { data: equation, isLoading } = useEquation(equationId);
   const { data: equations } = useEquationsList();
   const updateMutation = useUpdateEquation(equationId);
@@ -50,11 +52,11 @@ function EditEquationPage() {
   const handleSubmit = async (data: EquationInput, customId?: string) => {
     if (isFork) {
       const created = await createMutation.mutateAsync({ input: data, customId });
-      showToast('Equation forked!', 'success');
+      showToast(t.toastEquationForked, 'success');
       void navigate({ to: '/equations/$equationId', params: { equationId: created.id } });
     } else {
       await updateMutation.mutateAsync(data);
-      showToast('Equation updated!', 'success');
+      showToast(t.toastEquationUpdated, 'success');
       void navigate({ to: '/equations/$equationId', params: { equationId } });
     }
   };
