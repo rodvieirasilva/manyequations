@@ -58,12 +58,12 @@ description = "Run all quality, lint, dead-code, duplicate, and coverage checks"
 run = """
 npm run lint
 npm run format:check
+npm run build
+./scripts/check-no-testids.sh
 npm run typecheck
 npm run knip
 npm run dupcheck
 npm run test:coverage
-npm run build
-./scripts/check-no-testids.sh
 """
 
 [tasks.verify]
