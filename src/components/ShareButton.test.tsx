@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { ToastProvider } from './Toast';
 import { ShareButton } from './ShareButton';
 import type { Equation } from '@/types/equation';
@@ -26,9 +27,11 @@ describe('ShareButton', () => {
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
 
     render(
-      <ToastProvider>
-        <ShareButton equation={sampleEq} />
-      </ToastProvider>,
+      <LocaleProvider>
+        <ToastProvider>
+          <ShareButton equation={sampleEq} />
+        </ToastProvider>
+      </LocaleProvider>,
     );
 
     await user.click(screen.getByTestId('share-menu-trigger'));

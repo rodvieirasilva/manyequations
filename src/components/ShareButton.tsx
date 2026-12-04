@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Check, Copy, Download, FileText, Share2 } from 'lucide-react';
 import type { Equation } from '@/types/equation';
 import { equationToJson, equationToMarkdown } from '@/lib/export-ai';
+import { useLocale } from '@/lib/i18n';
 import { useToast } from './Toast';
 
 interface ShareButtonProps {
@@ -9,6 +10,7 @@ interface ShareButtonProps {
 }
 
 export function ShareButton({ equation }: ShareButtonProps) {
+  const { t } = useLocale();
   const { showToast } = useToast();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -73,7 +75,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
       >
         {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Share2 className="h-4 w-4" />}
-        Share / Export
+        {t.shareExport}
       </button>
 
       {open && (
@@ -98,7 +100,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <Copy className="h-4 w-4 text-slate-500" />
-            Copy URL
+            {t.copyLink}
           </button>
           <button
             type="button"
@@ -108,7 +110,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <FileText className="h-4 w-4 text-emerald-500" />
-            Copy as Markdown (AI)
+            {t.copyMarkdown}
           </button>
           <button
             type="button"
@@ -118,7 +120,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <Download className="h-4 w-4 text-blue-500" />
-            Download JSON
+            {t.downloadJson}
           </button>
         </div>
       )}

@@ -3,6 +3,7 @@ import { Calculator, ChevronDown } from 'lucide-react';
 import type { Variable } from '@/types/equation';
 import { evaluateFormula } from '@/lib/math-eval';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
+import { translateUnit } from '@/lib/si-units';
 import { sanitizeHtml } from '@/lib/sanitize';
 import { MathDisplay } from './MathDisplay';
 
@@ -73,7 +74,7 @@ export function VariableCalculator({
               <span className="font-semibold text-slate-900 dark:text-white">{variable.name}</span>
               {variable.defaultUnit && (
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  {variable.defaultUnit}
+                  {translateUnit(variable.defaultUnit, locale)}
                 </span>
               )}
             </div>
@@ -117,7 +118,9 @@ export function VariableCalculator({
                     <span>
                       {s.name} (<code className="font-mono">{s.id}</code>)
                     </span>
-                    {s.defaultUnit && <span className="text-slate-400">{s.defaultUnit}</span>}
+                    {s.defaultUnit && (
+                      <span className="text-slate-400">{translateUnit(s.defaultUnit, locale)}</span>
+                    )}
                   </span>
                   <input
                     type="number"
@@ -156,7 +159,7 @@ export function VariableCalculator({
                 {computed.value !== null ? Number(computed.value.toPrecision(8)) : '-'}{' '}
                 {variable.defaultUnit && (
                   <span className="text-xs font-normal text-slate-600 dark:text-slate-400">
-                    {variable.defaultUnit}
+                    {translateUnit(variable.defaultUnit, locale)}
                   </span>
                 )}
               </span>

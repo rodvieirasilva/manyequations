@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { VariableFormModal } from './VariableFormModal';
 
 describe('VariableFormModal', () => {
@@ -9,7 +10,11 @@ describe('VariableFormModal', () => {
     const onSave = vi.fn();
     const onClose = vi.fn();
 
-    render(<VariableFormModal onSave={onSave} onClose={onClose} />);
+    render(
+      <LocaleProvider>
+        <VariableFormModal onSave={onSave} onClose={onClose} />
+      </LocaleProvider>,
+    );
 
     await user.type(screen.getByTestId('var-id-input'), 'v');
     await user.type(screen.getByTestId('var-name-input'), 'Velocity');

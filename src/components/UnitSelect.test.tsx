@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { UnitSelect } from './UnitSelect';
 
 describe('UnitSelect', () => {
@@ -10,12 +11,14 @@ describe('UnitSelect', () => {
     const onUnitChange = vi.fn();
 
     render(
-      <UnitSelect
-        quantity=""
-        unit=""
-        onQuantityChange={onQuantityChange}
-        onUnitChange={onUnitChange}
-      />,
+      <LocaleProvider>
+        <UnitSelect
+          quantity=""
+          unit=""
+          onQuantityChange={onQuantityChange}
+          onUnitChange={onUnitChange}
+        />
+      </LocaleProvider>,
     );
 
     await user.selectOptions(screen.getByLabelText(/physical quantity/i), 'length');

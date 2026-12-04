@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { EquationForm } from './EquationForm';
 
 describe('EquationForm', () => {
@@ -10,13 +11,15 @@ describe('EquationForm', () => {
     const onCancel = vi.fn();
 
     render(
-      <EquationForm
-        mode="create"
-        authorUid="u1"
-        isSubmitting={false}
-        onSubmit={onSubmit}
-        onCancel={onCancel}
-      />,
+      <LocaleProvider>
+        <EquationForm
+          mode="create"
+          authorUid="u1"
+          isSubmitting={false}
+          onSubmit={onSubmit}
+          onCancel={onCancel}
+        />
+      </LocaleProvider>,
     );
 
     await user.type(screen.getByTestId('eq-name-input'), 'Area of Circle');
@@ -53,15 +56,17 @@ describe('EquationForm', () => {
   it('prefills fork mode with (Fork) suffix and validates duplicate IDs', async () => {
     const user = userEvent.setup();
     render(
-      <EquationForm
-        mode="fork"
-        initial={{ name: 'Ohm Law', mathValue: { type: 'stex', text: 'V=IR' }, variables: [] }}
-        existingIds={['taken-id']}
-        authorUid="u2"
-        isSubmitting={false}
-        onSubmit={vi.fn()}
-        onCancel={vi.fn()}
-      />,
+      <LocaleProvider>
+        <EquationForm
+          mode="fork"
+          initial={{ name: 'Ohm Law', mathValue: { type: 'stex', text: 'V=IR' }, variables: [] }}
+          existingIds={['taken-id']}
+          authorUid="u2"
+          isSubmitting={false}
+          onSubmit={vi.fn()}
+          onCancel={vi.fn()}
+        />
+      </LocaleProvider>,
     );
 
     expect(screen.getByTestId('eq-name-input')).toHaveValue('Ohm Law (Fork)');
@@ -81,14 +86,16 @@ describe('EquationForm', () => {
     const user = userEvent.setup();
     const failingSubmit = vi.fn().mockRejectedValue(new Error('Network fail'));
     render(
-      <EquationForm
-        mode="edit"
-        initial={{ name: 'Ohm Law', mathValue: { type: 'stex', text: 'V=IR' }, variables: [] }}
-        authorUid="u2"
-        isSubmitting={false}
-        onSubmit={failingSubmit}
-        onCancel={vi.fn()}
-      />,
+      <LocaleProvider>
+        <EquationForm
+          mode="edit"
+          initial={{ name: 'Ohm Law', mathValue: { type: 'stex', text: 'V=IR' }, variables: [] }}
+          authorUid="u2"
+          isSubmitting={false}
+          onSubmit={failingSubmit}
+          onCancel={vi.fn()}
+        />
+      </LocaleProvider>,
     );
     expect(screen.queryByTestId('eq-id-input')).toBeNull();
     await user.click(screen.getByTestId('desc-lang-pt-BR'));

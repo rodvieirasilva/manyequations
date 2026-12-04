@@ -1,0 +1,258 @@
+{
+  "quantities": {
+    "length": { "pt-BR": "comprimento", "es": "longitud" },
+    "mass": { "pt-BR": "massa", "es": "masa" },
+    "time": { "pt-BR": "tempo", "es": "tiempo" },
+    "electric current": { "pt-BR": "corrente elétrica", "es": "corriente eléctrica" },
+    "thermodynamic temperature": {
+      "pt-BR": "temperatura termodinâmica",
+      "es": "temperatura termodinámica"
+    },
+    "amount of substance": { "pt-BR": "quantidade de matéria", "es": "cantidad de sustancia" },
+    "luminous intensity": { "pt-BR": "intensidade luminosa", "es": "intensidad luminosa" },
+    "area": { "pt-BR": "área", "es": "área" },
+    "volume": { "pt-BR": "volume", "es": "volumen" },
+    "speed, velocity": { "pt-BR": "rapidez, velocidade", "es": "rapidez, velocidad" },
+    "acceleration": { "pt-BR": "aceleração", "es": "aceleración" },
+    "wave number": { "pt-BR": "número de onda", "es": "número de onda" },
+    "mass density": { "pt-BR": "densidade de massa", "es": "densidad de masa" },
+    "specific volume": { "pt-BR": "volume específico", "es": "volumen específico" },
+    "current density": { "pt-BR": "densidade de corrente", "es": "densidad de corriente" },
+    "magnetic field strength": {
+      "pt-BR": "intensidade de campo magnético",
+      "es": "intensidad de campo magnético"
+    },
+    "amount-of-substance concentration": {
+      "pt-BR": "concentração molar",
+      "es": "concentración molar"
+    },
+    "luminance": { "pt-BR": "luminância", "es": "luminancia" },
+    "plane angle": { "pt-BR": "ângulo plano", "es": "ángulo plano" },
+    "solid angle": { "pt-BR": "ângulo sólido", "es": "ángulo sólido" },
+    "frequency": { "pt-BR": "frequência", "es": "frecuencia" },
+    "force": { "pt-BR": "força", "es": "fuerza" },
+    "pressure, stress": { "pt-BR": "pressão, tensão", "es": "presión, tensión" },
+    "energy, work, quantity of heat": {
+      "pt-BR": "energia, trabalho, quantidade de calor",
+      "es": "energía, trabajo, cantidad de calor"
+    },
+    "power, radiant flux": {
+      "pt-BR": "potência, fluxo radiante",
+      "es": "potencia, flujo radiante"
+    },
+    "electric charge, quantity of electricity": {
+      "pt-BR": "carga elétrica, quantidade de eletricidade",
+      "es": "carga eléctrica, cantidad de electricidad"
+    },
+    "electric potential difference, electromotive force": {
+      "pt-BR": "diferença de potencial elétrico, força eletromotriz",
+      "es": "diferencia de potencial eléctrico, fuerza electromotriz"
+    },
+    "electric resistance": { "pt-BR": "resistência elétrica", "es": "resistencia eléctrica" },
+    "electric conductance": { "pt-BR": "condutância elétrica", "es": "conductancia eléctrica" },
+    "magnetic flux": { "pt-BR": "fluxo magnético", "es": "flujo magnético" },
+    "magnetic flux density": {
+      "pt-BR": "densidade de fluxo magnético",
+      "es": "densidad de flujo magnético"
+    },
+    "inductance": { "pt-BR": "indutância", "es": "inductancia" },
+    "luminous flux": { "pt-BR": "fluxo luminoso", "es": "flujo luminoso" },
+    "illuminance": { "pt-BR": "iluminância", "es": "iluminancia" },
+    "activity (of a radionuclide)": {
+      "pt-BR": "atividade (de um radionuclídeo)",
+      "es": "actividad (de un radionucleido)"
+    },
+    "absorbed dose, specific energy (imparted), kerma": {
+      "pt-BR": "dose absorvida, energia específica, kerma",
+      "es": "dosis absorbida, energía específica, kerma"
+    },
+    "dose equivalent": { "pt-BR": "dose equivalente", "es": "dosis equivalente" },
+    "catalytic activity": { "pt-BR": "atividade catalítica", "es": "actividad catalítica" },
+    "dynamic viscosity": { "pt-BR": "viscosidade dinâmica", "es": "viscosidad dinámica" },
+    "moment of force": { "pt-BR": "momento de força (torque)", "es": "momento de fuerza (torque)" },
+    "surface tension": { "pt-BR": "tensão superficial", "es": "tensión superficial" },
+    "angular velocity": { "pt-BR": "velocidade angular", "es": "velocidad angular" },
+    "angular acceleration": { "pt-BR": "aceleração angular", "es": "aceleración angular" },
+    "heat flux density, irradiance": {
+      "pt-BR": "densidade de fluxo de calor, irradiância",
+      "es": "densidad de flujo de calor, irradiancia"
+    },
+    "heat capacity, entropy": {
+      "pt-BR": "capacidade térmica, entropia",
+      "es": "capacidad calorífica, entropía"
+    },
+    "specific heat capacity, specific entropy": {
+      "pt-BR": "calor específico, entropia específica",
+      "es": "calor específico, entropía específica"
+    },
+    "specific energy": { "pt-BR": "energia específica", "es": "energía específica" },
+    "thermal conductivity": { "pt-BR": "condutividade térmica", "es": "conductividad térmica" },
+    "energy density": { "pt-BR": "densidade de energia", "es": "densidad de energía" },
+    "electric field strength": {
+      "pt-BR": "intensidade de campo elétrico",
+      "es": "intensidad de campo eléctrico"
+    },
+    "electric charge density": {
+      "pt-BR": "densidade de carga elétrica",
+      "es": "densidad de carga eléctrica"
+    },
+    "electric flux density": {
+      "pt-BR": "densidade de fluxo elétrico",
+      "es": "densidad de flujo eléctrico"
+    },
+    "permittivity": { "pt-BR": "permissividade", "es": "permitividad" },
+    "permeability": { "pt-BR": "permeabilidade", "es": "permeabilidad" },
+    "molar energy": { "pt-BR": "energia molar", "es": "energía molar" },
+    "molar entropy, molar heat capacity": {
+      "pt-BR": "entropia molar, capacidade térmica molar",
+      "es": "entropía molar, capacidad calorífica molar"
+    },
+    "exposure (x and gamma rays)": {
+      "pt-BR": "exposição (raios X e gama)",
+      "es": "exposición (rayos X y gamma)"
+    },
+    "absorbed dose rate": { "pt-BR": "taxa de dose absorvida", "es": "tasa de dosis absorbida" },
+    "radiant intensity": { "pt-BR": "intensidade radiante", "es": "intensidad radiante" },
+    "radiance": { "pt-BR": "radiância", "es": "radiancia" },
+    "catalytic (activity) concentration": {
+      "pt-BR": "concentração de atividade catalítica",
+      "es": "concentración de actividad catalítica"
+    },
+    "money": { "pt-BR": "moeda / dinheiro", "es": "moneda / dinero" }
+  },
+  "units": {
+    "meter (m)": { "pt-BR": "metro (m)", "es": "metro (m)" },
+    "kilogram (kg)": { "pt-BR": "quilograma (kg)", "es": "kilogramo (kg)" },
+    "second (s)": { "pt-BR": "segundo (s)", "es": "segundo (s)" },
+    "ampere (A)": { "pt-BR": "ampère (A)", "es": "amperio (A)" },
+    "kelvin (K)": { "pt-BR": "kelvin (K)", "es": "kelvin (K)" },
+    "mole (mol)": { "pt-BR": "mol (mol)", "es": "mol (mol)" },
+    "candela (cd)": { "pt-BR": "candela (cd)", "es": "candela (cd)" },
+    "square meter (m²)": { "pt-BR": "metro quadrado (m²)", "es": "metro cuadrado (m²)" },
+    "cubic meter (m³)": { "pt-BR": "metro cúbico (m³)", "es": "metro cúbico (m³)" },
+    "meter per second (m/s)": {
+      "pt-BR": "metro por segundo (m/s)",
+      "es": "metro por segundo (m/s)"
+    },
+    "meter per second squared (m/s²)": {
+      "pt-BR": "metro por segundo ao quadrado (m/s²)",
+      "es": "metro por segundo al cuadrado (m/s²)"
+    },
+    "reciprocal meter (m⁻¹)": { "pt-BR": "metro recíproco (m⁻¹)", "es": "metro recíproco (m⁻¹)" },
+    "kilogram per cubic meter (kg/m³)": {
+      "pt-BR": "quilograma por metro cúbico (kg/m³)",
+      "es": "kilogramo por metro cúbico (kg/m³)"
+    },
+    "cubic meter per kilogram (m³/kg)": {
+      "pt-BR": "metro cúbico por quilograma (m³/kg)",
+      "es": "metro cúbico por kilogramo (m³/kg)"
+    },
+    "ampere per square meter (A/m²)": {
+      "pt-BR": "ampère por metro quadrado (A/m²)",
+      "es": "amperio por metro cuadrado (A/m²)"
+    },
+    "ampere per meter (A/m)": {
+      "pt-BR": "ampère por metro (A/m)",
+      "es": "amperio por metro (A/m)"
+    },
+    "mole per cubic meter (mol/m³)": {
+      "pt-BR": "mol por metro cúbico (mol/m³)",
+      "es": "mol por metro cúbico (mol/m³)"
+    },
+    "candela per square meter (cd/m²)": {
+      "pt-BR": "candela por metro quadrado (cd/m²)",
+      "es": "candela por metro cuadrado (cd/m²)"
+    },
+    "radian (rad)": { "pt-BR": "radiano (rad)", "es": "radián (rad)" },
+    "steradian (sr)": { "pt-BR": "esferorradiano (sr)", "es": "estereorradián (sr)" },
+    "hertz (Hz)": { "pt-BR": "hertz (Hz)", "es": "hercio (Hz)" },
+    "newton (N)": { "pt-BR": "newton (N)", "es": "newton (N)" },
+    "pascal (Pa)": { "pt-BR": "pascal (Pa)", "es": "pascal (Pa)" },
+    "joule (J)": { "pt-BR": "joule (J)", "es": "julio (J)" },
+    "watt (W)": { "pt-BR": "watt (W)", "es": "vatio (W)" },
+    "coulomb (C)": { "pt-BR": "coulomb (C)", "es": "culombio (C)" },
+    "volt (V)": { "pt-BR": "volt (V)", "es": "voltio (V)" },
+    "ohm (Ω)": { "pt-BR": "ohm (Ω)", "es": "ohmio (Ω)" },
+    "siemens (S)": { "pt-BR": "siemens (S)", "es": "siemens (S)" },
+    "weber (Wb)": { "pt-BR": "weber (Wb)", "es": "weber (Wb)" },
+    "tesla (T)": { "pt-BR": "tesla (T)", "es": "tesla (T)" },
+    "henry (H)": { "pt-BR": "henry (H)", "es": "henrio (H)" },
+    "lumen (lm)": { "pt-BR": "lúmen (lm)", "es": "lumen (lm)" },
+    "lux (lx)": { "pt-BR": "lux (lx)", "es": "lux (lx)" },
+    "becquerel (Bq)": { "pt-BR": "becquerel (Bq)", "es": "becquerelio (Bq)" },
+    "gray (Gy)": { "pt-BR": "gray (Gy)", "es": "gray (Gy)" },
+    "sievert (Sv)": { "pt-BR": "sievert (Sv)", "es": "sievert (Sv)" },
+    "katal (kat)": { "pt-BR": "katal (kat)", "es": "katal (kat)" },
+    "pascal second (Pa·s)": { "pt-BR": "pascal-segundo (Pa·s)", "es": "pascal-segundo (Pa·s)" },
+    "newton meter (N·m)": { "pt-BR": "newton-metro (N·m)", "es": "newton-metro (N·m)" },
+    "newton per meter (N/m)": { "pt-BR": "newton por metro (N/m)", "es": "newton por metro (N/m)" },
+    "radian per second (rad/s)": {
+      "pt-BR": "radiano por segundo (rad/s)",
+      "es": "radián por segundo (rad/s)"
+    },
+    "radian per second squared (rad/s²)": {
+      "pt-BR": "radiano por segundo ao quadrado (rad/s²)",
+      "es": "radián por segundo al cuadrado (rad/s²)"
+    },
+    "watt per square meter (W/m²)": {
+      "pt-BR": "watt por metro quadrado (W/m²)",
+      "es": "vatio por metro cuadrado (W/m²)"
+    },
+    "joule per kelvin (J/K)": { "pt-BR": "joule por kelvin (J/K)", "es": "julio por kelvin (J/K)" },
+    "joule per kilogram kelvin (J/(kg·K))": {
+      "pt-BR": "joule por quilograma-kelvin (J/(kg·K))",
+      "es": "julio por kilogramo-kelvin (J/(kg·K))"
+    },
+    "joule per kilogram (J/kg)": {
+      "pt-BR": "joule por quilograma (J/kg)",
+      "es": "julio por kilogramo (J/kg)"
+    },
+    "watt per meter kelvin (W/(m·K))": {
+      "pt-BR": "watt por metro-kelvin (W/(m·K))",
+      "es": "vatio por metro-kelvin (W/(m·K))"
+    },
+    "joule per cubic meter (J/m³)": {
+      "pt-BR": "joule por metro cúbico (J/m³)",
+      "es": "julio por metro cúbico (J/m³)"
+    },
+    "volt per meter (V/m)": { "pt-BR": "volt por metro (V/m)", "es": "voltio por metro (V/m)" },
+    "coulomb per cubic meter (C/m³)": {
+      "pt-BR": "coulomb por metro cúbico (C/m³)",
+      "es": "culombio por metro cúbico (C/m³)"
+    },
+    "coulomb per square meter (C/m²)": {
+      "pt-BR": "coulomb por metro quadrado (C/m²)",
+      "es": "culombio por metro cuadrado (C/m²)"
+    },
+    "farad per meter (F/m)": { "pt-BR": "farad por metro (F/m)", "es": "faradio por metro (F/m)" },
+    "henry per meter (H/m)": { "pt-BR": "henry por metro (H/m)", "es": "henrio por metro (H/m)" },
+    "joule per mole (J/mol)": { "pt-BR": "joule por mol (J/mol)", "es": "julio por mol (J/mol)" },
+    "joule per mole kelvin (J/(mol·K))": {
+      "pt-BR": "joule por mol-kelvin (J/(mol·K))",
+      "es": "julio por mol-kelvin (J/(mol·K))"
+    },
+    "coulomb per kilogram (C/kg)": {
+      "pt-BR": "coulomb por quilograma (C/kg)",
+      "es": "culombio por kilogramo (C/kg)"
+    },
+    "gray per second (Gy/s)": {
+      "pt-BR": "gray por segundo (Gy/s)",
+      "es": "gray por segundo (Gy/s)"
+    },
+    "watt per steradian (W/sr)": {
+      "pt-BR": "watt por esferorradiano (W/sr)",
+      "es": "vatio por estereorradián (W/sr)"
+    },
+    "watt per square meter steradian (W/(m²·sr))": {
+      "pt-BR": "watt por metro quadrado esferorradiano (W/(m²·sr))",
+      "es": "vatio por metro cuadrado estereorradián (W/(m²·sr))"
+    },
+    "katal per cubic meter (kat/m³)": {
+      "pt-BR": "katal por metro cúbico (kat/m³)",
+      "es": "katal por metro cúbico (kat/m³)"
+    },
+    "dollar ($)": { "pt-BR": "dólar ($)", "es": "dólar ($)" },
+    "real (R$)": { "pt-BR": "real (R$)", "es": "real (R$)" },
+    "dimensionless": { "pt-BR": "adimensional", "es": "adimensional" }
+  }
+}
