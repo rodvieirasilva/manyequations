@@ -35,6 +35,19 @@ export function EquationCard({ equation }: EquationCardProps) {
         {summary && (
           <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{summary}</p>
         )}
+
+        {equation.tags && equation.tags.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {equation.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">

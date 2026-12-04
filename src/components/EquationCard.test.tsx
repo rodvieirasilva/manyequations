@@ -17,6 +17,7 @@ describe('EquationCard', () => {
       name: 'Single Var',
       mathValue: { type: 'stex', text: 'x = 1' },
       description: '<p>Test</p>',
+      tags: ['algebra', 'math'],
       author_uid: 'u1',
       variables: [{ id: 'x', name: 'X', mathValue: { type: 'stex', text: 'x' }, toCalc: '1' }],
     };
@@ -26,6 +27,7 @@ describe('EquationCard', () => {
       </LocaleProvider>,
     );
     expect(screen.getByText('Single Var')).toBeInTheDocument();
+    expect(screen.getByText('#algebra')).toBeInTheDocument();
     expect(screen.getByText('1 variable')).toBeInTheDocument();
 
     rerender(

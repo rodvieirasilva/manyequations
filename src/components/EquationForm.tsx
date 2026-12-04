@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Pencil, Plus, Save, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import type { EquationInput, MathValueType, Variable } from '@/types/equation';
+import { useLocale } from '@/lib/i18n';
 import { isValidSlug, toSlug } from '@/lib/slugify';
 import { MathDisplay } from './MathDisplay';
 import { MultiLangDescriptionField } from './MultiLangDescriptionField';
@@ -25,6 +26,7 @@ export function EquationForm({
   onSubmit,
   onCancel,
 }: EquationFormProps) {
+  const { t } = useLocale();
   const initialName =
     mode === 'fork' && initial?.name ? `${initial.name} (Fork)` : (initial?.name ?? '');
   const [name, setName] = useState(initialName);
@@ -36,6 +38,8 @@ export function EquationForm({
     initial?.mathValue?.text ?? '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$',
   );
   const [description, setDescription] = useState(initial?.description ?? '');
+  const [tags, setTags] = useState<string[]>(initial?.tags ?? []);
+  const [tagDraft, setTagDraft] = useState('');
   const [variables, setVariables] = useState<Variable[]>(initial?.variables ?? []);
 
   const [editingVarIdx, setEditingVarIdx] = useState<number | null>(null);
@@ -72,6 +76,14 @@ export function EquationForm({
     }
   };
 
+  const handleAddTag = (raw: string) => {
+    const normalized = raw.trim().toLowerCase().replace(/,+$/, '').trim();
+    if (normalized && !tags.includes(normalized)) {
+      setTags((prev) => [...prev, normalized]);
+    }
+    setTagDraft('');
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (idError) return;
@@ -82,6 +94,7 @@ export function EquationForm({
           name: name.trim(),
           mathValue: { type: mathType, text: mathText },
           description,
+          tags: tags.length > 0 ? tags : undefined,
           author_uid: authorUid,
           variables,
         },
@@ -178,12 +191,61 @@ export function EquationForm({
           </div>
 
           <MultiLangDescriptionField
-            label="Description (Multi-language)"
+            label={t.descriptionMultiLang}
             value={description}
             onChange={setDescription}
             testIdPrefix="desc-lang"
             editorTestId="eq-desc-editor"
           />
+
+          <div>
+            <span className="text-sm font-medium">{t.tagsLabel}</span>
+            <div className="mt-1.5 flex gap-2">
+              <input
+                type="text"
+                value={tagDraft}
+                onChange={(e) => setTagDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    handleAddTag(tagDraft);
+                  }
+                }}
+                placeholder={t.tagsPlaceholder}
+                data-testid="eq-tags-input"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950"
+              />
+              <button
+                type="button"
+                onClick={() => handleAddTag(tagDraft)}
+                data-testid="eq-tag-add-btn"
+                className="shrink-0 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              >
+                {t.addTag}
+              </button>
+            </div>
+            {tags.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                  >
+                    #{tag}
+                    <button
+                      type="button"
+                      onClick={() => setTags((prev) => prev.filter((item) => item !== tag))}
+                      aria-label={`Remove tag ${tag}`}
+                      data-testid={`eq-tag-remove-${tag}`}
+                      className="rounded-full p-0.5 hover:bg-indigo-100 dark:hover:bg-indigo-900"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">

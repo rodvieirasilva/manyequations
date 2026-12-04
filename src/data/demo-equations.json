@@ -53,7 +53,8 @@
         "defaultUnit": "second (s)",
         "quantity": "time"
       }
-    ]
+    ],
+    "tags": ["physics", "kinematics", "acceleration"]
   },
   {
     "id": "average-velocity",
@@ -109,7 +110,8 @@
         "defaultUnit": "second (s)",
         "quantity": "time"
       }
-    ]
+    ],
+    "tags": ["physics", "kinematics", "velocity"]
   },
   {
     "id": "compound-interest",
@@ -177,7 +179,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X"
       }
-    ]
+    ],
+    "tags": ["finance", "math", "interest"]
   },
   {
     "id": "displacement-uniform-motion",
@@ -246,7 +249,8 @@
         "defaultUnit": "second (s)",
         "quantity": "time"
       }
-    ]
+    ],
+    "tags": ["physics", "kinematics", "motion"]
   },
   {
     "id": "gravitational-force",
@@ -311,7 +315,8 @@
         "defaultUnit": "meter (m)",
         "quantity": "length"
       }
-    ]
+    ],
+    "tags": ["physics", "gravity", "astronomy"]
   },
   {
     "id": "ideal-gas-law",
@@ -376,7 +381,8 @@
         "defaultUnit": "kelvin (K)",
         "quantity": "thermodynamic temperature"
       }
-    ]
+    ],
+    "tags": ["chemistry", "thermodynamics", "physics"]
   },
   {
     "id": "kinetic-energy",
@@ -436,7 +442,8 @@
         "defaultUnit": "meter per second (m/s)",
         "quantity": "speed, velocity"
       }
-    ]
+    ],
+    "tags": ["physics", "mechanics", "energy"]
   },
   {
     "id": "newtons-second-law",
@@ -489,7 +496,8 @@
         "defaultUnit": "meter per second squared (m/s²)",
         "quantity": "acceleration"
       }
-    ]
+    ],
+    "tags": ["physics", "mechanics", "force"]
   },
   {
     "id": "ohms-law",
@@ -546,7 +554,8 @@
         "defaultUnit": "ohm (Ω)",
         "quantity": "electric resistance"
       }
-    ]
+    ],
+    "tags": ["physics", "electricity", "circuits"]
   },
   {
     "id": "pythagorean-theorem",
@@ -599,7 +608,8 @@
         "defaultUnit": "meter (m)",
         "quantity": "length"
       }
-    ]
+    ],
+    "tags": ["geometry", "math", "triangles"]
   },
   {
     "id": "quadratic-formula",
@@ -673,7 +683,8 @@
         "defaultUnit": "dimensionless",
         "quantity": "dimensionless"
       }
-    ]
+    ],
+    "tags": ["algebra", "quadratic", "math"]
   },
   {
     "id": "wave-function",
@@ -768,6 +779,7 @@
         "defaultUnit": "second (s)",
         "quantity": "time"
       }
-    ]
+    ],
+    "tags": ["physics", "waves", "optics"]
   }
 ]

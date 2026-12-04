@@ -64,5 +64,6 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X"
     }
-  ]
+  ],
+  "tags": ["finance", "math", "interest"]
 }

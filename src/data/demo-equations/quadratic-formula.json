@@ -70,5 +70,6 @@
       "defaultUnit": "dimensionless",
       "quantity": "dimensionless"
     }
-  ]
+  ],
+  "tags": ["algebra", "quadratic", "math"]
 }

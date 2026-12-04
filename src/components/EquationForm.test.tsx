@@ -37,11 +37,18 @@ describe('EquationForm', () => {
     await user.click(screen.getByTestId('desc-lang-pt-BR'));
     expect(screen.getByTestId('desc-lang-pt-BR')).toHaveAttribute('aria-pressed', 'true');
 
+    await user.type(screen.getByTestId('eq-tags-input'), 'Geometry{Enter}');
+    await user.type(screen.getByTestId('eq-tags-input'), 'circles');
+    await user.click(screen.getByTestId('eq-tag-add-btn'));
+    expect(screen.getByTestId('eq-tag-remove-circles')).toBeInTheDocument();
+    await user.click(screen.getByTestId('eq-tag-remove-circles'));
+
     await user.click(screen.getByTestId('eq-submit-btn'));
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({
         name: 'Area of Circle',
         author_uid: 'u1',
+        tags: ['geometry'],
         variables: [expect.objectContaining({ id: 'A', name: 'Area' })],
       }),
       'area-of-circle',

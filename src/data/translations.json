@@ -64,7 +64,10 @@
     "toCalcLabel": "Formula (toCalc) *",
     "defaultValueLabel": "Default Value",
     "chartAxisLabel": "Chart Axis",
-    "saveVariable": "Save Variable"
+    "saveVariable": "Save Variable",
+    "tagsLabel": "Tags",
+    "tagsPlaceholder": "Add a tag (e.g. physics, algebra)...",
+    "addTag": "Add"
   },
   "pt-BR": {
     "appName": "Many Equations",
@@ -131,7 +134,10 @@
     "toCalcLabel": "Fórmula (toCalc) *",
     "defaultValueLabel": "Valor Padrão",
     "chartAxisLabel": "Eixo do Gráfico",
-    "saveVariable": "Salvar Variável"
+    "saveVariable": "Salvar Variável",
+    "tagsLabel": "Tags",
+    "tagsPlaceholder": "Adicionar tag (ex.: física, álgebra)...",
+    "addTag": "Adicionar"
   },
   "es": {
     "appName": "Many Equations",
@@ -198,6 +204,9 @@
     "toCalcLabel": "Fórmula (toCalc) *",
     "defaultValueLabel": "Valor Predeterminado",
     "chartAxisLabel": "Eje del Gráfico",
-    "saveVariable": "Guardar Variable"
+    "saveVariable": "Guardar Variable",
+    "tagsLabel": "Etiquetas",
+    "tagsPlaceholder": "Agregar etiqueta (ej.: física, álgebra)...",
+    "addTag": "Agregar"
   }
 }

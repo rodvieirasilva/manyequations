@@ -65,5 +65,6 @@
       "defaultUnit": "second (s)",
       "quantity": "time"
     }
-  ]
+  ],
+  "tags": ["physics", "kinematics", "motion"]
 }

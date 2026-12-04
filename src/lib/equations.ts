@@ -61,6 +61,19 @@ function normalizeVariable(raw: unknown): Variable {
   };
 }
 
+function normalizeTags(raw: unknown): string[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const cleaned = Array.from(
+    new Set(
+      raw
+        .filter((t): t is string => typeof t === 'string')
+        .map((t) => t.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  );
+  return cleaned.length > 0 ? cleaned : undefined;
+}
+
 export function fromFirestore(id: string, data: DocumentData): Equation {
   const variables = Array.isArray(data.variables) ? data.variables.map(normalizeVariable) : [];
   return {
@@ -68,6 +81,7 @@ export function fromFirestore(id: string, data: DocumentData): Equation {
     name: typeof data.name === 'string' ? data.name : 'Untitled Equation',
     mathValue: normalizeMathValue(data.mathValue),
     description: typeof data.description === 'string' ? data.description : '',
+    tags: normalizeTags(data.tags),
     author_uid: typeof data.author_uid === 'string' ? data.author_uid : '',
     createAt: (data.createAt as Equation['createAt']) ?? null,
     updateAt: (data.updateAt as Equation['updateAt']) ?? null,
@@ -83,6 +97,7 @@ export function toFirestore(input: EquationInput): Record<string, unknown> {
       text: input.mathValue.text,
     },
     description: input.description,
+    tags: input.tags && input.tags.length > 0 ? input.tags : undefined,
     author_uid: input.author_uid,
     variables: input.variables.map((v) =>
       stripUndefined({

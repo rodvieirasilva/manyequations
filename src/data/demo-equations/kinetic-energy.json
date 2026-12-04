@@ -56,5 +56,6 @@
       "defaultUnit": "meter per second (m/s)",
       "quantity": "speed, velocity"
     }
-  ]
+  ],
+  "tags": ["physics", "mechanics", "energy"]
 }

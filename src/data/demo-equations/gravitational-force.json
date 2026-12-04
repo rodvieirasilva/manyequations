@@ -61,5 +61,6 @@
       "defaultUnit": "meter (m)",
       "quantity": "length"
     }
-  ]
+  ],
+  "tags": ["physics", "gravity", "astronomy"]
 }

@@ -61,5 +61,6 @@
       "defaultUnit": "kelvin (K)",
       "quantity": "thermodynamic temperature"
     }
-  ]
+  ],
+  "tags": ["chemistry", "thermodynamics", "physics"]
 }

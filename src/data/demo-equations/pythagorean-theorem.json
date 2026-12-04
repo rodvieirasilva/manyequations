@@ -49,5 +49,6 @@
       "defaultUnit": "meter (m)",
       "quantity": "length"
     }
-  ]
+  ],
+  "tags": ["geometry", "math", "triangles"]
 }

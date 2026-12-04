@@ -56,14 +56,16 @@ function HomePage() {
       eq,
       name: eq.name,
       description: stripHtml(eq.description),
+      tags: (eq.tags ?? []).join(' '),
       formula: eq.mathValue.text,
       variables: eq.variables.map((v) => `${v.id} ${v.name}`).join(' '),
     }));
     return new Fuse(searchable, {
       keys: [
-        { name: 'name', weight: 0.45 },
+        { name: 'name', weight: 0.4 },
         { name: 'variables', weight: 0.25 },
-        { name: 'description', weight: 0.2 },
+        { name: 'tags', weight: 0.15 },
+        { name: 'description', weight: 0.1 },
         { name: 'formula', weight: 0.1 },
       ],
       threshold: 0.35,

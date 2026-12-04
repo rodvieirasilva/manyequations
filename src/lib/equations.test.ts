@@ -15,6 +15,7 @@ describe('equations converters and demo store', () => {
       name: 'Test Eq',
       mathValue: { type: 'stex', text: '$$a+b$$' },
       description: '<p>desc</p>',
+      tags: [' Physics ', 'physics', 'Mechanics'],
       author_uid: 'u1',
       variables: [
         {
@@ -36,6 +37,7 @@ describe('equations converters and demo store', () => {
     });
 
     expect(eq.id).toBe('abc');
+    expect(eq.tags).toEqual(['physics', 'mechanics']);
     expect(eq.variables).toHaveLength(2);
     expect(eq.variables[0].defaultAxis).toBe('X');
     expect(eq.variables[0].description).toContain('<!-- lang:pt-BR -->');

@@ -53,5 +53,6 @@
       "defaultUnit": "ohm (Ω)",
       "quantity": "electric resistance"
     }
-  ]
+  ],
+  "tags": ["physics", "electricity", "circuits"]
 }

@@ -49,5 +49,6 @@
       "defaultUnit": "meter per second squared (m/s²)",
       "quantity": "acceleration"
     }
-  ]
+  ],
+  "tags": ["physics", "mechanics", "force"]
 }

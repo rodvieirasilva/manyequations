@@ -91,5 +91,6 @@
       "defaultUnit": "second (s)",
       "quantity": "time"
     }
-  ]
+  ],
+  "tags": ["physics", "waves", "optics"]
 }

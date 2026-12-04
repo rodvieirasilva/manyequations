@@ -157,6 +157,21 @@ function EquationDetailPage() {
         </div>
       </div>
 
+      {equation.tags && equation.tags.length > 0 && (
+        <div className="flex flex-wrap gap-2" data-testid="equation-tags">
+          {equation.tags.map((tag) => (
+            <Link
+              key={tag}
+              to="/"
+              search={{ q: tag }}
+              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500/60 dark:hover:text-indigo-400"
+            >
+              #{tag}
+            </Link>
+          ))}
+        </div>
+      )}
+
       <div className="border-b border-slate-200 dark:border-slate-800">
         <nav className="-mb-px flex gap-4 overflow-x-auto sm:gap-6" aria-label="Equation sections">
           {(
