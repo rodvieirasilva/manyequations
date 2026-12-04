@@ -221,10 +221,9 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
           </div>
 
           <MultiLangDescriptionField
-            label="Description (Multi-language)"
+            label="Description"
             value={description}
             onChange={setDescription}
-            testIdPrefix="var-desc-lang"
           />
 
           <div className="flex justify-end gap-2 pt-2">

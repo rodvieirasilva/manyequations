@@ -6,7 +6,6 @@ import {
   getInitialLocale,
   parseLocalizedText,
   resolveLocalizedText,
-  serializeLocalizedText,
   useLocale,
 } from '@/lib/i18n';
 import { LocaleProvider } from './useLocale';
@@ -44,18 +43,21 @@ describe('useLocale & resolveLocalizedText', () => {
     expect(screen.getByTestId('title')).toHaveTextContent('Estudia, calcula');
   });
 
-  it('parses, serializes, and resolves tagged multi-language descriptions', () => {
+  it('parses and resolves tagged multi-language descriptions for any language', () => {
     const tagged =
       '<!-- lang:en --><p>Hello</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Olá</p><!-- /lang -->';
     expect(parseLocalizedText(tagged)).toEqual({ en: '<p>Hello</p>', 'pt-BR': '<p>Olá</p>' });
+    expect(
+      parseLocalizedText('[lang=fr]<p>Bonjour</p>[/lang][lang=de]<p>Hallo</p>[/lang]'),
+    ).toEqual({
+      fr: '<p>Bonjour</p>',
+      de: '<p>Hallo</p>',
+    });
     expect(parseLocalizedText('<p>Plain legacy</p>')).toEqual({ en: '<p>Plain legacy</p>' });
     expect(parseLocalizedText('')).toEqual({});
 
-    expect(serializeLocalizedText({ en: '<p>Only EN</p>' })).toBe('<p>Only EN</p>');
-    expect(serializeLocalizedText({ en: '', 'pt-BR': '' })).toBe('');
-    expect(serializeLocalizedText({ en: '<p>Hello</p>', 'pt-BR': '<p>Olá</p>' })).toBe(tagged);
-
     expect(resolveLocalizedText(tagged, 'pt-BR')).toBe('<p>Olá</p>');
+    expect(resolveLocalizedText('[lang=pt]<p>Olá PT</p>[/lang]', 'pt-BR')).toBe('<p>Olá PT</p>');
     expect(resolveLocalizedText(tagged, 'es')).toBe('<p>Hello</p>');
     expect(
       resolveLocalizedText(

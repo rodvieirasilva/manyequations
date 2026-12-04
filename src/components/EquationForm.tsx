@@ -194,7 +194,6 @@ export function EquationForm({
             label={t.descriptionMultiLang}
             value={description}
             onChange={setDescription}
-            testIdPrefix="desc-lang"
             editorTestId="eq-desc-editor"
           />
 

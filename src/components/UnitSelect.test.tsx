@@ -5,7 +5,7 @@ import { LocaleProvider } from '@/hooks/useLocale';
 import { UnitSelect } from './UnitSelect';
 
 describe('UnitSelect', () => {
-  it('allows selecting a quantity and typing/selecting a unit', async () => {
+  it('searches physical quantities and SI or custom units', async () => {
     const user = userEvent.setup();
     const onQuantityChange = vi.fn();
     const onUnitChange = vi.fn();
@@ -21,10 +21,13 @@ describe('UnitSelect', () => {
       </LocaleProvider>,
     );
 
-    await user.selectOptions(screen.getByLabelText(/physical quantity/i), 'length');
+    const qtyInput = screen.getByTestId('unit-quantity-input');
+    await user.type(qtyInput, 'len');
+    await user.click(screen.getByRole('option', { name: 'length' }));
     expect(onQuantityChange).toHaveBeenCalledWith('length');
 
-    await user.type(screen.getByPlaceholderText(/meter/i), 'm');
-    expect(onUnitChange).toHaveBeenCalled();
+    const unitInput = screen.getByTestId('unit-value-input');
+    await user.type(unitInput, 'km/h');
+    expect(onUnitChange).toHaveBeenLastCalledWith('h');
   });
 });

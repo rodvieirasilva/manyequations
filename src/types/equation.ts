@@ -2,7 +2,7 @@ import type { Timestamp } from 'firebase/firestore';
 
 export type Locale = 'en' | 'pt-BR' | 'es';
 
-export type LocalizedTextMap = Partial<Record<Locale, string>>;
+export type LocalizedTextMap = Record<string, string>;
 
 export type MathValueType = 'stex' | 'html';
 

@@ -17,6 +17,7 @@ export function stripHtml(html: string): string {
   if (!html) return '';
   return sanitizeHtml(html)
     .replace(/<[^>]*>/g, ' ')
+    .replace(/\[\/?lang(?:[=:][^\]]+)?\]/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

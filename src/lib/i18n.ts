@@ -30,7 +30,8 @@ export function getInitialLocale(): Locale {
   return 'en';
 }
 
-const LANG_TAG_RE = /<!--\s*lang:([a-zA-Z-]+)\s*-->([\s\S]*?)<!--\s*\/lang\s*-->/g;
+const LANG_TAG_RE =
+  /<!--\s*lang:([a-zA-Z-]+)\s*-->([\s\S]*?)<!--\s*\/lang\s*-->|\[lang(?:=|:)([a-zA-Z-]+)\]([\s\S]*?)\[\/lang\]/g;
 
 export function parseLocalizedText(raw: string | undefined): LocalizedTextMap {
   if (!raw?.trim()) return {};
@@ -38,9 +39,9 @@ export function parseLocalizedText(raw: string | undefined): LocalizedTextMap {
   let found = false;
   for (const match of raw.matchAll(LANG_TAG_RE)) {
     found = true;
-    const code = match[1] as Locale;
-    const text = match[2]?.trim() ?? '';
-    if (text) {
+    const code = (match[1] ?? match[3] ?? '').trim();
+    const text = (match[2] ?? match[4] ?? '').trim();
+    if (code && text) {
       map[code] = text;
     }
   }
@@ -50,21 +51,18 @@ export function parseLocalizedText(raw: string | undefined): LocalizedTextMap {
   return map;
 }
 
-export function serializeLocalizedText(map: LocalizedTextMap): string {
-  const entries = SUPPORTED_LOCALES.map(
-    (loc) => [loc.code, map[loc.code]?.trim() ?? ''] as const,
-  ).filter(([, text]) => Boolean(text));
-  if (entries.length === 0) return '';
-  if (entries.length === 1 && entries[0][0] === 'en') {
-    return entries[0][1];
-  }
-  return entries.map(([code, text]) => `<!-- lang:${code} -->${text}<!-- /lang -->`).join('\n');
-}
-
 export function resolveLocalizedText(raw: string | undefined, locale: Locale): string {
   const map = parseLocalizedText(raw);
   const direct = map[locale]?.trim();
   if (direct) return direct;
+  const base = locale.split('-')[0]?.toLowerCase();
+  if (base) {
+    for (const [code, val] of Object.entries(map)) {
+      if (code.toLowerCase() === base || code.toLowerCase().startsWith(`${base}-`)) {
+        if (val?.trim()) return val;
+      }
+    }
+  }
   for (const candidate of Object.values(map)) {
     if (candidate?.trim()) return candidate;
   }
