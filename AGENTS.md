@@ -8,7 +8,7 @@ Instructions for AI coding agents and contributors working in this repository.
 - **Hosting & Cost:** Free **Firebase Spark Plan ($0/month)** — static Vite SPA on Firebase Hosting + Cloud Firestore + Firebase Auth (`firebase` v13 modular SDK). No Cloud Functions or Algolia required.
 - **Frontend Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Router (`src/routes/`), TanStack Query, `mathjs`, KaTeX, DOMPurify, Chart.js v4, TipTap, Fuse.js, Lucide Icons.
 - **Legacy v1.0.0:** Preserved at Git tag `1.0.0`.
-- **Docs:** See `docs/v2-modernization-plan.md` and `docs/firestore-schema.md`.
+- **Docs:** See `docs/release.md`, `docs/v2-modernization-plan.md`, and `docs/firestore-schema.md`.
 
 ## Preferred Commands (`mise`)
 

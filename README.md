@@ -76,6 +76,8 @@ Live app: [https://manyequations.web.app](https://manyequations.web.app)
 
 ## Release & Production Guarantees
 
+See [`docs/release.md`](docs/release.md) for the full build, versioning, asset/demo regeneration, and GitHub Actions release guide.
+
 - **No `data-testid` in production**: `scripts/vite-strip-testid.ts` strips all `data-testid` attributes during `npm run build` (verified by `scripts/check-no-testids.sh`).
 - **Build traceability**: Footer displays the app version, short Git commit SHA (linked to GitHub), and UTC build timestamp.
 - **v1.0.0 Legacy Archive**: Preserved at Git tag [`1.0.0`](https://github.com/rodvieirasilva/manyequations/releases/tag/1.0.0).
