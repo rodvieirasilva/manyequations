@@ -124,9 +124,12 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
             <input
               value={mathText}
               onChange={(e) => setMathText(e.target.value)}
-              placeholder="e.g. E_k"
+              placeholder="e.g. E_k or \Delta v"
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
             />
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Optional display symbol (defaults to the identifier if left blank).
+            </p>
             {mathText && (
               <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-950">
                 <MathDisplay value={{ type: mathType, text: mathText }} inline />
@@ -146,6 +149,11 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               data-testid="var-tocalc-input"
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
             />
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              Use other variable IDs and math expressions (<code>+</code>, <code>-</code>,{' '}
+              <code>*</code>, <code>/</code>, <code>Math.sqrt(...)</code>,{' '}
+              <code>Math.pow(...)</code>).
+            </p>
             {!formulaValidation.valid && toCalc && (
               <p className="mt-1 text-xs text-red-600 dark:text-red-400">
                 {formulaValidation.error}
@@ -170,6 +178,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
                 step="any"
                 value={defaultValue}
                 onChange={(e) => setDefaultValue(e.target.value)}
+                placeholder="1"
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
               />
             </label>
@@ -194,6 +203,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
                 step="any"
                 value={startDefaultValue}
                 onChange={(e) => setStartDefaultValue(e.target.value)}
+                placeholder="0"
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
               />
             </label>
@@ -204,6 +214,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
                 step="any"
                 value={endDefaultValue}
                 onChange={(e) => setEndDefaultValue(e.target.value)}
+                placeholder="10"
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
               />
             </label>
@@ -215,10 +226,15 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
                 max={30}
                 value={ticksDefaultValue}
                 onChange={(e) => setTicksDefaultValue(e.target.value)}
+                placeholder="10"
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
               />
             </label>
           </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Default Value prefills the calculator; Start, End, and Ticks (2–30) configure the
+            default chart range when used as the X axis.
+          </p>
 
           <MultiLangDescriptionField
             label="Description"

@@ -182,9 +182,13 @@ export function EquationForm({
               rows={3}
               value={mathText}
               onChange={(e) => setMathText(e.target.value)}
+              placeholder="e.g. $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$"
               data-testid="eq-math-input"
               className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950"
             />
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Enter LaTeX wrapped in <code>$$...$$</code> or HTML. The live preview renders below.
+            </p>
             <div className="flex min-h-16 items-center justify-center rounded-xl bg-slate-50 p-4 dark:bg-slate-950">
               <MathDisplay value={{ type: mathType, text: mathText }} />
             </div>
@@ -223,6 +227,9 @@ export function EquationForm({
                 {t.addTag}
               </button>
             </div>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              Press Enter or comma to add searchable topic tags (e.g. physics, algebra).
+            </p>
             {tags.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {tags.map((tag) => (

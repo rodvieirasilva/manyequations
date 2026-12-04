@@ -112,6 +112,27 @@ export function EquationChart({ equation }: EquationChartProps) {
 
   return (
     <div className="space-y-6" data-testid="equation-chart">
+      <div className="h-80 sm:h-96 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <Line
+          aria-label={`Line chart of ${yVar?.name ?? 'Y'} versus ${xVar?.name ?? 'X'} for ${equation.name}`}
+          options={chartOptions}
+          data={{
+            labels,
+            datasets: [
+              {
+                label: yVar?.name ?? '',
+                data: seriesData,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79, 70, 229, 0.15)',
+                fill: true,
+                tension: 0.25,
+                pointRadius: 4,
+              },
+            ],
+          }}
+        />
+      </div>
+
       <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5 dark:border-slate-800 dark:bg-slate-900">
         {[
           { label: 'X Axis', value: xId, onChange: handleXChange, testId: 'chart-axis-x' },
@@ -196,27 +217,6 @@ export function EquationChart({ equation }: EquationChartProps) {
           ))}
         </div>
       )}
-
-      <div className="h-80 sm:h-96 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <Line
-          aria-label={`Line chart of ${yVar?.name ?? 'Y'} versus ${xVar?.name ?? 'X'} for ${equation.name}`}
-          options={chartOptions}
-          data={{
-            labels,
-            datasets: [
-              {
-                label: yVar?.name ?? '',
-                data: seriesData,
-                borderColor: '#4f46e5',
-                backgroundColor: 'rgba(79, 70, 229, 0.15)',
-                fill: true,
-                tension: 0.25,
-                pointRadius: 4,
-              },
-            ],
-          }}
-        />
-      </div>
     </div>
   );
 }
