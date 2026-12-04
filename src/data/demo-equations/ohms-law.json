@@ -1,0 +1,57 @@
+{
+  "id": "ohms-law",
+  "name": "Ohm's Law",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$V = I \\cdot R$$"
+  },
+  "description": "<p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p>",
+  "author_uid": "other-user",
+  "variables": [
+    {
+      "id": "V",
+      "name": "Voltage",
+      "mathValue": {
+        "type": "stex",
+        "text": "V"
+      },
+      "toCalc": "I * R",
+      "description": "<p>Electric potential difference across the conductor.</p>",
+      "defaultValue": 12,
+      "defaultAxis": "Y",
+      "defaultUnit": "volt (V)",
+      "quantity": "electric potential difference, electromotive force"
+    },
+    {
+      "id": "I",
+      "name": "Current",
+      "mathValue": {
+        "type": "stex",
+        "text": "I"
+      },
+      "toCalc": "V / R",
+      "description": "<p>Electric current flowing through the circuit.</p>",
+      "defaultValue": 2,
+      "startDefaultValue": 0,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "ampere (A)",
+      "quantity": "electric current"
+    },
+    {
+      "id": "R",
+      "name": "Resistance",
+      "mathValue": {
+        "type": "stex",
+        "text": "R"
+      },
+      "toCalc": "V / I",
+      "description": "<p>Electrical resistance.</p>",
+      "defaultValue": 6,
+      "defaultAxis": "",
+      "defaultUnit": "ohm (Ω)",
+      "quantity": "electric resistance"
+    }
+  ]
+}

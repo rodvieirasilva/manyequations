@@ -1,0 +1,56 @@
+{
+  "id": "average-velocity",
+  "name": "Average Velocity",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\overline{v} = \\frac{\\Delta d}{\\Delta t}$$"
+  },
+  "description": "<!-- lang:en --><p>Computes average velocity <code>v̄</code> as the ratio of total displacement <code>Δd</code> to elapsed time <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a velocidade média <code>v̄</code> pela razão entre a variação da distância <code>Δd</code> e o intervalo de tempo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula la velocidad media <code>v̄</code> como la razón entre el desplazamiento <code>Δd</code> y el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "v",
+      "name": "Average Velocity",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\overline{v}"
+      },
+      "toCalc": "dd / dt",
+      "description": "<!-- lang:en --><p>Mean rate of change of position over time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Taxa média de variação da posição no tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Tasa media de cambio de la posición respecto al tiempo.</p><!-- /lang -->",
+      "defaultValue": 20,
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "dd",
+      "name": "Distance Change",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta d"
+      },
+      "toCalc": "v * dt",
+      "description": "<!-- lang:en --><p>Net distance traveled (<code>d_final - d_initial</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Variação da distância percorrida (<code>d_final - d_inicial</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Cambio en la distancia recorrida (<code>d_final - d_inicial</code>).</p><!-- /lang -->",
+      "defaultValue": 100,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "dt",
+      "name": "Time Interval",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta t"
+      },
+      "toCalc": "dd / v",
+      "description": "<!-- lang:en --><p>Duration of the trip (<code>t_final - t_initial</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Intervalo de tempo (<code>t_final - t_inicial</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Intervalo de tiempo (<code>t_final - t_inicial</code>).</p><!-- /lang -->",
+      "defaultValue": 5,
+      "startDefaultValue": 1,
+      "endDefaultValue": 60,
+      "ticksDefaultValue": 20,
+      "defaultAxis": "X",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}

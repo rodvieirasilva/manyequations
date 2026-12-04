@@ -1,0 +1,69 @@
+{
+  "id": "displacement-uniform-motion",
+  "name": "Uniform Motion Displacement",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$s = s_0 + v \\cdot \\Delta t$$"
+  },
+  "description": "<!-- lang:en --><p>Calculates the final position <code>s</code> of an object moving at constant velocity <code>v</code> from initial position <code>s₀</code> over time <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Função horária do deslocamento (MRU): calcula a posição final <code>s</code> de um corpo com velocidade constante <code>v</code> a partir de <code>s₀</code> no intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Función horaria de posición (MRU): calcula la posición final <code>s</code> de un cuerpo con velocidad constante <code>v</code> desde <code>s₀</code> en el intervalo <code>Δt</code>.</p><!-- /lang -->",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "s",
+      "name": "Final Position",
+      "mathValue": {
+        "type": "stex",
+        "text": "s"
+      },
+      "toCalc": "s0 + (v * dt)",
+      "description": "<!-- lang:en --><p>Position of the object at the end of interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição final do objeto ao término do intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición final del objeto al término del intervalo <code>Δt</code>.</p><!-- /lang -->",
+      "defaultValue": 40,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "s0",
+      "name": "Initial Position",
+      "mathValue": {
+        "type": "stex",
+        "text": "s_0"
+      },
+      "toCalc": "s - (v * dt)",
+      "description": "<!-- lang:en --><p>Starting position at <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição inicial em <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición inicial en <code>t = 0</code>.</p><!-- /lang -->",
+      "defaultValue": 0,
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "v",
+      "name": "Constant Velocity",
+      "mathValue": {
+        "type": "stex",
+        "text": "v"
+      },
+      "toCalc": "(s - s0) / dt",
+      "description": "<!-- lang:en --><p>Constant velocity along the path.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade escalar constante durante o movimento.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad constante durante el movimiento.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "dt",
+      "name": "Time Interval",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta t"
+      },
+      "toCalc": "(s - s0) / v",
+      "description": "<!-- lang:en --><p>Elapsed duration of motion.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Intervalo de tempo decorrido.</p><!-- /lang -->\n<!-- lang:es --><p>Intervalo de tiempo transcurrido.</p><!-- /lang -->",
+      "defaultValue": 4,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 20,
+      "defaultAxis": "X",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}

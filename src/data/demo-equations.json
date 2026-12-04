@@ -1,462 +1,53 @@
 [
   {
-    "id": "quadratic-formula",
-    "name": "Quadratic Formula",
+    "id": "average-acceleration",
+    "name": "Average Acceleration",
     "mathValue": {
       "type": "stex",
-      "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
+      "text": "$$\\overline{a} = \\frac{\\Delta v}{\\Delta t}$$"
     },
-    "description": "<!-- lang:en --><p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Resolve qualquer equação do segundo grau na forma <code>ax² + bx + c = 0</code> com <code>a ≠ 0</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Resuelve cualquier ecuación cuadrática de la forma <code>ax² + bx + c = 0</code> donde <code>a ≠ 0</code>.</p><!-- /lang -->",
+    "description": "<!-- lang:en --><p>Computes average acceleration <code>ā</code> from the change in velocity <code>Δv</code> over time interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a aceleração média <code>ā</code> a partir da variação de velocidade <code>Δv</code> no intervalo de tempo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula la aceleración media <code>ā</code> a partir del cambio de velocidad <code>Δv</code> en el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
-      {
-        "id": "x",
-        "name": "Root (positive branch)",
-        "mathValue": { "type": "stex", "text": "x" },
-        "toCalc": "(-b + Math.sqrt(b*b - 4*a*c)) / (2*a)",
-        "description": "<!-- lang:en --><p>The principal root computed using the positive discriminant branch.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>A raiz principal calculada usando o ramo positivo do discriminante.</p><!-- /lang -->\n<!-- lang:es --><p>La raíz principal calculada usando la rama positiva del discriminante.</p><!-- /lang -->",
-        "defaultValue": 2,
-        "defaultAxis": "Y",
-        "defaultUnit": "dimensionless",
-        "quantity": "dimensionless"
-      },
       {
         "id": "a",
-        "name": "Quadratic Coefficient",
-        "mathValue": { "type": "stex", "text": "a" },
-        "toCalc": "-(b*x + c) / (x*x)",
-        "description": "<!-- lang:en --><p>Leading coefficient of <code>x²</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coeficiente líder de <code>x²</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Coeficiente principal de <code>x²</code>.</p><!-- /lang -->",
-        "defaultValue": 1,
-        "startDefaultValue": 1,
-        "endDefaultValue": 10,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X",
-        "defaultUnit": "dimensionless",
-        "quantity": "dimensionless"
-      },
-      {
-        "id": "b",
-        "name": "Linear Coefficient",
-        "mathValue": { "type": "stex", "text": "b" },
-        "toCalc": "-(a*x*x + c) / x",
-        "description": "<!-- lang:en --><p>Coefficient of <code>x</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coeficiente de <code>x</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Coeficiente de <code>x</code>.</p><!-- /lang -->",
-        "defaultValue": -3,
-        "startDefaultValue": -10,
-        "endDefaultValue": 10,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "",
-        "defaultUnit": "dimensionless",
-        "quantity": "dimensionless"
-      },
-      {
-        "id": "c",
-        "name": "Constant Term",
-        "mathValue": { "type": "stex", "text": "c" },
-        "toCalc": "-(a*x*x + b*x)",
-        "description": "<!-- lang:en --><p>Constant y-intercept term.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Termo constante (intercepto em y).</p><!-- /lang -->\n<!-- lang:es --><p>Término constante (intersección con y).</p><!-- /lang -->",
-        "defaultValue": 2,
-        "defaultAxis": "",
-        "defaultUnit": "dimensionless",
-        "quantity": "dimensionless"
-      }
-    ]
-  },
-  {
-    "id": "kinetic-energy",
-    "name": "Kinetic Energy",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$E_k = \\frac{1}{2} m v^2$$"
-    },
-    "description": "<!-- lang:en --><p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Energia cinética clássica de um corpo rígido de massa <strong>m</strong> movendo-se à velocidade <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:es --><p>Energía cinética clásica de un cuerpo rígido con masa <strong>m</strong> moviéndose a velocidad <strong>v</strong>.</p><!-- /lang -->",
-    "author_uid": "demo-user",
-    "variables": [
-      {
-        "id": "Ek",
-        "name": "Kinetic Energy",
-        "mathValue": { "type": "stex", "text": "E_k" },
-        "toCalc": "0.5 * m * v * v",
-        "description": "<p>Energy possessed due to motion.</p>",
-        "defaultValue": 50,
-        "defaultAxis": "Y",
-        "defaultUnit": "joule (J)",
-        "quantity": "energy, work, amount of heat"
-      },
-      {
-        "id": "m",
-        "name": "Mass",
-        "mathValue": { "type": "stex", "text": "m" },
-        "toCalc": "(2 * Ek) / (v * v)",
-        "description": "<p>Inertial mass of the object.</p>",
-        "defaultValue": 4,
-        "startDefaultValue": 1,
-        "endDefaultValue": 20,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "",
-        "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
-      },
-      {
-        "id": "v",
-        "name": "Velocity",
-        "mathValue": { "type": "stex", "text": "v" },
-        "toCalc": "Math.sqrt((2 * Ek) / m)",
-        "description": "<p>Speed of the object.</p>",
-        "defaultValue": 5,
-        "startDefaultValue": 0,
-        "endDefaultValue": 20,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X",
-        "defaultUnit": "meter per second (m/s)",
-        "quantity": "speed, velocity"
-      }
-    ]
-  },
-  {
-    "id": "ohms-law",
-    "name": "Ohm's Law",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$V = I \\cdot R$$"
-    },
-    "description": "<p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p>",
-    "author_uid": "other-user",
-    "variables": [
-      {
-        "id": "V",
-        "name": "Voltage",
-        "mathValue": { "type": "stex", "text": "V" },
-        "toCalc": "I * R",
-        "description": "<p>Electric potential difference across the conductor.</p>",
-        "defaultValue": 12,
-        "defaultAxis": "Y",
-        "defaultUnit": "volt (V)",
-        "quantity": "electric potential difference, electromotive force"
-      },
-      {
-        "id": "I",
-        "name": "Current",
-        "mathValue": { "type": "stex", "text": "I" },
-        "toCalc": "V / R",
-        "description": "<p>Electric current flowing through the circuit.</p>",
-        "defaultValue": 2,
-        "startDefaultValue": 0,
-        "endDefaultValue": 10,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X",
-        "defaultUnit": "ampere (A)",
-        "quantity": "electric current"
-      },
-      {
-        "id": "R",
-        "name": "Resistance",
-        "mathValue": { "type": "stex", "text": "R" },
-        "toCalc": "V / I",
-        "description": "<p>Electrical resistance.</p>",
-        "defaultValue": 6,
-        "defaultAxis": "",
-        "defaultUnit": "ohm (Ω)",
-        "quantity": "electric resistance"
-      }
-    ]
-  },
-  {
-    "id": "compound-interest",
-    "name": "Compound Interest",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$"
-    },
-    "description": "<p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p>",
-    "author_uid": "demo-user",
-    "variables": [
-      {
-        "id": "A",
-        "name": "Final Amount",
-        "mathValue": { "type": "stex", "text": "A" },
-        "toCalc": "P * Math.pow(1 + r / n, n * t)",
-        "description": "<p>Total accumulated value after <code>t</code> years.</p>",
-        "defaultValue": 1647,
-        "defaultAxis": "Y"
-      },
-      {
-        "id": "P",
-        "name": "Principal",
-        "mathValue": { "type": "stex", "text": "P" },
-        "toCalc": "A / Math.pow(1 + r / n, n * t)",
-        "defaultValue": 1000
-      },
-      {
-        "id": "r",
-        "name": "Annual Rate",
-        "mathValue": { "type": "stex", "text": "r" },
-        "toCalc": "n * (Math.pow(A / P, 1 / (n * t)) - 1)",
-        "defaultValue": 0.05
-      },
-      {
-        "id": "n",
-        "name": "Compounds / Year",
-        "mathValue": { "type": "stex", "text": "n" },
-        "toCalc": "12",
-        "defaultValue": 12
-      },
-      {
-        "id": "t",
-        "name": "Time (Years)",
-        "mathValue": { "type": "stex", "text": "t" },
-        "toCalc": "Math.log(A / P) / (n * Math.log(1 + r / n))",
+        "name": "Average Acceleration",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\overline{a}"
+        },
+        "toCalc": "dv / dt",
+        "description": "<!-- lang:en --><p>Rate at which velocity changes over time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Taxa de variação da velocidade ao longo do tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Tasa de cambio de la velocidad a lo largo del tiempo.</p><!-- /lang -->",
         "defaultValue": 10,
-        "startDefaultValue": 1,
-        "endDefaultValue": 30,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X"
-      }
-    ]
-  },
-  {
-    "id": "ideal-gas-law",
-    "name": "Ideal Gas Law",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$P V = n R T$$"
-    },
-    "description": "<p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p>",
-    "author_uid": "demo-user",
-    "variables": [
-      {
-        "id": "P",
-        "name": "Pressure",
-        "mathValue": { "type": "stex", "text": "P" },
-        "toCalc": "(n * 8.314462618 * T) / V",
-        "defaultValue": 101325,
-        "defaultAxis": "Y",
-        "defaultUnit": "pascal (Pa)",
-        "quantity": "pressure, stress"
-      },
-      {
-        "id": "V",
-        "name": "Volume",
-        "mathValue": { "type": "stex", "text": "V" },
-        "toCalc": "(n * 8.314462618 * T) / P",
-        "defaultValue": 0.024465,
-        "startDefaultValue": 0.01,
-        "endDefaultValue": 0.1,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X",
-        "defaultUnit": "cubic meter (m³)",
-        "quantity": "volume"
-      },
-      {
-        "id": "n",
-        "name": "Amount of Substance",
-        "mathValue": { "type": "stex", "text": "n" },
-        "toCalc": "(P * V) / (8.314462618 * T)",
-        "defaultValue": 1,
-        "defaultUnit": "mole (mol)",
-        "quantity": "amount of substance"
-      },
-      {
-        "id": "T",
-        "name": "Temperature",
-        "mathValue": { "type": "stex", "text": "T" },
-        "toCalc": "(P * V) / (n * 8.314462618)",
-        "defaultValue": 298.15,
-        "defaultUnit": "kelvin (K)",
-        "quantity": "thermodynamic temperature"
-      }
-    ]
-  },
-  {
-    "id": "newtons-second-law",
-    "name": "Newton's Second Law",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$F = m \\cdot a$$"
-    },
-    "description": "<p>Force equals mass times acceleration.</p>",
-    "author_uid": "demo-user",
-    "variables": [
-      {
-        "id": "F",
-        "name": "Force",
-        "mathValue": { "type": "stex", "text": "F" },
-        "toCalc": "m * a",
-        "defaultValue": 20,
-        "defaultAxis": "Y",
-        "defaultUnit": "newton (N)",
-        "quantity": "force"
-      },
-      {
-        "id": "m",
-        "name": "Mass",
-        "mathValue": { "type": "stex", "text": "m" },
-        "toCalc": "F / a",
-        "defaultValue": 2,
-        "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
-      },
-      {
-        "id": "a",
-        "name": "Acceleration",
-        "mathValue": { "type": "stex", "text": "a" },
-        "toCalc": "F / m",
-        "defaultValue": 10,
-        "startDefaultValue": 0,
-        "endDefaultValue": 20,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X",
         "defaultUnit": "meter per second squared (m/s²)",
         "quantity": "acceleration"
-      }
-    ]
-  },
-  {
-    "id": "pythagorean-theorem",
-    "name": "Pythagorean Theorem",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$c = \\sqrt{a^2 + b^2}$$"
-    },
-    "description": "<p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p>",
-    "author_uid": "demo-user",
-    "variables": [
-      {
-        "id": "c",
-        "name": "Hypotenuse",
-        "mathValue": { "type": "stex", "text": "c" },
-        "toCalc": "Math.sqrt(a*a + b*b)",
-        "defaultValue": 5,
-        "defaultAxis": "Y",
-        "defaultUnit": "meter (m)",
-        "quantity": "length"
       },
       {
-        "id": "a",
-        "name": "Side A",
-        "mathValue": { "type": "stex", "text": "a" },
-        "toCalc": "Math.sqrt(c*c - b*b)",
-        "defaultValue": 3,
-        "startDefaultValue": 1,
-        "endDefaultValue": 10,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X",
-        "defaultUnit": "meter (m)",
-        "quantity": "length"
-      },
-      {
-        "id": "b",
-        "name": "Side B",
-        "mathValue": { "type": "stex", "text": "b" },
-        "toCalc": "Math.sqrt(c*c - a*a)",
-        "defaultValue": 4,
-        "defaultUnit": "meter (m)",
-        "quantity": "length"
-      }
-    ]
-  },
-  {
-    "id": "gravitational-force",
-    "name": "Newton's Law of Universal Gravitation",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$F = G \\frac{m_1 m_2}{r^2}$$"
-    },
-    "description": "<p>Gravitational attraction <code>F</code> between two masses <code>m₁</code> and <code>m₂</code> separated by distance <code>r</code>.</p>",
-    "author_uid": "demo-user",
-    "variables": [
-      {
-        "id": "F",
-        "name": "Gravitational Force",
-        "mathValue": { "type": "stex", "text": "F" },
-        "toCalc": "(6.6743e-11 * m1 * m2) / (r * r)",
-        "defaultValue": 6.6743e-9,
-        "defaultAxis": "Y",
-        "defaultUnit": "newton (N)",
-        "quantity": "force"
-      },
-      {
-        "id": "m1",
-        "name": "Mass 1",
-        "mathValue": { "type": "stex", "text": "m_1" },
-        "toCalc": "(F * r * r) / (6.6743e-11 * m2)",
-        "defaultValue": 10,
-        "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
-      },
-      {
-        "id": "m2",
-        "name": "Mass 2",
-        "mathValue": { "type": "stex", "text": "m_2" },
-        "toCalc": "(F * r * r) / (6.6743e-11 * m1)",
-        "defaultValue": 10,
-        "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
-      },
-      {
-        "id": "r",
-        "name": "Distance",
-        "mathValue": { "type": "stex", "text": "r" },
-        "toCalc": "Math.sqrt((6.6743e-11 * m1 * m2) / F)",
-        "defaultValue": 1,
-        "startDefaultValue": 1,
-        "endDefaultValue": 10,
-        "ticksDefaultValue": 10,
-        "defaultAxis": "X",
-        "defaultUnit": "meter (m)",
-        "quantity": "length"
-      }
-    ]
-  },
-  {
-    "id": "displacement-uniform-motion",
-    "name": "Uniform Motion Displacement",
-    "mathValue": {
-      "type": "stex",
-      "text": "$$s = s_0 + v \\cdot \\Delta t$$"
-    },
-    "description": "<!-- lang:en --><p>Calculates the final position <code>s</code> of an object moving at constant velocity <code>v</code> from initial position <code>s₀</code> over time <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Função horária do deslocamento (MRU): calcula a posição final <code>s</code> de um corpo com velocidade constante <code>v</code> a partir de <code>s₀</code> no intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Función horaria de posición (MRU): calcula la posición final <code>s</code> de un cuerpo con velocidad constante <code>v</code> desde <code>s₀</code> en el intervalo <code>Δt</code>.</p><!-- /lang -->",
-    "author_uid": "demo-user",
-    "variables": [
-      {
-        "id": "s",
-        "name": "Final Position",
-        "mathValue": { "type": "stex", "text": "s" },
-        "toCalc": "s0 + (v * dt)",
-        "description": "<!-- lang:en --><p>Position of the object at the end of interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição final do objeto ao término do intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición final del objeto al término del intervalo <code>Δt</code>.</p><!-- /lang -->",
+        "id": "dv",
+        "name": "Velocity Change",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta v"
+        },
+        "toCalc": "a * dt",
+        "description": "<!-- lang:en --><p>Difference between final and initial velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Diferença entre a velocidade final e a velocidade inicial.</p><!-- /lang -->\n<!-- lang:es --><p>Diferencia entre la velocidad final y la velocidad inicial.</p><!-- /lang -->",
         "defaultValue": 40,
         "defaultAxis": "Y",
-        "defaultUnit": "meter (m)",
-        "quantity": "length"
-      },
-      {
-        "id": "s0",
-        "name": "Initial Position",
-        "mathValue": { "type": "stex", "text": "s_0" },
-        "toCalc": "s - (v * dt)",
-        "description": "<!-- lang:en --><p>Starting position at <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição inicial em <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición inicial en <code>t = 0</code>.</p><!-- /lang -->",
-        "defaultValue": 0,
-        "defaultUnit": "meter (m)",
-        "quantity": "length"
-      },
-      {
-        "id": "v",
-        "name": "Constant Velocity",
-        "mathValue": { "type": "stex", "text": "v" },
-        "toCalc": "(s - s0) / dt",
-        "description": "<!-- lang:en --><p>Constant velocity along the path.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade escalar constante durante o movimento.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad constante durante el movimiento.</p><!-- /lang -->",
-        "defaultValue": 10,
         "defaultUnit": "meter per second (m/s)",
         "quantity": "speed, velocity"
       },
       {
         "id": "dt",
         "name": "Time Interval",
-        "mathValue": { "type": "stex", "text": "\\Delta t" },
-        "toCalc": "(s - s0) / v",
-        "description": "<!-- lang:en --><p>Elapsed duration of motion.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Intervalo de tempo decorrido.</p><!-- /lang -->\n<!-- lang:es --><p>Intervalo de tiempo transcurrido.</p><!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta t"
+        },
+        "toCalc": "dv / a",
+        "description": "<!-- lang:en --><p>Time elapsed during the change in velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Tempo decorrido durante a variação de velocidade.</p><!-- /lang -->\n<!-- lang:es --><p>Tiempo transcurrido durante el cambio de velocidad.</p><!-- /lang -->",
         "defaultValue": 4,
-        "startDefaultValue": 0,
-        "endDefaultValue": 20,
+        "startDefaultValue": 1,
+        "endDefaultValue": 60,
         "ticksDefaultValue": 20,
         "defaultAxis": "X",
         "defaultUnit": "second (s)",
@@ -477,7 +68,10 @@
       {
         "id": "v",
         "name": "Average Velocity",
-        "mathValue": { "type": "stex", "text": "\\overline{v}" },
+        "mathValue": {
+          "type": "stex",
+          "text": "\\overline{v}"
+        },
         "toCalc": "dd / dt",
         "description": "<!-- lang:en --><p>Mean rate of change of position over time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Taxa média de variação da posição no tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Tasa media de cambio de la posición respecto al tiempo.</p><!-- /lang -->",
         "defaultValue": 20,
@@ -487,7 +81,10 @@
       {
         "id": "dd",
         "name": "Distance Change",
-        "mathValue": { "type": "stex", "text": "\\Delta d" },
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta d"
+        },
         "toCalc": "v * dt",
         "description": "<!-- lang:en --><p>Net distance traveled (<code>d_final - d_initial</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Variação da distância percorrida (<code>d_final - d_inicial</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Cambio en la distancia recorrida (<code>d_final - d_inicial</code>).</p><!-- /lang -->",
         "defaultValue": 100,
@@ -498,7 +95,10 @@
       {
         "id": "dt",
         "name": "Time Interval",
-        "mathValue": { "type": "stex", "text": "\\Delta t" },
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta t"
+        },
         "toCalc": "dd / v",
         "description": "<!-- lang:en --><p>Duration of the trip (<code>t_final - t_initial</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Intervalo de tempo (<code>t_final - t_inicial</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Intervalo de tiempo (<code>t_final - t_inicial</code>).</p><!-- /lang -->",
         "defaultValue": 5,
@@ -512,49 +112,566 @@
     ]
   },
   {
-    "id": "average-acceleration",
-    "name": "Average Acceleration",
+    "id": "compound-interest",
+    "name": "Compound Interest",
     "mathValue": {
       "type": "stex",
-      "text": "$$\\overline{a} = \\frac{\\Delta v}{\\Delta t}$$"
+      "text": "$$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$"
     },
-    "description": "<!-- lang:en --><p>Computes average acceleration <code>ā</code> from the change in velocity <code>Δv</code> over time interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a aceleração média <code>ā</code> a partir da variação de velocidade <code>Δv</code> no intervalo de tempo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula la aceleración media <code>ā</code> a partir del cambio de velocidad <code>Δv</code> en el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
+    "description": "<p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p>",
     "author_uid": "demo-user",
     "variables": [
       {
-        "id": "a",
-        "name": "Average Acceleration",
-        "mathValue": { "type": "stex", "text": "\\overline{a}" },
-        "toCalc": "dv / dt",
-        "description": "<!-- lang:en --><p>Rate at which velocity changes over time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Taxa de variação da velocidade ao longo do tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Tasa de cambio de la velocidad a lo largo del tiempo.</p><!-- /lang -->",
-        "defaultValue": 10,
-        "defaultUnit": "meter per second squared (m/s²)",
-        "quantity": "acceleration"
+        "id": "A",
+        "name": "Final Amount",
+        "mathValue": {
+          "type": "stex",
+          "text": "A"
+        },
+        "toCalc": "P * Math.pow(1 + r / n, n * t)",
+        "description": "<p>Total accumulated value after <code>t</code> years.</p>",
+        "defaultValue": 1647,
+        "defaultAxis": "Y"
       },
       {
-        "id": "dv",
-        "name": "Velocity Change",
-        "mathValue": { "type": "stex", "text": "\\Delta v" },
-        "toCalc": "a * dt",
-        "description": "<!-- lang:en --><p>Difference between final and initial velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Diferença entre a velocidade final e a velocidade inicial.</p><!-- /lang -->\n<!-- lang:es --><p>Diferencia entre la velocidad final y la velocidad inicial.</p><!-- /lang -->",
+        "id": "P",
+        "name": "Principal",
+        "mathValue": {
+          "type": "stex",
+          "text": "P"
+        },
+        "toCalc": "A / Math.pow(1 + r / n, n * t)",
+        "defaultValue": 1000
+      },
+      {
+        "id": "r",
+        "name": "Annual Rate",
+        "mathValue": {
+          "type": "stex",
+          "text": "r"
+        },
+        "toCalc": "n * (Math.pow(A / P, 1 / (n * t)) - 1)",
+        "defaultValue": 0.05
+      },
+      {
+        "id": "n",
+        "name": "Compounds / Year",
+        "mathValue": {
+          "type": "stex",
+          "text": "n"
+        },
+        "toCalc": "12",
+        "defaultValue": 12
+      },
+      {
+        "id": "t",
+        "name": "Time (Years)",
+        "mathValue": {
+          "type": "stex",
+          "text": "t"
+        },
+        "toCalc": "Math.log(A / P) / (n * Math.log(1 + r / n))",
+        "defaultValue": 10,
+        "startDefaultValue": 1,
+        "endDefaultValue": 30,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X"
+      }
+    ]
+  },
+  {
+    "id": "displacement-uniform-motion",
+    "name": "Uniform Motion Displacement",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$s = s_0 + v \\cdot \\Delta t$$"
+    },
+    "description": "<!-- lang:en --><p>Calculates the final position <code>s</code> of an object moving at constant velocity <code>v</code> from initial position <code>s₀</code> over time <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Função horária do deslocamento (MRU): calcula a posição final <code>s</code> de um corpo com velocidade constante <code>v</code> a partir de <code>s₀</code> no intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Función horaria de posición (MRU): calcula la posición final <code>s</code> de un cuerpo con velocidad constante <code>v</code> desde <code>s₀</code> en el intervalo <code>Δt</code>.</p><!-- /lang -->",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "s",
+        "name": "Final Position",
+        "mathValue": {
+          "type": "stex",
+          "text": "s"
+        },
+        "toCalc": "s0 + (v * dt)",
+        "description": "<!-- lang:en --><p>Position of the object at the end of interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição final do objeto ao término do intervalo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición final del objeto al término del intervalo <code>Δt</code>.</p><!-- /lang -->",
         "defaultValue": 40,
         "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "s0",
+        "name": "Initial Position",
+        "mathValue": {
+          "type": "stex",
+          "text": "s_0"
+        },
+        "toCalc": "s - (v * dt)",
+        "description": "<!-- lang:en --><p>Starting position at <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Posição inicial em <code>t = 0</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Posición inicial en <code>t = 0</code>.</p><!-- /lang -->",
+        "defaultValue": 0,
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "v",
+        "name": "Constant Velocity",
+        "mathValue": {
+          "type": "stex",
+          "text": "v"
+        },
+        "toCalc": "(s - s0) / dt",
+        "description": "<!-- lang:en --><p>Constant velocity along the path.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade escalar constante durante o movimento.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad constante durante el movimiento.</p><!-- /lang -->",
+        "defaultValue": 10,
         "defaultUnit": "meter per second (m/s)",
         "quantity": "speed, velocity"
       },
       {
         "id": "dt",
         "name": "Time Interval",
-        "mathValue": { "type": "stex", "text": "\\Delta t" },
-        "toCalc": "dv / a",
-        "description": "<!-- lang:en --><p>Time elapsed during the change in velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Tempo decorrido durante a variação de velocidade.</p><!-- /lang -->\n<!-- lang:es --><p>Tiempo transcurrido durante el cambio de velocidad.</p><!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta t"
+        },
+        "toCalc": "(s - s0) / v",
+        "description": "<!-- lang:en --><p>Elapsed duration of motion.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Intervalo de tempo decorrido.</p><!-- /lang -->\n<!-- lang:es --><p>Intervalo de tiempo transcurrido.</p><!-- /lang -->",
         "defaultValue": 4,
-        "startDefaultValue": 1,
-        "endDefaultValue": 60,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
         "ticksDefaultValue": 20,
         "defaultAxis": "X",
         "defaultUnit": "second (s)",
         "quantity": "time"
+      }
+    ]
+  },
+  {
+    "id": "gravitational-force",
+    "name": "Newton's Law of Universal Gravitation",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$F = G \\frac{m_1 m_2}{r^2}$$"
+    },
+    "description": "<p>Gravitational attraction <code>F</code> between two masses <code>m₁</code> and <code>m₂</code> separated by distance <code>r</code>.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "F",
+        "name": "Gravitational Force",
+        "mathValue": {
+          "type": "stex",
+          "text": "F"
+        },
+        "toCalc": "(6.6743e-11 * m1 * m2) / (r * r)",
+        "defaultValue": 6.6743e-9,
+        "defaultAxis": "Y",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "m1",
+        "name": "Mass 1",
+        "mathValue": {
+          "type": "stex",
+          "text": "m_1"
+        },
+        "toCalc": "(F * r * r) / (6.6743e-11 * m2)",
+        "defaultValue": 10,
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "m2",
+        "name": "Mass 2",
+        "mathValue": {
+          "type": "stex",
+          "text": "m_2"
+        },
+        "toCalc": "(F * r * r) / (6.6743e-11 * m1)",
+        "defaultValue": 10,
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "r",
+        "name": "Distance",
+        "mathValue": {
+          "type": "stex",
+          "text": "r"
+        },
+        "toCalc": "Math.sqrt((6.6743e-11 * m1 * m2) / F)",
+        "defaultValue": 1,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "ideal-gas-law",
+    "name": "Ideal Gas Law",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$P V = n R T$$"
+    },
+    "description": "<p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P",
+        "name": "Pressure",
+        "mathValue": {
+          "type": "stex",
+          "text": "P"
+        },
+        "toCalc": "(n * 8.314462618 * T) / V",
+        "defaultValue": 101325,
+        "defaultAxis": "Y",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "V",
+        "name": "Volume",
+        "mathValue": {
+          "type": "stex",
+          "text": "V"
+        },
+        "toCalc": "(n * 8.314462618 * T) / P",
+        "defaultValue": 0.024465,
+        "startDefaultValue": 0.01,
+        "endDefaultValue": 0.1,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
+      },
+      {
+        "id": "n",
+        "name": "Amount of Substance",
+        "mathValue": {
+          "type": "stex",
+          "text": "n"
+        },
+        "toCalc": "(P * V) / (8.314462618 * T)",
+        "defaultValue": 1,
+        "defaultUnit": "mole (mol)",
+        "quantity": "amount of substance"
+      },
+      {
+        "id": "T",
+        "name": "Temperature",
+        "mathValue": {
+          "type": "stex",
+          "text": "T"
+        },
+        "toCalc": "(P * V) / (n * 8.314462618)",
+        "defaultValue": 298.15,
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      }
+    ]
+  },
+  {
+    "id": "kinetic-energy",
+    "name": "Kinetic Energy",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$E_k = \\frac{1}{2} m v^2$$"
+    },
+    "description": "<!-- lang:en --><p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Energia cinética clássica de um corpo rígido de massa <strong>m</strong> movendo-se à velocidade <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:es --><p>Energía cinética clásica de un cuerpo rígido con masa <strong>m</strong> moviéndose a velocidad <strong>v</strong>.</p><!-- /lang -->",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "Ek",
+        "name": "Kinetic Energy",
+        "mathValue": {
+          "type": "stex",
+          "text": "E_k"
+        },
+        "toCalc": "0.5 * m * v * v",
+        "description": "<p>Energy possessed due to motion.</p>",
+        "defaultValue": 50,
+        "defaultAxis": "Y",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "m",
+        "name": "Mass",
+        "mathValue": {
+          "type": "stex",
+          "text": "m"
+        },
+        "toCalc": "(2 * Ek) / (v * v)",
+        "description": "<p>Inertial mass of the object.</p>",
+        "defaultValue": 4,
+        "startDefaultValue": 1,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "",
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "v",
+        "name": "Velocity",
+        "mathValue": {
+          "type": "stex",
+          "text": "v"
+        },
+        "toCalc": "Math.sqrt((2 * Ek) / m)",
+        "description": "<p>Speed of the object.</p>",
+        "defaultValue": 5,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      }
+    ]
+  },
+  {
+    "id": "newtons-second-law",
+    "name": "Newton's Second Law",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$F = m \\cdot a$$"
+    },
+    "description": "<p>Force equals mass times acceleration.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "F",
+        "name": "Force",
+        "mathValue": {
+          "type": "stex",
+          "text": "F"
+        },
+        "toCalc": "m * a",
+        "defaultValue": 20,
+        "defaultAxis": "Y",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "m",
+        "name": "Mass",
+        "mathValue": {
+          "type": "stex",
+          "text": "m"
+        },
+        "toCalc": "F / a",
+        "defaultValue": 2,
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "a",
+        "name": "Acceleration",
+        "mathValue": {
+          "type": "stex",
+          "text": "a"
+        },
+        "toCalc": "F / m",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      }
+    ]
+  },
+  {
+    "id": "ohms-law",
+    "name": "Ohm's Law",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$V = I \\cdot R$$"
+    },
+    "description": "<p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p>",
+    "author_uid": "other-user",
+    "variables": [
+      {
+        "id": "V",
+        "name": "Voltage",
+        "mathValue": {
+          "type": "stex",
+          "text": "V"
+        },
+        "toCalc": "I * R",
+        "description": "<p>Electric potential difference across the conductor.</p>",
+        "defaultValue": 12,
+        "defaultAxis": "Y",
+        "defaultUnit": "volt (V)",
+        "quantity": "electric potential difference, electromotive force"
+      },
+      {
+        "id": "I",
+        "name": "Current",
+        "mathValue": {
+          "type": "stex",
+          "text": "I"
+        },
+        "toCalc": "V / R",
+        "description": "<p>Electric current flowing through the circuit.</p>",
+        "defaultValue": 2,
+        "startDefaultValue": 0,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "ampere (A)",
+        "quantity": "electric current"
+      },
+      {
+        "id": "R",
+        "name": "Resistance",
+        "mathValue": {
+          "type": "stex",
+          "text": "R"
+        },
+        "toCalc": "V / I",
+        "description": "<p>Electrical resistance.</p>",
+        "defaultValue": 6,
+        "defaultAxis": "",
+        "defaultUnit": "ohm (Ω)",
+        "quantity": "electric resistance"
+      }
+    ]
+  },
+  {
+    "id": "pythagorean-theorem",
+    "name": "Pythagorean Theorem",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$c = \\sqrt{a^2 + b^2}$$"
+    },
+    "description": "<p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "c",
+        "name": "Hypotenuse",
+        "mathValue": {
+          "type": "stex",
+          "text": "c"
+        },
+        "toCalc": "Math.sqrt(a*a + b*b)",
+        "defaultValue": 5,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "a",
+        "name": "Side A",
+        "mathValue": {
+          "type": "stex",
+          "text": "a"
+        },
+        "toCalc": "Math.sqrt(c*c - b*b)",
+        "defaultValue": 3,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "b",
+        "name": "Side B",
+        "mathValue": {
+          "type": "stex",
+          "text": "b"
+        },
+        "toCalc": "Math.sqrt(c*c - a*a)",
+        "defaultValue": 4,
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "quadratic-formula",
+    "name": "Quadratic Formula",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
+    },
+    "description": "<!-- lang:en --><p>Solves any quadratic equation of the form <code>ax² + bx + c = 0</code> where <code>a ≠ 0</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Resolve qualquer equação do segundo grau na forma <code>ax² + bx + c = 0</code> com <code>a ≠ 0</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Resuelve cualquier ecuación cuadrática de la forma <code>ax² + bx + c = 0</code> donde <code>a ≠ 0</code>.</p><!-- /lang -->",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "x",
+        "name": "Root (positive branch)",
+        "mathValue": {
+          "type": "stex",
+          "text": "x"
+        },
+        "toCalc": "(-b + Math.sqrt(b*b - 4*a*c)) / (2*a)",
+        "description": "<!-- lang:en --><p>The principal root computed using the positive discriminant branch.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>A raiz principal calculada usando o ramo positivo do discriminante.</p><!-- /lang -->\n<!-- lang:es --><p>La raíz principal calculada usando la rama positiva del discriminante.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "Y",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      },
+      {
+        "id": "a",
+        "name": "Quadratic Coefficient",
+        "mathValue": {
+          "type": "stex",
+          "text": "a"
+        },
+        "toCalc": "-(b*x + c) / (x*x)",
+        "description": "<!-- lang:en --><p>Leading coefficient of <code>x²</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coeficiente líder de <code>x²</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Coeficiente principal de <code>x²</code>.</p><!-- /lang -->",
+        "defaultValue": 1,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      },
+      {
+        "id": "b",
+        "name": "Linear Coefficient",
+        "mathValue": {
+          "type": "stex",
+          "text": "b"
+        },
+        "toCalc": "-(a*x*x + c) / x",
+        "description": "<!-- lang:en --><p>Coefficient of <code>x</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coeficiente de <code>x</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Coeficiente de <code>x</code>.</p><!-- /lang -->",
+        "defaultValue": -3,
+        "startDefaultValue": -10,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
+      },
+      {
+        "id": "c",
+        "name": "Constant Term",
+        "mathValue": {
+          "type": "stex",
+          "text": "c"
+        },
+        "toCalc": "-(a*x*x + b*x)",
+        "description": "<!-- lang:en --><p>Constant y-intercept term.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Termo constante (intercepto em y).</p><!-- /lang -->\n<!-- lang:es --><p>Término constante (intersección con y).</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "dimensionless",
+        "quantity": "dimensionless"
       }
     ]
   },
@@ -571,7 +688,10 @@
       {
         "id": "y",
         "name": "Wave Displacement",
-        "mathValue": { "type": "stex", "text": "y(x,t)" },
+        "mathValue": {
+          "type": "stex",
+          "text": "y(x,t)"
+        },
         "toCalc": "A * Math.sin(k * x + k * v * t)",
         "description": "<!-- lang:en --><p>Transverse displacement at position <code>x</code> and time <code>t</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Deslocamento transversal na posição <code>x</code> e instante <code>t</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Desplazamiento transversal en la posición <code>x</code> e instante <code>t</code>.</p><!-- /lang -->",
         "defaultValue": 0,
@@ -582,7 +702,10 @@
       {
         "id": "A",
         "name": "Amplitude",
-        "mathValue": { "type": "stex", "text": "A" },
+        "mathValue": {
+          "type": "stex",
+          "text": "A"
+        },
         "toCalc": "y / Math.sin(k * x + k * v * t)",
         "description": "<!-- lang:en --><p>Peak displacement from equilibrium.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Amplitude máxima da onda em relação ao equilíbrio.</p><!-- /lang -->\n<!-- lang:es --><p>Amplitud máxima de la onda respecto al equilibrio.</p><!-- /lang -->",
         "defaultValue": 10,
@@ -592,7 +715,10 @@
       {
         "id": "k",
         "name": "Wave Number",
-        "mathValue": { "type": "stex", "text": "k" },
+        "mathValue": {
+          "type": "stex",
+          "text": "k"
+        },
         "toCalc": "",
         "description": "<!-- lang:en --><p>Spatial angular frequency (<code>2π / λ</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Número de onda angular (<code>2π / λ</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Número de onda angular (<code>2π / λ</code>).</p><!-- /lang -->",
         "defaultValue": 1,
@@ -602,7 +728,10 @@
       {
         "id": "x",
         "name": "Position",
-        "mathValue": { "type": "stex", "text": "x" },
+        "mathValue": {
+          "type": "stex",
+          "text": "x"
+        },
         "toCalc": "",
         "description": "<!-- lang:en --><p>Spatial coordinate along the wave propagation axis.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coordenada espacial ao longo do eixo de propagação.</p><!-- /lang -->\n<!-- lang:es --><p>Coordenada espacial a lo largo del eje de propagación.</p><!-- /lang -->",
         "defaultValue": 0,
@@ -616,7 +745,10 @@
       {
         "id": "v",
         "name": "Wave Speed",
-        "mathValue": { "type": "stex", "text": "v" },
+        "mathValue": {
+          "type": "stex",
+          "text": "v"
+        },
         "toCalc": "",
         "description": "<!-- lang:en --><p>Propagation speed of the wave.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade de propagação da onda.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad de propagación de la onda.</p><!-- /lang -->",
         "defaultValue": 1,
@@ -626,7 +758,10 @@
       {
         "id": "t",
         "name": "Time",
-        "mathValue": { "type": "stex", "text": "t" },
+        "mathValue": {
+          "type": "stex",
+          "text": "t"
+        },
         "toCalc": "",
         "description": "<!-- lang:en --><p>Elapsed time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Instante de tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Instante de tiempo.</p><!-- /lang -->",
         "defaultValue": 0,

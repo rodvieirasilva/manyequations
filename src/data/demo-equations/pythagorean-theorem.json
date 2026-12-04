@@ -1,0 +1,53 @@
+{
+  "id": "pythagorean-theorem",
+  "name": "Pythagorean Theorem",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$c = \\sqrt{a^2 + b^2}$$"
+  },
+  "description": "<p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p>",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "c",
+      "name": "Hypotenuse",
+      "mathValue": {
+        "type": "stex",
+        "text": "c"
+      },
+      "toCalc": "Math.sqrt(a*a + b*b)",
+      "defaultValue": 5,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "a",
+      "name": "Side A",
+      "mathValue": {
+        "type": "stex",
+        "text": "a"
+      },
+      "toCalc": "Math.sqrt(c*c - b*b)",
+      "defaultValue": 3,
+      "startDefaultValue": 1,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "b",
+      "name": "Side B",
+      "mathValue": {
+        "type": "stex",
+        "text": "b"
+      },
+      "toCalc": "Math.sqrt(c*c - a*a)",
+      "defaultValue": 4,
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

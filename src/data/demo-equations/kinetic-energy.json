@@ -1,0 +1,60 @@
+{
+  "id": "kinetic-energy",
+  "name": "Kinetic Energy",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$E_k = \\frac{1}{2} m v^2$$"
+  },
+  "description": "<!-- lang:en --><p>Classical kinetic energy of a rigid body with mass <strong>m</strong> moving at velocity <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Energia cinética clássica de um corpo rígido de massa <strong>m</strong> movendo-se à velocidade <strong>v</strong>.</p><!-- /lang -->\n<!-- lang:es --><p>Energía cinética clásica de un cuerpo rígido con masa <strong>m</strong> moviéndose a velocidad <strong>v</strong>.</p><!-- /lang -->",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "Ek",
+      "name": "Kinetic Energy",
+      "mathValue": {
+        "type": "stex",
+        "text": "E_k"
+      },
+      "toCalc": "0.5 * m * v * v",
+      "description": "<p>Energy possessed due to motion.</p>",
+      "defaultValue": 50,
+      "defaultAxis": "Y",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, amount of heat"
+    },
+    {
+      "id": "m",
+      "name": "Mass",
+      "mathValue": {
+        "type": "stex",
+        "text": "m"
+      },
+      "toCalc": "(2 * Ek) / (v * v)",
+      "description": "<p>Inertial mass of the object.</p>",
+      "defaultValue": 4,
+      "startDefaultValue": 1,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "",
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    },
+    {
+      "id": "v",
+      "name": "Velocity",
+      "mathValue": {
+        "type": "stex",
+        "text": "v"
+      },
+      "toCalc": "Math.sqrt((2 * Ek) / m)",
+      "description": "<p>Speed of the object.</p>",
+      "defaultValue": 5,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    }
+  ]
+}

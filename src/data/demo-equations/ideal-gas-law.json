@@ -1,0 +1,65 @@
+{
+  "id": "ideal-gas-law",
+  "name": "Ideal Gas Law",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$P V = n R T$$"
+  },
+  "description": "<p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p>",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "P",
+      "name": "Pressure",
+      "mathValue": {
+        "type": "stex",
+        "text": "P"
+      },
+      "toCalc": "(n * 8.314462618 * T) / V",
+      "defaultValue": 101325,
+      "defaultAxis": "Y",
+      "defaultUnit": "pascal (Pa)",
+      "quantity": "pressure, stress"
+    },
+    {
+      "id": "V",
+      "name": "Volume",
+      "mathValue": {
+        "type": "stex",
+        "text": "V"
+      },
+      "toCalc": "(n * 8.314462618 * T) / P",
+      "defaultValue": 0.024465,
+      "startDefaultValue": 0.01,
+      "endDefaultValue": 0.1,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "cubic meter (m³)",
+      "quantity": "volume"
+    },
+    {
+      "id": "n",
+      "name": "Amount of Substance",
+      "mathValue": {
+        "type": "stex",
+        "text": "n"
+      },
+      "toCalc": "(P * V) / (8.314462618 * T)",
+      "defaultValue": 1,
+      "defaultUnit": "mole (mol)",
+      "quantity": "amount of substance"
+    },
+    {
+      "id": "T",
+      "name": "Temperature",
+      "mathValue": {
+        "type": "stex",
+        "text": "T"
+      },
+      "toCalc": "(P * V) / (n * 8.314462618)",
+      "defaultValue": 298.15,
+      "defaultUnit": "kelvin (K)",
+      "quantity": "thermodynamic temperature"
+    }
+  ]
+}

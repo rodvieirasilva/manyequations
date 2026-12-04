@@ -1,0 +1,53 @@
+{
+  "id": "newtons-second-law",
+  "name": "Newton's Second Law",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$F = m \\cdot a$$"
+  },
+  "description": "<p>Force equals mass times acceleration.</p>",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "F",
+      "name": "Force",
+      "mathValue": {
+        "type": "stex",
+        "text": "F"
+      },
+      "toCalc": "m * a",
+      "defaultValue": 20,
+      "defaultAxis": "Y",
+      "defaultUnit": "newton (N)",
+      "quantity": "force"
+    },
+    {
+      "id": "m",
+      "name": "Mass",
+      "mathValue": {
+        "type": "stex",
+        "text": "m"
+      },
+      "toCalc": "F / a",
+      "defaultValue": 2,
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    },
+    {
+      "id": "a",
+      "name": "Acceleration",
+      "mathValue": {
+        "type": "stex",
+        "text": "a"
+      },
+      "toCalc": "F / m",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    }
+  ]
+}

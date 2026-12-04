@@ -1,0 +1,95 @@
+{
+  "id": "wave-function",
+  "name": "Sinusoidal Wave Function",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$y(x,t) = A \\sin(kx + kvt)$$"
+  },
+  "description": "<!-- lang:en --><p>Models a traveling sinusoidal wave with amplitude <code>A</code>, wave number <code>k</code>, position <code>x</code>, propagation speed <code>v</code>, and time <code>t</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Descreve uma onda senoidal progressiva com amplitude <code>A</code>, número de onda <code>k</code>, posição <code>x</code>, velocidade de propagação <code>v</code> e tempo <code>t</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Modela una onda sinusoidal viajera con amplitud <code>A</code>, número de onda <code>k</code>, posición <code>x</code>, velocidad de propagación <code>v</code> y tiempo <code>t</code>.</p><!-- /lang -->",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "y",
+      "name": "Wave Displacement",
+      "mathValue": {
+        "type": "stex",
+        "text": "y(x,t)"
+      },
+      "toCalc": "A * Math.sin(k * x + k * v * t)",
+      "description": "<!-- lang:en --><p>Transverse displacement at position <code>x</code> and time <code>t</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Deslocamento transversal na posição <code>x</code> e instante <code>t</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Desplazamiento transversal en la posición <code>x</code> e instante <code>t</code>.</p><!-- /lang -->",
+      "defaultValue": 0,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "A",
+      "name": "Amplitude",
+      "mathValue": {
+        "type": "stex",
+        "text": "A"
+      },
+      "toCalc": "y / Math.sin(k * x + k * v * t)",
+      "description": "<!-- lang:en --><p>Peak displacement from equilibrium.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Amplitude máxima da onda em relação ao equilíbrio.</p><!-- /lang -->\n<!-- lang:es --><p>Amplitud máxima de la onda respecto al equilibrio.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "k",
+      "name": "Wave Number",
+      "mathValue": {
+        "type": "stex",
+        "text": "k"
+      },
+      "toCalc": "",
+      "description": "<!-- lang:en --><p>Spatial angular frequency (<code>2π / λ</code>).</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Número de onda angular (<code>2π / λ</code>).</p><!-- /lang -->\n<!-- lang:es --><p>Número de onda angular (<code>2π / λ</code>).</p><!-- /lang -->",
+      "defaultValue": 1,
+      "defaultUnit": "dimensionless",
+      "quantity": "dimensionless"
+    },
+    {
+      "id": "x",
+      "name": "Position",
+      "mathValue": {
+        "type": "stex",
+        "text": "x"
+      },
+      "toCalc": "",
+      "description": "<!-- lang:en --><p>Spatial coordinate along the wave propagation axis.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Coordenada espacial ao longo do eixo de propagação.</p><!-- /lang -->\n<!-- lang:es --><p>Coordenada espacial a lo largo del eje de propagación.</p><!-- /lang -->",
+      "defaultValue": 0,
+      "startDefaultValue": 0,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 25,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "v",
+      "name": "Wave Speed",
+      "mathValue": {
+        "type": "stex",
+        "text": "v"
+      },
+      "toCalc": "",
+      "description": "<!-- lang:en --><p>Propagation speed of the wave.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade de propagação da onda.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad de propagación de la onda.</p><!-- /lang -->",
+      "defaultValue": 1,
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "t",
+      "name": "Time",
+      "mathValue": {
+        "type": "stex",
+        "text": "t"
+      },
+      "toCalc": "",
+      "description": "<!-- lang:en --><p>Elapsed time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Instante de tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Instante de tiempo.</p><!-- /lang -->",
+      "defaultValue": 0,
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}

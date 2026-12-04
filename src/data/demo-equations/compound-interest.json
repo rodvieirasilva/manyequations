@@ -1,0 +1,68 @@
+{
+  "id": "compound-interest",
+  "name": "Compound Interest",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$"
+  },
+  "description": "<p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p>",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "A",
+      "name": "Final Amount",
+      "mathValue": {
+        "type": "stex",
+        "text": "A"
+      },
+      "toCalc": "P * Math.pow(1 + r / n, n * t)",
+      "description": "<p>Total accumulated value after <code>t</code> years.</p>",
+      "defaultValue": 1647,
+      "defaultAxis": "Y"
+    },
+    {
+      "id": "P",
+      "name": "Principal",
+      "mathValue": {
+        "type": "stex",
+        "text": "P"
+      },
+      "toCalc": "A / Math.pow(1 + r / n, n * t)",
+      "defaultValue": 1000
+    },
+    {
+      "id": "r",
+      "name": "Annual Rate",
+      "mathValue": {
+        "type": "stex",
+        "text": "r"
+      },
+      "toCalc": "n * (Math.pow(A / P, 1 / (n * t)) - 1)",
+      "defaultValue": 0.05
+    },
+    {
+      "id": "n",
+      "name": "Compounds / Year",
+      "mathValue": {
+        "type": "stex",
+        "text": "n"
+      },
+      "toCalc": "12",
+      "defaultValue": 12
+    },
+    {
+      "id": "t",
+      "name": "Time (Years)",
+      "mathValue": {
+        "type": "stex",
+        "text": "t"
+      },
+      "toCalc": "Math.log(A / P) / (n * Math.log(1 + r / n))",
+      "defaultValue": 10,
+      "startDefaultValue": 1,
+      "endDefaultValue": 30,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X"
+    }
+  ]
+}

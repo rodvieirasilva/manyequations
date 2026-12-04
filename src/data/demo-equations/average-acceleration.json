@@ -1,0 +1,56 @@
+{
+  "id": "average-acceleration",
+  "name": "Average Acceleration",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\overline{a} = \\frac{\\Delta v}{\\Delta t}$$"
+  },
+  "description": "<!-- lang:en --><p>Computes average acceleration <code>ā</code> from the change in velocity <code>Δv</code> over time interval <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a aceleração média <code>ā</code> a partir da variação de velocidade <code>Δv</code> no intervalo de tempo <code>Δt</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula la aceleración media <code>ā</code> a partir del cambio de velocidad <code>Δv</code> en el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "a",
+      "name": "Average Acceleration",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\overline{a}"
+      },
+      "toCalc": "dv / dt",
+      "description": "<!-- lang:en --><p>Rate at which velocity changes over time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Taxa de variação da velocidade ao longo do tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Tasa de cambio de la velocidad a lo largo del tiempo.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "dv",
+      "name": "Velocity Change",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta v"
+      },
+      "toCalc": "a * dt",
+      "description": "<!-- lang:en --><p>Difference between final and initial velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Diferença entre a velocidade final e a velocidade inicial.</p><!-- /lang -->\n<!-- lang:es --><p>Diferencia entre la velocidad final y la velocidad inicial.</p><!-- /lang -->",
+      "defaultValue": 40,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "dt",
+      "name": "Time Interval",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta t"
+      },
+      "toCalc": "dv / a",
+      "description": "<!-- lang:en --><p>Time elapsed during the change in velocity.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Tempo decorrido durante a variação de velocidade.</p><!-- /lang -->\n<!-- lang:es --><p>Tiempo transcurrido durante el cambio de velocidad.</p><!-- /lang -->",
+      "defaultValue": 4,
+      "startDefaultValue": 1,
+      "endDefaultValue": 60,
+      "ticksDefaultValue": 20,
+      "defaultAxis": "X",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}
