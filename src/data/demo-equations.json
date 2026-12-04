@@ -309,5 +309,102 @@
         "quantity": "acceleration"
       }
     ]
+  },
+  {
+    "id": "pythagorean-theorem",
+    "name": "Pythagorean Theorem",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$c = \\sqrt{a^2 + b^2}$$"
+    },
+    "description": "<p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "c",
+        "name": "Hypotenuse",
+        "mathValue": { "type": "stex", "text": "c" },
+        "toCalc": "Math.sqrt(a*a + b*b)",
+        "defaultValue": 5,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "a",
+        "name": "Side A",
+        "mathValue": { "type": "stex", "text": "a" },
+        "toCalc": "Math.sqrt(c*c - b*b)",
+        "defaultValue": 3,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "b",
+        "name": "Side B",
+        "mathValue": { "type": "stex", "text": "b" },
+        "toCalc": "Math.sqrt(c*c - a*a)",
+        "defaultValue": 4,
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "gravitational-force",
+    "name": "Newton's Law of Universal Gravitation",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$F = G \\frac{m_1 m_2}{r^2}$$"
+    },
+    "description": "<p>Gravitational attraction <code>F</code> between two masses <code>m₁</code> and <code>m₂</code> separated by distance <code>r</code>.</p>",
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "F",
+        "name": "Gravitational Force",
+        "mathValue": { "type": "stex", "text": "F" },
+        "toCalc": "(6.6743e-11 * m1 * m2) / (r * r)",
+        "defaultValue": 6.6743e-9,
+        "defaultAxis": "Y",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "m1",
+        "name": "Mass 1",
+        "mathValue": { "type": "stex", "text": "m_1" },
+        "toCalc": "(F * r * r) / (6.6743e-11 * m2)",
+        "defaultValue": 10,
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "m2",
+        "name": "Mass 2",
+        "mathValue": { "type": "stex", "text": "m_2" },
+        "toCalc": "(F * r * r) / (6.6743e-11 * m1)",
+        "defaultValue": 10,
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "r",
+        "name": "Distance",
+        "mathValue": { "type": "stex", "text": "r" },
+        "toCalc": "Math.sqrt((6.6743e-11 * m1 * m2) / F)",
+        "defaultValue": 1,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
   }
 ]

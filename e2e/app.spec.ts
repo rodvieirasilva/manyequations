@@ -93,6 +93,64 @@ test.describe('ManyEquations v2 E2E', () => {
     await expect(page.getByTestId('nav-sign-in')).toBeVisible();
   });
 
+  test('computes and asserts expected values across all variables when inputs vary', async ({
+    page,
+  }) => {
+    await page.goto('/equations/quadratic-formula');
+    await expect(page.getByTestId('equation-title')).toHaveText('Quadratic Formula');
+
+    // Default values (a=1, b=-3, c=2, x=2): assert x
+    await expect(page.getByTestId('calc-result-x')).toContainText('2');
+
+    // Vary a, b, c -> assert expected x
+    await page.getByTestId('calc-input-x-a').fill('1');
+    await page.getByTestId('calc-input-x-b').fill('-5');
+    await page.getByTestId('calc-input-x-c').fill('6');
+    await expect(page.getByTestId('calc-result-x')).toContainText('3');
+
+    await page.getByTestId('calc-input-x-a').fill('2');
+    await page.getByTestId('calc-input-x-b').fill('-7');
+    await page.getByTestId('calc-input-x-c').fill('3');
+    await expect(page.getByTestId('calc-result-x')).toContainText('3');
+
+    await page.getByTestId('calc-input-x-a').fill('1');
+    await page.getByTestId('calc-input-x-b').fill('0');
+    await page.getByTestId('calc-input-x-c').fill('-16');
+    await expect(page.getByTestId('calc-result-x')).toContainText('4');
+
+    // Negative discriminant => complex error
+    await page.getByTestId('calc-input-x-a').fill('1');
+    await page.getByTestId('calc-input-x-b').fill('2');
+    await page.getByTestId('calc-input-x-c').fill('5');
+    await expect(page.getByTestId('calc-error-x')).toContainText(/complex/i);
+
+    // Expand and verify solving for a, b, and c with known values (a=1, b=-5, c=6, x=3)
+    await page.getByTestId('variable-toggle-a').click();
+    await page.getByTestId('calc-input-a-b').fill('-5');
+    await page.getByTestId('calc-input-a-c').fill('6');
+    await page.getByTestId('calc-input-a-x').fill('3');
+    await expect(page.getByTestId('calc-result-a')).toContainText('1');
+
+    await page.getByTestId('variable-toggle-b').click();
+    await page.getByTestId('calc-input-b-a').fill('1');
+    await page.getByTestId('calc-input-b-c').fill('6');
+    await page.getByTestId('calc-input-b-x').fill('3');
+    await expect(page.getByTestId('calc-result-b')).toContainText('-5');
+
+    await page.getByTestId('variable-toggle-c').click();
+    await page.getByTestId('calc-input-c-a').fill('1');
+    await page.getByTestId('calc-input-c-b').fill('-5');
+    await page.getByTestId('calc-input-c-x').fill('3');
+    await expect(page.getByTestId('calc-result-c')).toContainText('6');
+
+    // Also verify Pythagorean Theorem (3-4-5 and 5-12-13 triangles)
+    await page.goto('/equations/pythagorean-theorem');
+    await expect(page.getByTestId('calc-result-c')).toContainText('5');
+    await page.getByTestId('calc-input-c-a').fill('5');
+    await page.getByTestId('calc-input-c-b').fill('12');
+    await expect(page.getByTestId('calc-result-c')).toContainText('13');
+  });
+
   test('supports legacy v1 redirects and AI deep-linking params', async ({ page }) => {
     await page.goto('/home');
     await expect(page).toHaveURL('/');
