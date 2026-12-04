@@ -14,4 +14,4 @@ npm run build
 ./scripts/check-no-testids.sh
 
 echo "==> Deploying to Firebase Hosting & Firestore rules..."
-npx firebase deploy --only hosting,firestore
+firebase deploy --only hosting,firestore
