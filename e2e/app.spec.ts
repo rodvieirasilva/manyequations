@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test.describe('ManyEquations v2 E2E', () => {
   test('searches equations, clears search, views details, calculates, exports, and plots chart', async ({
@@ -213,5 +214,36 @@ test.describe('ManyEquations v2 E2E', () => {
         () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
       ),
     ).toBe(true);
+  });
+
+  test('passes WCAG 2.1 AA accessibility checks in light and dark modes', async ({ page }) => {
+    const assertAccessible = async () => {
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    };
+
+    // Home (light & dark)
+    await page.goto('/');
+    await expect(page.getByTestId('equations-grid')).toBeVisible();
+    await assertAccessible();
+
+    await page.getByTestId('theme-toggle').click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await assertAccessible();
+
+    // Equation detail (Variables & Chart tabs in dark mode, then light mode)
+    await page.goto('/equations/quadratic-formula');
+    await expect(page.getByTestId('equation-title')).toBeVisible();
+    await assertAccessible();
+
+    await page.getByTestId('tab-chart').click();
+    await expect(page.getByTestId('equation-chart')).toBeVisible();
+    await assertAccessible();
+
+    // Sign-in page
+    await page.goto('/auth/sign-in');
+    await assertAccessible();
   });
 });

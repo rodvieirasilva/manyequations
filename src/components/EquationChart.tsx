@@ -199,6 +199,7 @@ export function EquationChart({ equation }: EquationChartProps) {
 
       <div className="h-80 sm:h-96 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <Line
+          aria-label={`Line chart of ${yVar?.name ?? 'Y'} versus ${xVar?.name ?? 'X'} for ${equation.name}`}
           options={chartOptions}
           data={{
             labels,

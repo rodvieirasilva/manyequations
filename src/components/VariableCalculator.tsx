@@ -153,7 +153,9 @@ export function VariableCalculator({
               >
                 {computed.value !== null ? Number(computed.value.toPrecision(8)) : '-'}{' '}
                 {variable.defaultUnit && (
-                  <span className="text-xs font-normal text-slate-500">{variable.defaultUnit}</span>
+                  <span className="text-xs font-normal text-slate-600 dark:text-slate-400">
+                    {variable.defaultUnit}
+                  </span>
                 )}
               </span>
             )}
