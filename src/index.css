@@ -8,6 +8,19 @@
     scroll-behavior: smooth;
   }
 
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
   .prose-content p {
     margin-bottom: 0.75rem;
   }

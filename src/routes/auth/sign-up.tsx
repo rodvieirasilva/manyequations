@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from 'react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { UserPlus } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useAuthForm } from '@/hooks/useAuthForm';
 import { useToast } from '@/components/Toast';
 import { AuthFormShell } from '@/components/AuthFormShell';
 
@@ -13,25 +13,13 @@ function SignUpPage() {
   const navigate = useNavigate();
   const { signUp } = useAuth();
   const { showToast } = useToast();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState('');
+  const { email, setEmail, password, setPassword, submitting, error, handleSubmit } = useAuthForm();
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setSubmitting(true);
-    try {
-      await signUp(email, password);
-      showToast('Verification email sent!', 'success');
-      void navigate({ to: '/auth/verify-email' });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Sign-up failed');
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const onSubmit = handleSubmit(async () => {
+    await signUp(email, password);
+    showToast('Verification email sent!', 'success');
+    void navigate({ to: '/auth/verify-email' });
+  }, 'Sign-up failed');
 
   return (
     <AuthFormShell
@@ -42,7 +30,7 @@ function SignUpPage() {
       password={password}
       onEmailChange={setEmail}
       onPasswordChange={setPassword}
-      onSubmit={handleSubmit}
+      onSubmit={onSubmit}
       submitLabel="Sign Up"
       submittingLabel="Creating account..."
       submitting={submitting}

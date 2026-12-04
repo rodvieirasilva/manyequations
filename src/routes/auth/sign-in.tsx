@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from 'react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { LogIn } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useAuthForm } from '@/hooks/useAuthForm';
 import { useToast } from '@/components/Toast';
 import { AuthFormShell } from '@/components/AuthFormShell';
 
@@ -17,39 +17,21 @@ function SignInPage() {
   const navigate = useNavigate();
   const { signIn, signInWithGoogle } = useAuth();
   const { showToast } = useToast();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState('');
+  const { email, setEmail, password, setPassword, submitting, error, runAction, handleSubmit } =
+    useAuthForm();
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setSubmitting(true);
-    try {
-      await signIn(email, password);
-      showToast('Signed in successfully.', 'success');
-      void navigate({ to: redirect || '/' });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Sign-in failed');
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const onSubmit = handleSubmit(async () => {
+    await signIn(email, password);
+    showToast('Signed in successfully.', 'success');
+    void navigate({ to: redirect || '/' });
+  }, 'Sign-in failed');
 
-  const handleGoogle = async () => {
-    setError('');
-    setSubmitting(true);
-    try {
+  const handleGoogle = () =>
+    runAction(async () => {
       await signInWithGoogle();
       showToast('Signed in with Google.', 'success');
       void navigate({ to: redirect || '/' });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-in failed');
-    } finally {
-      setSubmitting(false);
-    }
-  };
+    }, 'Google sign-in failed');
 
   return (
     <AuthFormShell
@@ -60,7 +42,7 @@ function SignInPage() {
       password={password}
       onEmailChange={setEmail}
       onPasswordChange={setPassword}
-      onSubmit={handleSubmit}
+      onSubmit={onSubmit}
       submitLabel="Sign In"
       submittingLabel="Signing in..."
       submitting={submitting}

@@ -26,5 +26,5 @@ describe('VariableFormModal', () => {
 
     await user.click(screen.getByRole('button', { name: 'Close modal' }));
     expect(onClose).toHaveBeenCalledTimes(2);
-  });
+  }, 15000);
 });

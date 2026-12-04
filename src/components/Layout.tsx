@@ -12,7 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
-import { SUPPORTED_LOCALES, useLocale } from '@/lib/i18n';
+import { useLocale } from '@/lib/i18n';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { useTheme } from '@/hooks/useTheme';
 import {
   APP_VERSION,
@@ -85,27 +86,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="hidden md:flex items-center gap-2">
-            <div
-              role="group"
-              aria-label="Language"
-              className="inline-flex rounded-lg border border-slate-200 p-0.5 dark:border-slate-800"
-            >
-              {SUPPORTED_LOCALES.map((loc) => (
-                <button
-                  key={loc.code}
-                  type="button"
-                  onClick={() => setLocale(loc.code)}
-                  data-testid={`locale-${loc.code}`}
-                  className={`rounded-md px-2 py-1 text-xs font-medium transition ${
-                    locale === loc.code
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                  }`}
-                >
-                  {loc.label}
-                </button>
-              ))}
-            </div>
+            <LanguageSwitcher value={locale} onChange={setLocale} testIdPrefix="locale" />
             <button
               type="button"
               onClick={toggleTheme}
@@ -235,26 +216,13 @@ export function Layout({ children }: { children: ReactNode }) {
                   {t.navNew}
                 </Link>
               </nav>
-              <div
-                role="group"
-                aria-label="Language"
-                className="mt-4 inline-flex w-full justify-between rounded-lg border border-slate-200 p-1 dark:border-slate-800"
-              >
-                {SUPPORTED_LOCALES.map((loc) => (
-                  <button
-                    key={loc.code}
-                    type="button"
-                    onClick={() => setLocale(loc.code)}
-                    data-testid={`mobile-locale-${loc.code}`}
-                    className={`flex-1 rounded-md px-2 py-1.5 text-xs font-medium transition ${
-                      locale === loc.code
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                    }`}
-                  >
-                    {loc.label}
-                  </button>
-                ))}
+              <div className="mt-4">
+                <LanguageSwitcher
+                  value={locale}
+                  onChange={setLocale}
+                  testIdPrefix="mobile-locale"
+                  fullWidth
+                />
               </div>
             </div>
 
