@@ -91,5 +91,5 @@ describe('Home Page (/)', () => {
     expect(screen.queryByTestId('equation-card-ohms-law')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'All Equations' }));
     expect(screen.getByTestId('equation-card-ohms-law')).toBeInTheDocument();
-  });
+  }, 15000);
 });

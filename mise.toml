@@ -57,6 +57,10 @@ run = "./scripts/generate-gif.sh"
 description = "Index src/data/demo-equations/*.json into src/data/demo-equations.json"
 run = "node scripts/index-demo.mjs"
 
+[tasks."sync:secrets"]
+description = "Sync Firebase Web SDK config & deploy service account to GitHub Actions secrets"
+run = "./scripts/sync-secrets.sh"
+
 [tasks.check]
 description = "Run all quality, lint, dead-code, duplicate, and coverage checks"
 run = """
