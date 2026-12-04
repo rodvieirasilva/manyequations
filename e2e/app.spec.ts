@@ -160,12 +160,56 @@ test.describe('ManyEquations v2 E2E', () => {
     await expect(page.getByTestId('calc-result-x')).toContainText('3');
   });
 
-  test('opens mobile navigation drawer on small viewports', async ({ page }) => {
+  test('is responsive on mobile (390px) and tablet (768px) without horizontal overflow', async ({
+    page,
+  }) => {
+    // Mobile viewport (390x844)
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
+    await expect(page.getByTestId('equations-grid')).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
+
     await page.getByTestId('mobile-menu-open').click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.getByTestId('mobile-menu-close').click();
     await expect(page.getByRole('dialog')).toBeHidden();
+
+    await page.goto('/equations/quadratic-formula');
+    await expect(page.getByTestId('equation-title')).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
+
+    await page.getByTestId('tab-chart').click();
+    await expect(page.getByTestId('equation-chart')).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
+
+    // Tablet viewport (768x1024)
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/');
+    await expect(page.getByTestId('nav-new-equation')).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
+
+    await page.goto('/equations/quadratic-formula');
+    await expect(page.getByTestId('calc-result-x')).toContainText('2');
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
   });
 });

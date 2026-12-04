@@ -156,7 +156,7 @@ function EquationDetailPage() {
       </div>
 
       <div className="border-b border-slate-200 dark:border-slate-800">
-        <nav className="-mb-px flex gap-6" aria-label="Equation sections">
+        <nav className="-mb-px flex gap-4 overflow-x-auto sm:gap-6" aria-label="Equation sections">
           {(
             [
               { id: 'variables', label: 'Variables & Calculator', icon: SlidersHorizontal },
@@ -171,7 +171,7 @@ function EquationDetailPage() {
                 type="button"
                 onClick={() => setActiveTab(id)}
                 data-testid={`tab-${id}`}
-                className={`inline-flex items-center gap-2 border-b-2 py-3 text-sm font-medium transition ${
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 py-3 text-sm font-medium transition ${
                   active
                     ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
                     : [
