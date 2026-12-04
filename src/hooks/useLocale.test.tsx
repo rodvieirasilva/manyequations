@@ -57,6 +57,12 @@ describe('useLocale & resolveLocalizedText', () => {
 
     expect(resolveLocalizedText(tagged, 'pt-BR')).toBe('<p>Olá</p>');
     expect(resolveLocalizedText(tagged, 'es')).toBe('<p>Hello</p>');
+    expect(
+      resolveLocalizedText(
+        '<!-- lang:pt-BR --><p>Primeiro</p><!-- /lang --><!-- lang:en --><p>Second</p><!-- /lang -->',
+        'es',
+      ),
+    ).toBe('<p>Primeiro</p>');
     expect(resolveLocalizedText('<!-- lang:es --><p>Hola</p><!-- /lang -->', 'en')).toBe(
       '<p>Hola</p>',
     );

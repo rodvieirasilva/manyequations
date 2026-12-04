@@ -224,7 +224,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   onClick={() => setMobileOpen(false)}
                   className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
-                  Explore Equations
+                  {t.navExplore}
                 </Link>
                 <Link
                   to="/equations/new"
@@ -232,9 +232,30 @@ export function Layout({ children }: { children: ReactNode }) {
                   className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/50"
                 >
                   <PlusCircle className="h-4 w-4" />
-                  New Equation
+                  {t.navNew}
                 </Link>
               </nav>
+              <div
+                role="group"
+                aria-label="Language"
+                className="mt-4 inline-flex w-full justify-between rounded-lg border border-slate-200 p-1 dark:border-slate-800"
+              >
+                {SUPPORTED_LOCALES.map((loc) => (
+                  <button
+                    key={loc.code}
+                    type="button"
+                    onClick={() => setLocale(loc.code)}
+                    data-testid={`mobile-locale-${loc.code}`}
+                    className={`flex-1 rounded-md px-2 py-1.5 text-xs font-medium transition ${
+                      locale === loc.code
+                        ? 'bg-indigo-600 text-white'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    }`}
+                  >
+                    {loc.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
@@ -252,7 +273,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 dark:border-red-900/50 dark:text-red-400"
                   >
                     <LogOut className="h-4 w-4" />
-                    Sign Out
+                    {t.navSignOut}
                   </button>
                 </div>
               ) : (
@@ -262,7 +283,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2.5 text-sm font-medium text-white"
                 >
                   <LogIn className="h-4 w-4" />
-                  Sign In
+                  {t.navSignIn}
                 </Link>
               )}
             </div>

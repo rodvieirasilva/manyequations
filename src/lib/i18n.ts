@@ -24,7 +24,7 @@ export function getInitialLocale(): Locale {
   if (typeof window === 'undefined') return 'en';
   const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
   if (stored === 'en' || stored === 'pt-BR' || stored === 'es') return stored;
-  const nav = window.navigator.language?.toLowerCase() ?? '';
+  const nav = (window.navigator.language || window.navigator.languages?.[0] || '').toLowerCase();
   if (nav.startsWith('pt')) return 'pt-BR';
   if (nav.startsWith('es')) return 'es';
   return 'en';
@@ -65,8 +65,6 @@ export function resolveLocalizedText(raw: string | undefined, locale: Locale): s
   const map = parseLocalizedText(raw);
   const direct = map[locale]?.trim();
   if (direct) return direct;
-  const enFallback = map.en?.trim();
-  if (enFallback) return enFallback;
   for (const candidate of Object.values(map)) {
     if (candidate?.trim()) return candidate;
   }
