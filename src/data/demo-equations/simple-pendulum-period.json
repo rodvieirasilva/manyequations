@@ -1,0 +1,45 @@
+{
+  "id": "simple-pendulum-period",
+  "name": "Simple Pendulum Period",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$T = 2\\pi \\sqrt{\\frac{L}{g}}$$"
+  },
+  "description": "<!-- lang:en --><p>Oscillation period <code>T</code> of an ideal simple pendulum of length <code>L</code> under gravitational acceleration <code>g</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Período de oscilação <code>T</code> de um pêndulo simples ideal de comprimento <code>L</code> sob aceleração gravitacional <code>g</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Período de oscilación <code>T</code> de un péndulo simple ideal de longitud <code>L</code> bajo aceleración gravitatoria <code>g</code>.</p><!-- /lang -->",
+  "tags": ["physics", "mechanics", "oscillations"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "T",
+      "name": "Period",
+      "mathValue": { "type": "stex", "text": "T" },
+      "toCalc": "2 * Math.PI * Math.sqrt(L / g)",
+      "defaultValue": 2.0064092925890407,
+      "defaultAxis": "Y",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    },
+    {
+      "id": "L",
+      "name": "Length",
+      "mathValue": { "type": "stex", "text": "L" },
+      "toCalc": "(g * T * T) / (4 * Math.PI * Math.PI)",
+      "defaultValue": 1,
+      "startDefaultValue": 0.2,
+      "endDefaultValue": 5,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "g",
+      "name": "Gravity",
+      "mathValue": { "type": "stex", "text": "g" },
+      "toCalc": "(4 * Math.PI * Math.PI * L) / (T * T)",
+      "defaultValue": 9.80665,
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    }
+  ]
+}

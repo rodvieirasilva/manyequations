@@ -1,0 +1,45 @@
+{
+  "id": "escape-velocity",
+  "name": "Escape Velocity",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$v_e = \\sqrt{\\frac{2 G M}{r}}$$"
+  },
+  "description": "<!-- lang:en --><p>Minimum speed <code>vₑ</code> needed to escape the gravitational pull of a body of mass <code>M</code> from radius <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade mínima <code>vₑ</code> necessária para escapar do campo gravitacional de um corpo de massa <code>M</code> a partir do raio <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad mínima <code>vₑ</code> necesaria para escapar de la atracción gravitatoria de un cuerpo de masa <code>M</code> desde un radio <code>r</code>.</p><!-- /lang -->",
+  "tags": ["physics", "astronomy", "gravity"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "ve",
+      "name": "Escape Velocity",
+      "mathValue": { "type": "stex", "text": "v_e" },
+      "toCalc": "Math.sqrt((2 * 6.6743e-11 * M) / r)",
+      "defaultValue": 11186,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "M",
+      "name": "Central Mass",
+      "mathValue": { "type": "stex", "text": "M" },
+      "toCalc": "(ve * ve * r) / (2 * 6.6743e-11)",
+      "defaultValue": 5.972e24,
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    },
+    {
+      "id": "r",
+      "name": "Radius",
+      "mathValue": { "type": "stex", "text": "r" },
+      "toCalc": "(2 * 6.6743e-11 * M) / (ve * ve)",
+      "defaultValue": 6371000,
+      "startDefaultValue": 1000000,
+      "endDefaultValue": 20000000,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

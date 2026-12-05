@@ -1,0 +1,36 @@
+{
+  "id": "sphere-volume",
+  "name": "Volume of a Sphere",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$V = \\frac{4}{3} \\pi r^3$$"
+  },
+  "description": "<!-- lang:en --><p>Computes the 3D volume <code>V</code> of a sphere with radius <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula o volume tridimensional <code>V</code> de uma esfera de raio <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula el volumen tridimensional <code>V</code> de una esfera de radio <code>r</code>.</p><!-- /lang -->",
+  "tags": ["geometry", "math", "volume"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "V",
+      "name": "Volume",
+      "mathValue": { "type": "stex", "text": "V" },
+      "toCalc": "(4 / 3) * Math.PI * Math.pow(r, 3)",
+      "defaultValue": 33.510321638291124,
+      "defaultAxis": "Y",
+      "defaultUnit": "cubic meter (m³)",
+      "quantity": "volume"
+    },
+    {
+      "id": "r",
+      "name": "Radius",
+      "mathValue": { "type": "stex", "text": "r" },
+      "toCalc": "Math.cbrt((3 * V) / (4 * Math.PI))",
+      "defaultValue": 2,
+      "startDefaultValue": 0,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

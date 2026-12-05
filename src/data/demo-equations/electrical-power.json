@@ -1,0 +1,45 @@
+{
+  "id": "electrical-power",
+  "name": "Electrical Power",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$P = V \\cdot I$$"
+  },
+  "description": "<!-- lang:en --><p>Electric power <code>P</code> dissipated or delivered by voltage <code>V</code> and current <code>I</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Potência elétrica <code>P</code> dissipada ou fornecida pela tensão <code>V</code> e corrente <code>I</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Potencia eléctrica <code>P</code> disipada o entregada por el voltaje <code>V</code> y la corriente <code>I</code>.</p><!-- /lang -->",
+  "tags": ["physics", "electricity", "circuits"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "P",
+      "name": "Power",
+      "mathValue": { "type": "stex", "text": "P" },
+      "toCalc": "V * I",
+      "defaultValue": 24,
+      "defaultAxis": "Y",
+      "defaultUnit": "watt (W)",
+      "quantity": "power, radiant flux"
+    },
+    {
+      "id": "V",
+      "name": "Voltage",
+      "mathValue": { "type": "stex", "text": "V" },
+      "toCalc": "P / I",
+      "defaultValue": 12,
+      "startDefaultValue": 0,
+      "endDefaultValue": 24,
+      "ticksDefaultValue": 12,
+      "defaultAxis": "X",
+      "defaultUnit": "volt (V)",
+      "quantity": "electric potential difference, electromotive force"
+    },
+    {
+      "id": "I",
+      "name": "Current",
+      "mathValue": { "type": "stex", "text": "I" },
+      "toCalc": "P / V",
+      "defaultValue": 2,
+      "defaultUnit": "ampere (A)",
+      "quantity": "electric current"
+    }
+  ]
+}

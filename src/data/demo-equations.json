@@ -114,6 +114,50 @@
     "tags": ["physics", "kinematics", "velocity"]
   },
   {
+    "id": "circle-area",
+    "name": "Area of a Circle",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$A = \\pi r^2$$"
+    },
+    "description": "<!-- lang:en --><p>Computes the area <code>A</code> enclosed by a circle of radius <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a área <code>A</code> de um círculo de raio <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula el área <code>A</code> encerrada por un círculo de radio <code>r</code>.</p><!-- /lang -->",
+    "tags": ["geometry", "math", "circles"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "A",
+        "name": "Area",
+        "mathValue": {
+          "type": "stex",
+          "text": "A"
+        },
+        "toCalc": "Math.PI * r * r",
+        "description": "<!-- lang:en --><p>Area of the circle.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Área do círculo.</p><!-- /lang -->\n<!-- lang:es --><p>Área del círculo.</p><!-- /lang -->",
+        "defaultValue": 12.566370614359172,
+        "defaultAxis": "Y",
+        "defaultUnit": "square meter (m²)",
+        "quantity": "area"
+      },
+      {
+        "id": "r",
+        "name": "Radius",
+        "mathValue": {
+          "type": "stex",
+          "text": "r"
+        },
+        "toCalc": "Math.sqrt(A / Math.PI)",
+        "description": "<!-- lang:en --><p>Distance from the center to the circumference.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Distância do centro até a circunferência.</p><!-- /lang -->\n<!-- lang:es --><p>Distancia desde el centro hasta la circunferencia.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "startDefaultValue": 0,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
     "id": "compound-interest",
     "name": "Compound Interest",
     "mathValue": {
@@ -181,6 +225,73 @@
       }
     ],
     "tags": ["finance", "math", "interest"]
+  },
+  {
+    "id": "coulombs-law",
+    "name": "Coulomb's Law",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$F = k_e \\frac{q_1 q_2}{r^2}$$"
+    },
+    "description": "<!-- lang:en --><p>Electrostatic force <code>F</code> between two point charges <code>q₁</code> and <code>q₂</code> separated by distance <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Força eletrostática <code>F</code> entre duas cargas puntiformes <code>q₁</code> e <code>q₂</code> separadas pela distância <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Fuerza electrostática <code>F</code> entre dos cargas puntuales <code>q₁</code> y <code>q₂</code> separadas por una distancia <code>r</code>.</p><!-- /lang -->",
+    "tags": ["physics", "electricity", "electrostatics"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "F",
+        "name": "Electrostatic Force",
+        "mathValue": {
+          "type": "stex",
+          "text": "F"
+        },
+        "toCalc": "(8.9875517923e9 * q1 * q2) / (r * r)",
+        "description": "<!-- lang:en --><p>Magnitude of the electrostatic force.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Módulo da força eletrostática.</p><!-- /lang -->\n<!-- lang:es --><p>Magnitud de la fuerza electrostática.</p><!-- /lang -->",
+        "defaultValue": 8987551792.3,
+        "defaultAxis": "Y",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "q1",
+        "name": "Charge 1",
+        "mathValue": {
+          "type": "stex",
+          "text": "q_1"
+        },
+        "toCalc": "(F * r * r) / (8.9875517923e9 * q2)",
+        "defaultValue": 1,
+        "defaultUnit": "coulomb (C)",
+        "quantity": "electric charge, quantity of electricity"
+      },
+      {
+        "id": "q2",
+        "name": "Charge 2",
+        "mathValue": {
+          "type": "stex",
+          "text": "q_2"
+        },
+        "toCalc": "(F * r * r) / (8.9875517923e9 * q1)",
+        "defaultValue": 1,
+        "defaultUnit": "coulomb (C)",
+        "quantity": "electric charge, quantity of electricity"
+      },
+      {
+        "id": "r",
+        "name": "Distance",
+        "mathValue": {
+          "type": "stex",
+          "text": "r"
+        },
+        "toCalc": "Math.sqrt((8.9875517923e9 * q1 * q2) / F)",
+        "defaultValue": 1,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
   },
   {
     "id": "displacement-uniform-motion",
@@ -251,6 +362,158 @@
       }
     ],
     "tags": ["physics", "kinematics", "motion"]
+  },
+  {
+    "id": "einstein-mass-energy",
+    "name": "Mass-Energy Equivalence",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$E = m c^2$$"
+    },
+    "description": "<!-- lang:en --><p>Einstein's mass-energy equivalence relating rest energy <code>E</code> to mass <code>m</code> and the speed of light <code>c</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Equivalência massa-energia de Einstein relacionando a energia de repouso <code>E</code> à massa <code>m</code> e à velocidade da luz <code>c</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Equivalencia masa-energía de Einstein que relaciona la energía en reposo <code>E</code> con la masa <code>m</code> y la velocidad de la luz <code>c</code>.</p><!-- /lang -->",
+    "tags": ["physics", "relativity", "energy"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "E",
+        "name": "Energy",
+        "mathValue": {
+          "type": "stex",
+          "text": "E"
+        },
+        "toCalc": "m * 299792458 * 299792458",
+        "description": "<!-- lang:en --><p>Equivalent rest energy in joules.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Energia de repouso equivalente em joules.</p><!-- /lang -->\n<!-- lang:es --><p>Energía en reposo equivalente en julios.</p><!-- /lang -->",
+        "defaultValue": 89875517873681760,
+        "defaultAxis": "Y",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, quantity of heat"
+      },
+      {
+        "id": "m",
+        "name": "Mass",
+        "mathValue": {
+          "type": "stex",
+          "text": "m"
+        },
+        "toCalc": "E / (299792458 * 299792458)",
+        "description": "<!-- lang:en --><p>Rest mass of the object.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Massa de repouso do corpo.</p><!-- /lang -->\n<!-- lang:es --><p>Masa en reposo del objeto.</p><!-- /lang -->",
+        "defaultValue": 1,
+        "startDefaultValue": 0,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      }
+    ]
+  },
+  {
+    "id": "electrical-power",
+    "name": "Electrical Power",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$P = V \\cdot I$$"
+    },
+    "description": "<!-- lang:en --><p>Electric power <code>P</code> dissipated or delivered by voltage <code>V</code> and current <code>I</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Potência elétrica <code>P</code> dissipada ou fornecida pela tensão <code>V</code> e corrente <code>I</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Potencia eléctrica <code>P</code> disipada o entregada por el voltaje <code>V</code> y la corriente <code>I</code>.</p><!-- /lang -->",
+    "tags": ["physics", "electricity", "circuits"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P",
+        "name": "Power",
+        "mathValue": {
+          "type": "stex",
+          "text": "P"
+        },
+        "toCalc": "V * I",
+        "defaultValue": 24,
+        "defaultAxis": "Y",
+        "defaultUnit": "watt (W)",
+        "quantity": "power, radiant flux"
+      },
+      {
+        "id": "V",
+        "name": "Voltage",
+        "mathValue": {
+          "type": "stex",
+          "text": "V"
+        },
+        "toCalc": "P / I",
+        "defaultValue": 12,
+        "startDefaultValue": 0,
+        "endDefaultValue": 24,
+        "ticksDefaultValue": 12,
+        "defaultAxis": "X",
+        "defaultUnit": "volt (V)",
+        "quantity": "electric potential difference, electromotive force"
+      },
+      {
+        "id": "I",
+        "name": "Current",
+        "mathValue": {
+          "type": "stex",
+          "text": "I"
+        },
+        "toCalc": "P / V",
+        "defaultValue": 2,
+        "defaultUnit": "ampere (A)",
+        "quantity": "electric current"
+      }
+    ]
+  },
+  {
+    "id": "escape-velocity",
+    "name": "Escape Velocity",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$v_e = \\sqrt{\\frac{2 G M}{r}}$$"
+    },
+    "description": "<!-- lang:en --><p>Minimum speed <code>vₑ</code> needed to escape the gravitational pull of a body of mass <code>M</code> from radius <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Velocidade mínima <code>vₑ</code> necessária para escapar do campo gravitacional de um corpo de massa <code>M</code> a partir do raio <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Velocidad mínima <code>vₑ</code> necesaria para escapar de la atracción gravitatoria de un cuerpo de masa <code>M</code> desde un radio <code>r</code>.</p><!-- /lang -->",
+    "tags": ["physics", "astronomy", "gravity"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "ve",
+        "name": "Escape Velocity",
+        "mathValue": {
+          "type": "stex",
+          "text": "v_e"
+        },
+        "toCalc": "Math.sqrt((2 * 6.6743e-11 * M) / r)",
+        "defaultValue": 11186,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "M",
+        "name": "Central Mass",
+        "mathValue": {
+          "type": "stex",
+          "text": "M"
+        },
+        "toCalc": "(ve * ve * r) / (2 * 6.6743e-11)",
+        "defaultValue": 5.972e24,
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "r",
+        "name": "Radius",
+        "mathValue": {
+          "type": "stex",
+          "text": "r"
+        },
+        "toCalc": "(2 * 6.6743e-11 * M) / (ve * ve)",
+        "defaultValue": 6371000,
+        "startDefaultValue": 1000000,
+        "endDefaultValue": 20000000,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
   },
   {
     "id": "gravitational-force",
@@ -685,6 +948,168 @@
       }
     ],
     "tags": ["algebra", "quadratic", "math"]
+  },
+  {
+    "id": "simple-pendulum-period",
+    "name": "Simple Pendulum Period",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$T = 2\\pi \\sqrt{\\frac{L}{g}}$$"
+    },
+    "description": "<!-- lang:en --><p>Oscillation period <code>T</code> of an ideal simple pendulum of length <code>L</code> under gravitational acceleration <code>g</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Período de oscilação <code>T</code> de um pêndulo simples ideal de comprimento <code>L</code> sob aceleração gravitacional <code>g</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Período de oscilación <code>T</code> de un péndulo simple ideal de longitud <code>L</code> bajo aceleración gravitatoria <code>g</code>.</p><!-- /lang -->",
+    "tags": ["physics", "mechanics", "oscillations"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "T",
+        "name": "Period",
+        "mathValue": {
+          "type": "stex",
+          "text": "T"
+        },
+        "toCalc": "2 * Math.PI * Math.sqrt(L / g)",
+        "defaultValue": 2.0064092925890407,
+        "defaultAxis": "Y",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      },
+      {
+        "id": "L",
+        "name": "Length",
+        "mathValue": {
+          "type": "stex",
+          "text": "L"
+        },
+        "toCalc": "(g * T * T) / (4 * Math.PI * Math.PI)",
+        "defaultValue": 1,
+        "startDefaultValue": 0.2,
+        "endDefaultValue": 5,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "g",
+        "name": "Gravity",
+        "mathValue": {
+          "type": "stex",
+          "text": "g"
+        },
+        "toCalc": "(4 * Math.PI * Math.PI * L) / (T * T)",
+        "defaultValue": 9.80665,
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      }
+    ]
+  },
+  {
+    "id": "sphere-volume",
+    "name": "Volume of a Sphere",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$V = \\frac{4}{3} \\pi r^3$$"
+    },
+    "description": "<!-- lang:en --><p>Computes the 3D volume <code>V</code> of a sphere with radius <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula o volume tridimensional <code>V</code> de uma esfera de raio <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula el volumen tridimensional <code>V</code> de una esfera de radio <code>r</code>.</p><!-- /lang -->",
+    "tags": ["geometry", "math", "volume"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "V",
+        "name": "Volume",
+        "mathValue": {
+          "type": "stex",
+          "text": "V"
+        },
+        "toCalc": "(4 / 3) * Math.PI * Math.pow(r, 3)",
+        "defaultValue": 33.510321638291124,
+        "defaultAxis": "Y",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
+      },
+      {
+        "id": "r",
+        "name": "Radius",
+        "mathValue": {
+          "type": "stex",
+          "text": "r"
+        },
+        "toCalc": "Math.cbrt((3 * V) / (4 * Math.PI))",
+        "defaultValue": 2,
+        "startDefaultValue": 0,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "torricellis-equation",
+    "name": "Torricelli's Equation",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$v^2 = v_0^2 + 2 a \\Delta s$$"
+    },
+    "description": "<!-- lang:en --><p>Relates final velocity <code>v</code>, initial velocity <code>v₀</code>, constant acceleration <code>a</code>, and displacement <code>Δs</code> without requiring time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Equação de Torricelli: relaciona velocidade final <code>v</code>, velocidade inicial <code>v₀</code>, aceleração constante <code>a</code> e deslocamento <code>Δs</code> sem depender do tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Ecuación de Torricelli: relaciona la velocidad final <code>v</code>, velocidad inicial <code>v₀</code>, aceleración constante <code>a</code> y desplazamiento <code>Δs</code> sin depender del tiempo.</p><!-- /lang -->",
+    "tags": ["physics", "kinematics", "mechanics"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "v",
+        "name": "Final Velocity",
+        "mathValue": {
+          "type": "stex",
+          "text": "v"
+        },
+        "toCalc": "Math.sqrt(v0 * v0 + 2 * a * ds)",
+        "defaultValue": 10,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "v0",
+        "name": "Initial Velocity",
+        "mathValue": {
+          "type": "stex",
+          "text": "v_0"
+        },
+        "toCalc": "Math.sqrt(v * v - 2 * a * ds)",
+        "defaultValue": 0,
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "a",
+        "name": "Acceleration",
+        "mathValue": {
+          "type": "stex",
+          "text": "a"
+        },
+        "toCalc": "(v * v - v0 * v0) / (2 * ds)",
+        "defaultValue": 5,
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "ds",
+        "name": "Displacement",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta s"
+        },
+        "toCalc": "(v * v - v0 * v0) / (2 * a)",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
   },
   {
     "id": "wave-function",

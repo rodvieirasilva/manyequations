@@ -1,0 +1,55 @@
+{
+  "id": "coulombs-law",
+  "name": "Coulomb's Law",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$F = k_e \\frac{q_1 q_2}{r^2}$$"
+  },
+  "description": "<!-- lang:en --><p>Electrostatic force <code>F</code> between two point charges <code>q₁</code> and <code>q₂</code> separated by distance <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Força eletrostática <code>F</code> entre duas cargas puntiformes <code>q₁</code> e <code>q₂</code> separadas pela distância <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Fuerza electrostática <code>F</code> entre dos cargas puntuales <code>q₁</code> y <code>q₂</code> separadas por una distancia <code>r</code>.</p><!-- /lang -->",
+  "tags": ["physics", "electricity", "electrostatics"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "F",
+      "name": "Electrostatic Force",
+      "mathValue": { "type": "stex", "text": "F" },
+      "toCalc": "(8.9875517923e9 * q1 * q2) / (r * r)",
+      "description": "<!-- lang:en --><p>Magnitude of the electrostatic force.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Módulo da força eletrostática.</p><!-- /lang -->\n<!-- lang:es --><p>Magnitud de la fuerza electrostática.</p><!-- /lang -->",
+      "defaultValue": 8.9875517923e9,
+      "defaultAxis": "Y",
+      "defaultUnit": "newton (N)",
+      "quantity": "force"
+    },
+    {
+      "id": "q1",
+      "name": "Charge 1",
+      "mathValue": { "type": "stex", "text": "q_1" },
+      "toCalc": "(F * r * r) / (8.9875517923e9 * q2)",
+      "defaultValue": 1,
+      "defaultUnit": "coulomb (C)",
+      "quantity": "electric charge, quantity of electricity"
+    },
+    {
+      "id": "q2",
+      "name": "Charge 2",
+      "mathValue": { "type": "stex", "text": "q_2" },
+      "toCalc": "(F * r * r) / (8.9875517923e9 * q1)",
+      "defaultValue": 1,
+      "defaultUnit": "coulomb (C)",
+      "quantity": "electric charge, quantity of electricity"
+    },
+    {
+      "id": "r",
+      "name": "Distance",
+      "mathValue": { "type": "stex", "text": "r" },
+      "toCalc": "Math.sqrt((8.9875517923e9 * q1 * q2) / F)",
+      "defaultValue": 1,
+      "startDefaultValue": 1,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

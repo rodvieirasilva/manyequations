@@ -1,0 +1,38 @@
+{
+  "id": "circle-area",
+  "name": "Area of a Circle",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$A = \\pi r^2$$"
+  },
+  "description": "<!-- lang:en --><p>Computes the area <code>A</code> enclosed by a circle of radius <code>r</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Calcula a área <code>A</code> de um círculo de raio <code>r</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Calcula el área <code>A</code> encerrada por un círculo de radio <code>r</code>.</p><!-- /lang -->",
+  "tags": ["geometry", "math", "circles"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "A",
+      "name": "Area",
+      "mathValue": { "type": "stex", "text": "A" },
+      "toCalc": "Math.PI * r * r",
+      "description": "<!-- lang:en --><p>Area of the circle.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Área do círculo.</p><!-- /lang -->\n<!-- lang:es --><p>Área del círculo.</p><!-- /lang -->",
+      "defaultValue": 12.566370614359172,
+      "defaultAxis": "Y",
+      "defaultUnit": "square meter (m²)",
+      "quantity": "area"
+    },
+    {
+      "id": "r",
+      "name": "Radius",
+      "mathValue": { "type": "stex", "text": "r" },
+      "toCalc": "Math.sqrt(A / Math.PI)",
+      "description": "<!-- lang:en --><p>Distance from the center to the circumference.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Distância do centro até a circunferência.</p><!-- /lang -->\n<!-- lang:es --><p>Distancia desde el centro hasta la circunferencia.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "startDefaultValue": 0,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

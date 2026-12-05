@@ -1,0 +1,54 @@
+{
+  "id": "torricellis-equation",
+  "name": "Torricelli's Equation",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$v^2 = v_0^2 + 2 a \\Delta s$$"
+  },
+  "description": "<!-- lang:en --><p>Relates final velocity <code>v</code>, initial velocity <code>v₀</code>, constant acceleration <code>a</code>, and displacement <code>Δs</code> without requiring time.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Equação de Torricelli: relaciona velocidade final <code>v</code>, velocidade inicial <code>v₀</code>, aceleração constante <code>a</code> e deslocamento <code>Δs</code> sem depender do tempo.</p><!-- /lang -->\n<!-- lang:es --><p>Ecuación de Torricelli: relaciona la velocidad final <code>v</code>, velocidad inicial <code>v₀</code>, aceleración constante <code>a</code> y desplazamiento <code>Δs</code> sin depender del tiempo.</p><!-- /lang -->",
+  "tags": ["physics", "kinematics", "mechanics"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "v",
+      "name": "Final Velocity",
+      "mathValue": { "type": "stex", "text": "v" },
+      "toCalc": "Math.sqrt(v0 * v0 + 2 * a * ds)",
+      "defaultValue": 10,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "v0",
+      "name": "Initial Velocity",
+      "mathValue": { "type": "stex", "text": "v_0" },
+      "toCalc": "Math.sqrt(v * v - 2 * a * ds)",
+      "defaultValue": 0,
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "a",
+      "name": "Acceleration",
+      "mathValue": { "type": "stex", "text": "a" },
+      "toCalc": "(v * v - v0 * v0) / (2 * ds)",
+      "defaultValue": 5,
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "ds",
+      "name": "Displacement",
+      "mathValue": { "type": "stex", "text": "\\Delta s" },
+      "toCalc": "(v * v - v0 * v0) / (2 * a)",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

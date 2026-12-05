@@ -1,0 +1,38 @@
+{
+  "id": "einstein-mass-energy",
+  "name": "Mass-Energy Equivalence",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$E = m c^2$$"
+  },
+  "description": "<!-- lang:en --><p>Einstein's mass-energy equivalence relating rest energy <code>E</code> to mass <code>m</code> and the speed of light <code>c</code>.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Equivalência massa-energia de Einstein relacionando a energia de repouso <code>E</code> à massa <code>m</code> e à velocidade da luz <code>c</code>.</p><!-- /lang -->\n<!-- lang:es --><p>Equivalencia masa-energía de Einstein que relaciona la energía en reposo <code>E</code> con la masa <code>m</code> y la velocidad de la luz <code>c</code>.</p><!-- /lang -->",
+  "tags": ["physics", "relativity", "energy"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "E",
+      "name": "Energy",
+      "mathValue": { "type": "stex", "text": "E" },
+      "toCalc": "m * 299792458 * 299792458",
+      "description": "<!-- lang:en --><p>Equivalent rest energy in joules.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Energia de repouso equivalente em joules.</p><!-- /lang -->\n<!-- lang:es --><p>Energía en reposo equivalente en julios.</p><!-- /lang -->",
+      "defaultValue": 89875517873681760,
+      "defaultAxis": "Y",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, quantity of heat"
+    },
+    {
+      "id": "m",
+      "name": "Mass",
+      "mathValue": { "type": "stex", "text": "m" },
+      "toCalc": "E / (299792458 * 299792458)",
+      "description": "<!-- lang:en --><p>Rest mass of the object.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Massa de repouso do corpo.</p><!-- /lang -->\n<!-- lang:es --><p>Masa en reposo del objeto.</p><!-- /lang -->",
+      "defaultValue": 1,
+      "startDefaultValue": 0,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    }
+  ]
+}
