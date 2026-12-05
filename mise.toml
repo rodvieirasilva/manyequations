@@ -85,7 +85,3 @@ mise run test:e2e
 [tasks.seed]
 description = "Seed starter equations into Firestore (idempotent)"
 run = "node scripts/seed-firestore.mjs"
-
-[tasks.deploy]
-description = "Build and deploy to Firebase Hosting and Firestore rules"
-run = "./scripts/deploy.sh"
