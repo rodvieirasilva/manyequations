@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { AuthFormShell } from './AuthFormShell';
 
 describe('AuthFormShell', () => {
@@ -11,25 +12,27 @@ describe('AuthFormShell', () => {
     const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
 
     render(
-      <AuthFormShell
-        title="Sign In"
-        subtitle="Welcome"
-        error="Invalid credentials"
-        email="a@b.com"
-        password="secret"
-        onEmailChange={onEmailChange}
-        onPasswordChange={onPasswordChange}
-        onSubmit={onSubmit}
-        submitLabel="Go"
-        submittingLabel="Loading..."
-        submitting
-        emailTestId="e"
-        passwordTestId="p"
-        submitTestId="s"
-        icon={<span>*</span>}
-        extra={<div>Extra</div>}
-        footer={<div>Footer</div>}
-      />,
+      <LocaleProvider>
+        <AuthFormShell
+          title="Sign In"
+          subtitle="Welcome"
+          error="Invalid credentials"
+          email="a@b.com"
+          password="secret"
+          onEmailChange={onEmailChange}
+          onPasswordChange={onPasswordChange}
+          onSubmit={onSubmit}
+          submitLabel="Go"
+          submittingLabel="Loading..."
+          submitting
+          emailTestId="e"
+          passwordTestId="p"
+          submitTestId="s"
+          icon={<span>*</span>}
+          extra={<div>Extra</div>}
+          footer={<div>Footer</div>}
+        />
+      </LocaleProvider>,
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Invalid credentials');

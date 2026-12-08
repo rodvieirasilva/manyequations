@@ -20,7 +20,7 @@ export function VariableCalculator({
   initialValues = {},
   defaultExpanded = false,
 }: VariableCalculatorProps) {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [values, setValues] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
@@ -81,7 +81,7 @@ export function VariableCalculator({
             <p className="truncate font-mono text-xs text-slate-500 dark:text-slate-400">
               {hasFormula
                 ? `${variable.id} = ${variable.toCalc}`
-                : `${variable.id} (input parameter)`}
+                : `${variable.id} (${t.inputParameter})`}
             </p>
           </div>
         </div>
@@ -138,11 +138,15 @@ export function VariableCalculator({
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-950">
             <div className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
               <Calculator className="h-4 w-4 text-indigo-500" />
-              <span>{hasFormula ? `Result (${variable.id}):` : `Parameter (${variable.id})`}</span>
+              <span>
+                {hasFormula
+                  ? `${t.resultLabel} (${variable.id}):`
+                  : `${t.parameterLabel} (${variable.id})`}
+              </span>
             </div>
             {!hasFormula ? (
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Input-only variable (default: {variable.defaultValue ?? 0})
+                {t.inputOnlyVariable} {variable.defaultValue ?? 0})
               </span>
             ) : computed.error ? (
               <span

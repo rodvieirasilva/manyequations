@@ -37,16 +37,16 @@ function SignInPage() {
 
   return (
     <AuthFormShell
-      title="Sign In"
-      subtitle="Access your equations, create new formulas, and fork community work."
+      title={t.signInTitle}
+      subtitle={t.signInSubtitle}
       error={error}
       email={email}
       password={password}
       onEmailChange={setEmail}
       onPasswordChange={setPassword}
       onSubmit={onSubmit}
-      submitLabel="Sign In"
-      submittingLabel="Signing in..."
+      submitLabel={t.signInTitle}
+      submittingLabel={t.signingIn}
       submitting={submitting}
       emailTestId="signin-email"
       passwordTestId="signin-password"
@@ -56,7 +56,7 @@ function SignInPage() {
         <>
           <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
             <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-            OR
+            {t.orDivider}
             <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
           </div>
           <button
@@ -66,7 +66,7 @@ function SignInPage() {
             data-testid="signin-google"
             className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            Continue with Google
+            {t.continueWithGoogle}
           </button>
         </>
       }
@@ -76,10 +76,10 @@ function SignInPage() {
             to="/auth/forgot-password"
             className="hover:text-indigo-600 dark:hover:text-indigo-400"
           >
-            Forgot password?
+            {t.forgotPasswordLink}
           </Link>
           <Link to="/auth/sign-up" className="font-medium text-indigo-600 dark:text-indigo-400">
-            Create an account
+            {t.createAccountLink}
           </Link>
         </div>
       }

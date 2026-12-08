@@ -54,7 +54,8 @@ export function EquationCard({ equation }: EquationCardProps) {
       <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
         <span className="inline-flex items-center gap-1.5">
           <SlidersHorizontal className="h-3.5 w-3.5" />
-          {equation.variables.length} {equation.variables.length === 1 ? 'variable' : 'variables'}
+          {equation.variables.length}{' '}
+          {equation.variables.length === 1 ? t.variableSingular : t.variablePlural}
         </span>
         <span className="font-medium text-indigo-600 dark:text-indigo-400">{t.computeAndPlot}</span>
       </div>

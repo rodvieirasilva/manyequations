@@ -64,16 +64,14 @@ function EquationDetailPage() {
   if (isError || !equation) {
     return (
       <div className="mx-auto max-w-md py-16 text-center">
-        <h1 className="text-2xl font-bold">Equation not found</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          This equation may have been removed or the ID is invalid.
-        </p>
+        <h1 className="text-2xl font-bold">{t.equationNotFound}</h1>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t.equationNotFoundHint}</p>
         <Link
           to="/"
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Explore
+          {t.backToExplore}
         </Link>
       </div>
     );
@@ -100,7 +98,7 @@ function EquationDetailPage() {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All Equations
+            {t.backToExplore}
           </Link>
           <h1
             className="text-2xl font-bold tracking-tight sm:text-3xl"
@@ -122,7 +120,7 @@ function EquationDetailPage() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <GitFork className="h-4 w-4" />
-              Fork
+              {t.fork}
             </Link>
           )}
 
@@ -136,7 +134,7 @@ function EquationDetailPage() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500"
               >
                 <Pencil className="h-4 w-4" />
-                Edit
+                {t.edit}
               </Link>
               <button
                 type="button"
@@ -145,7 +143,7 @@ function EquationDetailPage() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-400"
               >
                 <Trash2 className="h-4 w-4" />
-                Delete
+                {t.delete}
               </button>
             </>
           )}
@@ -212,7 +210,7 @@ function EquationDetailPage() {
             <p className="text-xs text-slate-600 dark:text-slate-400">{t.solveHint}</p>
           )}
           {equation.variables.length === 0 ? (
-            <p className="text-sm text-slate-500">No variables defined for this equation.</p>
+            <p className="text-sm text-slate-500">{t.noVariablesDefined}</p>
           ) : (
             equation.variables.map((variable, idx) => (
               <VariableCalculator
@@ -232,7 +230,7 @@ function EquationDetailPage() {
           data-testid="tab-panel-description"
           className="prose-content rounded-2xl border border-slate-200 bg-white p-6 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
           dangerouslySetInnerHTML={{
-            __html: cleanDescription || '<p>No description provided.</p>',
+            __html: cleanDescription || `<p>${t.noDescriptionProvided}</p>`,
           }}
         />
       )}
@@ -250,9 +248,9 @@ function EquationDetailPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
         >
           <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-lg font-bold">Delete equation?</h2>
+            <h2 className="text-lg font-bold">{t.deleteEquationTitle}</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              This will permanently remove <strong>{localizedName}</strong> from Firestore.
+              {t.deleteEquationConfirm} <strong>{localizedName}</strong>
             </p>
             <div className="mt-6 flex justify-end gap-2">
               <button
@@ -260,7 +258,7 @@ function EquationDetailPage() {
                 onClick={() => setConfirmDelete(false)}
                 className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium dark:border-slate-700"
               >
-                Cancel
+                {t.cancel}
               </button>
               <button
                 type="button"
@@ -269,7 +267,7 @@ function EquationDetailPage() {
                 data-testid="confirm-delete-btn"
                 className="rounded-xl bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500 disabled:opacity-50"
               >
-                {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
+                {deleteMutation.isPending ? t.deleting : t.delete}
               </button>
             </div>
           </div>

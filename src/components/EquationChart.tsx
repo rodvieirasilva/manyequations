@@ -25,7 +25,7 @@ interface EquationChartProps {
 
 export function EquationChart({ equation }: EquationChartProps) {
   const { theme } = useTheme();
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const variables = equation.variables;
 
   const defaultX = variables.find((v) => v.defaultAxis === 'X') ?? variables[1] ?? variables[0];
@@ -105,7 +105,7 @@ export function EquationChart({ equation }: EquationChartProps) {
   if (variables.length < 2) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
-        At least two variables are required to plot an equation chart.
+        {t.chartNeedsTwoVars}
       </div>
     );
   }
@@ -138,8 +138,8 @@ export function EquationChart({ equation }: EquationChartProps) {
 
       <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5 dark:border-slate-800 dark:bg-slate-900">
         {[
-          { label: 'X Axis', value: xId, onChange: handleXChange, testId: 'chart-axis-x' },
-          { label: 'Y Axis', value: yId, onChange: setYId, testId: 'chart-axis-y' },
+          { label: t.chartXAxis, value: xId, onChange: handleXChange, testId: 'chart-axis-x' },
+          { label: t.chartYAxis, value: yId, onChange: setYId, testId: 'chart-axis-y' },
         ].map((axis) => (
           <label key={axis.testId} className="block">
             <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
@@ -161,7 +161,9 @@ export function EquationChart({ equation }: EquationChartProps) {
         ))}
 
         <label className="block">
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Start</span>
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            {t.chartStart}
+          </span>
           <input
             type="number"
             step="any"
@@ -173,7 +175,9 @@ export function EquationChart({ equation }: EquationChartProps) {
         </label>
 
         <label className="block">
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">End</span>
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            {t.chartEnd}
+          </span>
           <input
             type="number"
             step="any"
@@ -186,7 +190,7 @@ export function EquationChart({ equation }: EquationChartProps) {
 
         <label className="block">
           <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-            Ticks (2–30)
+            {t.chartTicksRange}
           </span>
           <input
             type="number"
@@ -205,7 +209,7 @@ export function EquationChart({ equation }: EquationChartProps) {
           {siblingVars.map((v) => (
             <label key={v.id} className="block">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Constant: {v.name} (<code>{v.id}</code>)
+                {t.chartConstantPrefix} {v.name} (<code>{v.id}</code>)
               </span>
               <input
                 type="number"

@@ -106,7 +106,11 @@ export function EquationForm({
   };
 
   const title =
-    mode === 'create' ? 'New Equation' : mode === 'fork' ? 'Fork Equation' : 'Edit Equation';
+    mode === 'create'
+      ? t.newEquationTitle
+      : mode === 'fork'
+        ? t.forkEquationTitle
+        : t.editEquationTitle;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -123,12 +127,12 @@ export function EquationForm({
         )}
         <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <label className="block">
-            <span className="text-sm font-medium">Equation Name *</span>
+            <span className="text-sm font-medium">{t.nameLabel}</span>
             <input
               required
               value={name}
               onChange={(e) => handleNameChange(e.target.value)}
-              placeholder="e.g. Quadratic Formula"
+              placeholder={t.namePlaceholder}
               data-testid="eq-name-input"
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950"
             />
@@ -136,7 +140,7 @@ export function EquationForm({
 
           {mode !== 'edit' && (
             <label className="block">
-              <span className="text-sm font-medium">Friendly URL ID (optional)</span>
+              <span className="text-sm font-medium">{t.urlSlugLabel}</span>
               <div className="mt-1 flex items-center rounded-xl border border-slate-300 bg-white px-3.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950">
                 <span className="text-xs text-slate-400 select-none mr-1">/equations/</span>
                 <input
@@ -145,7 +149,7 @@ export function EquationForm({
                     setIdTouched(true);
                     setCustomId(e.target.value.toLowerCase());
                   }}
-                  placeholder="auto-generated-from-name"
+                  placeholder={t.urlSlugPlaceholder}
                   data-testid="eq-id-input"
                   className="w-full bg-transparent py-2.5 font-mono text-sm outline-none"
                 />
@@ -158,16 +162,14 @@ export function EquationForm({
                   {idError}
                 </p>
               ) : (
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Leave blank for an auto-generated ID, or customize a shareable slug.
-                </p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t.urlSlugHint}</p>
               )}
             </label>
           )}
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Formula *</span>
+              <span className="text-sm font-medium">{t.formulaLabelForm}</span>
               <select
                 value={mathType}
                 onChange={(e) => setMathType(e.target.value as MathValueType)}
@@ -186,9 +188,7 @@ export function EquationForm({
               data-testid="eq-math-input"
               className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950"
             />
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Enter LaTeX wrapped in <code>$$...$$</code> or HTML. The live preview renders below.
-            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t.formulaHint}</p>
             <div className="flex min-h-16 items-center justify-center rounded-xl bg-slate-50 p-4 dark:bg-slate-950">
               <MathDisplay value={{ type: mathType, text: mathText }} />
             </div>
@@ -227,9 +227,7 @@ export function EquationForm({
                 {t.addTag}
               </button>
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Press Enter or comma to add searchable topic tags (e.g. physics, algebra).
-            </p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t.tagsHint}</p>
             {tags.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {tags.map((tag) => (
@@ -256,7 +254,9 @@ export function EquationForm({
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Variables ({variables.length})</h2>
+            <h2 className="text-lg font-semibold">
+              {t.variablesHeading} ({variables.length})
+            </h2>
             <button
               type="button"
               onClick={() => {
@@ -267,14 +267,12 @@ export function EquationForm({
               className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300"
             >
               <Plus className="h-4 w-4" />
-              Add Variable
+              {t.addVariable}
             </button>
           </div>
 
           {variables.length === 0 ? (
-            <p className="text-sm text-slate-500">
-              Add variables so users can calculate values and plot curves.
-            </p>
+            <p className="text-sm text-slate-500">{t.variablesEmptyHint}</p>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {variables.map((v, idx) => (
@@ -325,7 +323,7 @@ export function EquationForm({
             onClick={onCancel}
             className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
           >
-            Cancel
+            {t.cancel}
           </button>
           <button
             type="submit"
@@ -334,7 +332,7 @@ export function EquationForm({
             className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
           >
             <Save className="h-4 w-4" />
-            {isSubmitting ? 'Saving...' : 'Save Equation'}
+            {isSubmitting ? t.saving : t.saveEquation}
           </button>
         </div>
       </form>

@@ -19,7 +19,7 @@ function NewEquationPage() {
   const createMutation = useCreateEquation();
 
   if (loading) {
-    return <div className="py-12 text-center text-sm text-slate-500">Loading...</div>;
+    return <div className="py-12 text-center text-sm text-slate-500">{t.loading}</div>;
   }
 
   if (!isLoggedIn || !user) {

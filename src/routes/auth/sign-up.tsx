@@ -25,24 +25,24 @@ function SignUpPage() {
 
   return (
     <AuthFormShell
-      title="Create Account"
-      subtitle="Join Many Equations to author, edit, and fork equations."
+      title={t.signUpTitle}
+      subtitle={t.signUpSubtitle}
       error={error}
       email={email}
       password={password}
       onEmailChange={setEmail}
       onPasswordChange={setPassword}
       onSubmit={onSubmit}
-      submitLabel="Sign Up"
-      submittingLabel="Creating account..."
+      submitLabel={t.signUpButton}
+      submittingLabel={t.creatingAccount}
       submitting={submitting}
       minPasswordLength={6}
       icon={<UserPlus className="h-4 w-4" />}
       footer={
         <p className="text-center text-xs text-slate-600 dark:text-slate-400">
-          Already have an account?{' '}
+          {t.alreadyHaveAccount}{' '}
           <Link to="/auth/sign-in" className="font-medium text-indigo-600 dark:text-indigo-400">
-            Sign in
+            {t.signInTitle}
           </Link>
         </p>
       }

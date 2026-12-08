@@ -320,6 +320,38 @@ test.describe('ManyEquations v2 E2E', () => {
     await expect(page.locator('body')).toContainText('positive discriminant branch');
     await page.getByTestId('tab-description').click();
     await expect(page.locator('body')).toContainText('Solves any quadratic');
+
+    // Live locale switching without reload on Chart tab
+    await page.getByTestId('tab-chart').click();
+    await expect(page.locator('body')).toContainText('X Axis');
+    await page.getByTestId('locale-pt-BR').click();
+    await expect(page.locator('body')).toContainText('Eixo X');
+    await page.getByTestId('locale-es').click();
+    await expect(page.locator('body')).toContainText('Eje X');
+
+    // Live locale switching without reload on Sign In page
+    await page.goto('/auth/sign-in');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Iniciar Sesión');
+    await page.getByTestId('locale-pt-BR').click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Entrar');
+    await page.getByTestId('locale-en').click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sign In');
+
+    // Sign in and verify live locale switching without reload on New Equation page
+    await page.getByTestId('signin-email').fill('demo@manyequations.app');
+    await page.getByTestId('signin-password').fill('password123');
+    await page.getByTestId('signin-submit').click();
+    await page.getByTestId('nav-new-equation').click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('New Equation');
+    await expect(page.getByTestId('eq-submit-btn')).toContainText('Save Equation');
+
+    await page.getByTestId('locale-pt-BR').click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nova Equação');
+    await expect(page.getByTestId('eq-submit-btn')).toContainText('Salvar Equação');
+
+    await page.getByTestId('locale-es').click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nueva Ecuación');
+    await expect(page.getByTestId('eq-submit-btn')).toContainText('Guardar Ecuación');
   });
 
   test('verifies all 20 equations reload localized titles and descriptions across EN, PT-BR, and ES', async ({

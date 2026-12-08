@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
 import type { Axis, MathValueType, Variable } from '@/types/equation';
 import { validateFormulaSyntax } from '@/lib/math-eval';
+import { useLocale } from '@/lib/i18n';
 import { MathDisplay } from './MathDisplay';
 import { MultiLangDescriptionField } from './MultiLangDescriptionField';
 import { UnitSelect } from './UnitSelect';
@@ -13,6 +14,7 @@ interface VariableFormModalProps {
 }
 
 export function VariableFormModal({ initial, onSave, onClose }: VariableFormModalProps) {
+  const { t } = useLocale();
   const [id, setId] = useState(initial?.id ?? '');
   const [name, setName] = useState(initial?.name ?? '');
   const [mathType, setMathType] = useState<MathValueType>(initial?.mathValue.type ?? 'stex');
@@ -64,7 +66,9 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
     >
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
-          <h2 className="text-lg font-bold">{initial ? 'Edit Variable' : 'Add Variable'}</h2>
+          <h2 className="text-lg font-bold">
+            {initial ? t.editVariableTitle : t.addVariableTitle}
+          </h2>
           <button
             type="button"
             onClick={onClose}
@@ -79,14 +83,14 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Identifier (used in formulas) *
+                {t.symbolIdLabel}
               </span>
               <input
                 required
                 pattern="[a-zA-Z_][a-zA-Z0-9_]*"
                 value={id}
                 onChange={(e) => setId(e.target.value)}
-                placeholder="e.g. x, v, Ek"
+                placeholder={t.varIdPlaceholder}
                 data-testid="var-id-input"
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
               />
@@ -94,13 +98,13 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
 
             <label className="block">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Display Name *
+                {t.displayNameLabel}
               </span>
               <input
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Velocity"
+                placeholder={t.varNamePlaceholder}
                 data-testid="var-name-input"
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
               />
@@ -110,7 +114,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Symbol Representation
+                {t.symbolRepresentation}
               </span>
               <select
                 value={mathType}
@@ -127,9 +131,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               placeholder="e.g. E_k or \Delta v"
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
             />
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Optional display symbol (defaults to the identifier if left blank).
-            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">{t.symbolHint}</p>
             {mathText && (
               <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-950">
                 <MathDisplay value={{ type: mathType, text: mathText }} inline />
@@ -139,7 +141,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
 
           <label className="block">
             <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Calculation Formula (<code>toCalc</code>) *
+              {t.toCalcLabel}
             </span>
             <input
               required
@@ -149,11 +151,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               data-testid="var-tocalc-input"
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-950"
             />
-            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-              Use other variable IDs and math expressions (<code>+</code>, <code>-</code>,{' '}
-              <code>*</code>, <code>/</code>, <code>Math.sqrt(...)</code>,{' '}
-              <code>Math.pow(...)</code>).
-            </p>
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t.toCalcHint}</p>
             {!formulaValidation.valid && toCalc && (
               <p className="mt-1 text-xs text-red-600 dark:text-red-400">
                 {formulaValidation.error}
@@ -171,7 +169,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
           <div className="grid gap-3 sm:grid-cols-5">
             <label className="block">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Default Value
+                {t.defaultValueLabel}
               </span>
               <input
                 type="number"
@@ -184,20 +182,22 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
             </label>
             <label className="block">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Default Axis
+                {t.chartAxisLabel}
               </span>
               <select
                 value={defaultAxis}
                 onChange={(e) => setDefaultAxis(e.target.value as Axis)}
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
               >
-                <option value="">None</option>
+                <option value="">{t.axisNone}</option>
                 <option value="X">X</option>
                 <option value="Y">Y</option>
               </select>
             </label>
             <label className="block">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Start</span>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                {t.chartStart}
+              </span>
               <input
                 type="number"
                 step="any"
@@ -208,7 +208,9 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               />
             </label>
             <label className="block">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">End</span>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                {t.chartEnd}
+              </span>
               <input
                 type="number"
                 step="any"
@@ -219,7 +221,9 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               />
             </label>
             <label className="block">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Ticks</span>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                {t.chartTicks}
+              </span>
               <input
                 type="number"
                 min={2}
@@ -231,13 +235,10 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               />
             </label>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            Default Value prefills the calculator; Start, End, and Ticks (2–30) configure the
-            default chart range when used as the X axis.
-          </p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t.varChartRangeHint}</p>
 
           <MultiLangDescriptionField
-            label="Description"
+            label={t.descriptionMultiLang}
             value={description}
             onChange={setDescription}
           />
@@ -248,7 +249,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               onClick={onClose}
               className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium dark:border-slate-700"
             >
-              Cancel
+              {t.cancel}
             </button>
             <button
               type="submit"
@@ -256,7 +257,7 @@ export function VariableFormModal({ initial, onSave, onClose }: VariableFormModa
               data-testid="var-save-btn"
               className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
             >
-              Save Variable
+              {t.saveVariable}
             </button>
           </div>
         </form>

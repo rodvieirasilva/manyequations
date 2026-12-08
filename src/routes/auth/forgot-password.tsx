@@ -26,20 +26,18 @@ function ForgotPasswordPage() {
   return (
     <div className="mx-auto max-w-md py-10">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-        <h1 className="text-2xl font-bold tracking-tight">Reset Password</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Enter your email address and we will send you a reset link.
-        </p>
+        <h1 className="text-2xl font-bold tracking-tight">{t.resetPasswordTitle}</h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t.resetPasswordSubtitle}</p>
 
         {sent ? (
           <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200">
-            Check your inbox for a password reset link.
+            {t.resetPasswordSentBox}
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <label htmlFor="reset-email" className="block text-sm font-medium">
-                Email
+                {t.emailLabel}
               </label>
               <input
                 id="reset-email"
@@ -56,14 +54,14 @@ function ForgotPasswordPage() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500"
             >
               <Mail className="h-4 w-4" />
-              Send Reset Email
+              {t.sendResetEmail}
             </button>
           </form>
         )}
 
         <p className="mt-6 text-center text-xs text-slate-600 dark:text-slate-400">
           <Link to="/auth/sign-in" className="font-medium text-indigo-600 dark:text-indigo-400">
-            Back to Sign In
+            {t.backToSignIn}
           </Link>
         </p>
       </div>

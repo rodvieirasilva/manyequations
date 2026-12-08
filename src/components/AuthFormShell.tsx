@@ -1,4 +1,5 @@
 import type { FormEvent, ReactNode } from 'react';
+import { useLocale } from '@/lib/i18n';
 
 interface AuthFormShellProps {
   title: string;
@@ -41,6 +42,7 @@ export function AuthFormShell({
   footer,
   extra,
 }: AuthFormShellProps) {
+  const { t } = useLocale();
   return (
     <div className="mx-auto max-w-md py-10">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
@@ -59,7 +61,7 @@ export function AuthFormShell({
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <div>
             <label htmlFor="auth-email" className="block text-sm font-medium">
-              Email
+              {t.emailLabel}
             </label>
             <input
               id="auth-email"
@@ -74,7 +76,7 @@ export function AuthFormShell({
 
           <div>
             <label htmlFor="auth-password" className="block text-sm font-medium">
-              Password
+              {t.passwordLabel}
             </label>
             <input
               id="auth-password"
