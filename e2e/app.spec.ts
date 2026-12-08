@@ -1,5 +1,22 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface DemoEq {
+  id: string;
+  name: string;
+  description: string;
+}
+
+function extractLangText(raw: string, locale: string): string {
+  const re = new RegExp(`<!--\\s*lang:${locale}\\s*-->([\\s\\S]*?)<!--\\s*\\/lang\\s*-->`);
+  const match = raw.match(re);
+  return (match ? match[1] : raw)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 test.describe('ManyEquations v2 E2E', () => {
   test('searches equations, clears search, views details, calculates, exports, and plots chart', async ({
@@ -303,5 +320,28 @@ test.describe('ManyEquations v2 E2E', () => {
     await expect(page.locator('body')).toContainText('positive discriminant branch');
     await page.getByTestId('tab-description').click();
     await expect(page.locator('body')).toContainText('Solves any quadratic');
+  });
+
+  test('verifies all 20 equations reload localized titles and descriptions across EN, PT-BR, and ES', async ({
+    page,
+  }) => {
+    const demoEquations: DemoEq[] = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'src/data/demo-equations.json'), 'utf8'),
+    );
+    expect(demoEquations.length).toBe(20);
+
+    await page.goto('/');
+    await expect(page.getByTestId('equations-grid')).toBeVisible();
+
+    for (const locale of ['en', 'pt-BR', 'es'] as const) {
+      await page.getByTestId(`locale-${locale}`).click();
+      for (const eq of demoEquations) {
+        const expectedTitle = extractLangText(eq.name, locale);
+        const expectedDesc = extractLangText(eq.description, locale);
+        const card = page.getByTestId(`equation-card-${eq.id}`);
+        await expect(card).toContainText(expectedTitle);
+        await expect(card).toContainText(expectedDesc.slice(0, 40));
+      }
+    }
   });
 });

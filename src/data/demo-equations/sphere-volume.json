@@ -20,7 +20,8 @@
       "defaultValue": 33.510321638291124,
       "defaultAxis": "Y",
       "defaultUnit": "cubic meter (m³)",
-      "quantity": "volume"
+      "quantity": "volume",
+      "description": "<!-- lang:en --><p>Total volume enclosed by the sphere.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume total contido pela esfera.</p><!-- /lang --><!-- lang:es --><p>Volumen total encerrado por la esfera.</p><!-- /lang -->"
     },
     {
       "id": "r",
@@ -36,7 +37,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Radius of the sphere.</p><!-- /lang --><!-- lang:pt-BR --><p>Raio da esfera.</p><!-- /lang --><!-- lang:es --><p>Radio de la esfera.</p><!-- /lang -->"
     }
   ]
 }

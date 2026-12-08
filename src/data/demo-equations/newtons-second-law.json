@@ -19,7 +19,8 @@
       "defaultValue": 20,
       "defaultAxis": "Y",
       "defaultUnit": "newton (N)",
-      "quantity": "force"
+      "quantity": "force",
+      "description": "<!-- lang:en --><p>Net force acting on the body.</p><!-- /lang --><!-- lang:pt-BR --><p>Força resultante atuando sobre o corpo.</p><!-- /lang --><!-- lang:es --><p>Fuerza neta que actúa sobre el cuerpo.</p><!-- /lang -->"
     },
     {
       "id": "m",
@@ -31,7 +32,8 @@
       "toCalc": "F / a",
       "defaultValue": 2,
       "defaultUnit": "kilogram (kg)",
-      "quantity": "mass"
+      "quantity": "mass",
+      "description": "<!-- lang:en --><p>Mass of the body.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do corpo.</p><!-- /lang --><!-- lang:es --><p>Masa del cuerpo.</p><!-- /lang -->"
     },
     {
       "id": "a",
@@ -47,7 +49,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "meter per second squared (m/s²)",
-      "quantity": "acceleration"
+      "quantity": "acceleration",
+      "description": "<!-- lang:en --><p>Acceleration of the body.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração do corpo.</p><!-- /lang --><!-- lang:es --><p>Aceleración del cuerpo.</p><!-- /lang -->"
     }
   ],
   "tags": ["physics", "mechanics", "force"]

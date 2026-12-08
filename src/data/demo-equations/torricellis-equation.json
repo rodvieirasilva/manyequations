@@ -20,7 +20,8 @@
       "defaultValue": 10,
       "defaultAxis": "Y",
       "defaultUnit": "meter per second (m/s)",
-      "quantity": "speed, velocity"
+      "quantity": "speed, velocity",
+      "description": "<!-- lang:en --><p>Final velocity of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade final do objeto.</p><!-- /lang --><!-- lang:es --><p>Velocidad final del objeto.</p><!-- /lang -->"
     },
     {
       "id": "v0",
@@ -32,7 +33,8 @@
       "toCalc": "Math.sqrt(v * v - 2 * a * ds)",
       "defaultValue": 0,
       "defaultUnit": "meter per second (m/s)",
-      "quantity": "speed, velocity"
+      "quantity": "speed, velocity",
+      "description": "<!-- lang:en --><p>Initial velocity of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade inicial do objeto.</p><!-- /lang --><!-- lang:es --><p>Velocidad inicial del objeto.</p><!-- /lang -->"
     },
     {
       "id": "a",
@@ -44,7 +46,8 @@
       "toCalc": "(v * v - v0 * v0) / (2 * ds)",
       "defaultValue": 5,
       "defaultUnit": "meter per second squared (m/s²)",
-      "quantity": "acceleration"
+      "quantity": "acceleration",
+      "description": "<!-- lang:en --><p>Constant acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração constante.</p><!-- /lang --><!-- lang:es --><p>Aceleración constante.</p><!-- /lang -->"
     },
     {
       "id": "ds",
@@ -60,7 +63,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Displacement traveled during acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Deslocamento percorrido durante a aceleração.</p><!-- /lang --><!-- lang:es --><p>Desplazamiento recorrido durante la aceleración.</p><!-- /lang -->"
     }
   ]
 }

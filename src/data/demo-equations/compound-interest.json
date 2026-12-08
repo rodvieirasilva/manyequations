@@ -16,7 +16,7 @@
         "text": "A"
       },
       "toCalc": "P * Math.pow(1 + r / n, n * t)",
-      "description": "<p>Total accumulated value after <code>t</code> years.</p>",
+      "description": "<!-- lang:en --><p>Total accumulated value after <code>t</code> years.</p><!-- /lang --><!-- lang:pt-BR --><p>Valor total acumulado após <code>t</code> anos.</p><!-- /lang --><!-- lang:es --><p>Valor total acumulado después de <code>t</code> años.</p><!-- /lang -->",
       "defaultValue": 1647,
       "defaultAxis": "Y"
     },
@@ -28,7 +28,8 @@
         "text": "P"
       },
       "toCalc": "A / Math.pow(1 + r / n, n * t)",
-      "defaultValue": 1000
+      "defaultValue": 1000,
+      "description": "<!-- lang:en --><p>Initial principal amount.</p><!-- /lang --><!-- lang:pt-BR --><p>Capital inicial investido.</p><!-- /lang --><!-- lang:es --><p>Capital inicial invertido.</p><!-- /lang -->"
     },
     {
       "id": "r",
@@ -38,7 +39,8 @@
         "text": "r"
       },
       "toCalc": "n * (Math.pow(A / P, 1 / (n * t)) - 1)",
-      "defaultValue": 0.05
+      "defaultValue": 0.05,
+      "description": "<!-- lang:en --><p>Annual nominal interest rate (decimal).</p><!-- /lang --><!-- lang:pt-BR --><p>Taxa de juros nominal anual (decimal).</p><!-- /lang --><!-- lang:es --><p>Tasa de interés nominal anual (decimal).</p><!-- /lang -->"
     },
     {
       "id": "n",
@@ -48,7 +50,8 @@
         "text": "n"
       },
       "toCalc": "12",
-      "defaultValue": 12
+      "defaultValue": 12,
+      "description": "<!-- lang:en --><p>Number of compounding periods per year.</p><!-- /lang --><!-- lang:pt-BR --><p>Número de períodos de capitalização por ano.</p><!-- /lang --><!-- lang:es --><p>Número de períodos de capitalización por año.</p><!-- /lang -->"
     },
     {
       "id": "t",
@@ -62,7 +65,8 @@
       "startDefaultValue": 1,
       "endDefaultValue": 30,
       "ticksDefaultValue": 10,
-      "defaultAxis": "X"
+      "defaultAxis": "X",
+      "description": "<!-- lang:en --><p>Time in years.</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo em anos.</p><!-- /lang --><!-- lang:es --><p>Tiempo en años.</p><!-- /lang -->"
     }
   ],
   "tags": ["finance", "math", "interest"]

@@ -20,7 +20,8 @@
       "defaultValue": 24,
       "defaultAxis": "Y",
       "defaultUnit": "watt (W)",
-      "quantity": "power, radiant flux"
+      "quantity": "power, radiant flux",
+      "description": "<!-- lang:en --><p>Electrical power dissipated or delivered.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência elétrica dissipada ou fornecida.</p><!-- /lang --><!-- lang:es --><p>Potencia eléctrica disipada o suministrada.</p><!-- /lang -->"
     },
     {
       "id": "V",
@@ -36,7 +37,8 @@
       "ticksDefaultValue": 12,
       "defaultAxis": "X",
       "defaultUnit": "volt (V)",
-      "quantity": "electric potential difference, electromotive force"
+      "quantity": "electric potential difference, electromotive force",
+      "description": "<!-- lang:en --><p>Voltage across the circuit element.</p><!-- /lang --><!-- lang:pt-BR --><p>Tensão elétrica nos terminais do elemento.</p><!-- /lang --><!-- lang:es --><p>Voltaje a través del elemento del circuito.</p><!-- /lang -->"
     },
     {
       "id": "I",
@@ -48,7 +50,8 @@
       "toCalc": "P / V",
       "defaultValue": 2,
       "defaultUnit": "ampere (A)",
-      "quantity": "electric current"
+      "quantity": "electric current",
+      "description": "<!-- lang:en --><p>Electric current flowing through the element.</p><!-- /lang --><!-- lang:pt-BR --><p>Corrente elétrica que passa pelo elemento.</p><!-- /lang --><!-- lang:es --><p>Corriente eléctrica que fluye por el elemento.</p><!-- /lang -->"
     }
   ]
 }

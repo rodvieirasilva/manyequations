@@ -19,7 +19,8 @@
       "defaultValue": 101325,
       "defaultAxis": "Y",
       "defaultUnit": "pascal (Pa)",
-      "quantity": "pressure, stress"
+      "quantity": "pressure, stress",
+      "description": "<!-- lang:en --><p>Absolute pressure of the gas.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão absoluta do gás.</p><!-- /lang --><!-- lang:es --><p>Presión absoluta del gas.</p><!-- /lang -->"
     },
     {
       "id": "V",
@@ -35,7 +36,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "cubic meter (m³)",
-      "quantity": "volume"
+      "quantity": "volume",
+      "description": "<!-- lang:en --><p>Volume occupied by the gas.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume ocupado pelo gás.</p><!-- /lang --><!-- lang:es --><p>Volumen ocupado por el gas.</p><!-- /lang -->"
     },
     {
       "id": "n",
@@ -47,7 +49,8 @@
       "toCalc": "(P * V) / (8.314462618 * T)",
       "defaultValue": 1,
       "defaultUnit": "mole (mol)",
-      "quantity": "amount of substance"
+      "quantity": "amount of substance",
+      "description": "<!-- lang:en --><p>Amount of substance in moles.</p><!-- /lang --><!-- lang:pt-BR --><p>Quantidade de substância em mols.</p><!-- /lang --><!-- lang:es --><p>Cantidad de sustancia en moles.</p><!-- /lang -->"
     },
     {
       "id": "T",
@@ -59,7 +62,8 @@
       "toCalc": "(P * V) / (n * 8.314462618)",
       "defaultValue": 298.15,
       "defaultUnit": "kelvin (K)",
-      "quantity": "thermodynamic temperature"
+      "quantity": "thermodynamic temperature",
+      "description": "<!-- lang:en --><p>Absolute temperature of the gas.</p><!-- /lang --><!-- lang:pt-BR --><p>Temperatura absoluta do gás.</p><!-- /lang --><!-- lang:es --><p>Temperatura absoluta del gas.</p><!-- /lang -->"
     }
   ],
   "tags": ["chemistry", "thermodynamics", "physics"]

@@ -16,7 +16,7 @@
         "text": "V"
       },
       "toCalc": "I * R",
-      "description": "<p>Electric potential difference across the conductor.</p>",
+      "description": "<!-- lang:en --><p>Electric potential difference across the conductor.</p><!-- /lang --><!-- lang:pt-BR --><p>Diferença de potencial elétrico no condutor.</p><!-- /lang --><!-- lang:es --><p>Diferencia de potencial eléctrico en el conductor.</p><!-- /lang -->",
       "defaultValue": 12,
       "defaultAxis": "Y",
       "defaultUnit": "volt (V)",
@@ -30,7 +30,7 @@
         "text": "I"
       },
       "toCalc": "V / R",
-      "description": "<p>Electric current flowing through the circuit.</p>",
+      "description": "<!-- lang:en --><p>Electric current flowing through the circuit.</p><!-- /lang --><!-- lang:pt-BR --><p>Corrente elétrica que circula pelo circuito.</p><!-- /lang --><!-- lang:es --><p>Corriente eléctrica que fluye por el circuito.</p><!-- /lang -->",
       "defaultValue": 2,
       "startDefaultValue": 0,
       "endDefaultValue": 10,
@@ -47,7 +47,7 @@
         "text": "R"
       },
       "toCalc": "V / I",
-      "description": "<p>Electrical resistance.</p>",
+      "description": "<!-- lang:en --><p>Electrical resistance.</p><!-- /lang --><!-- lang:pt-BR --><p>Resistência elétrica.</p><!-- /lang --><!-- lang:es --><p>Resistencia eléctrica.</p><!-- /lang -->",
       "defaultValue": 6,
       "defaultAxis": "",
       "defaultUnit": "ohm (Ω)",

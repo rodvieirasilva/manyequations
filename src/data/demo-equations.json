@@ -175,7 +175,7 @@
           "text": "A"
         },
         "toCalc": "P * Math.pow(1 + r / n, n * t)",
-        "description": "<p>Total accumulated value after <code>t</code> years.</p>",
+        "description": "<!-- lang:en --><p>Total accumulated value after <code>t</code> years.</p><!-- /lang --><!-- lang:pt-BR --><p>Valor total acumulado após <code>t</code> anos.</p><!-- /lang --><!-- lang:es --><p>Valor total acumulado después de <code>t</code> años.</p><!-- /lang -->",
         "defaultValue": 1647,
         "defaultAxis": "Y"
       },
@@ -187,7 +187,8 @@
           "text": "P"
         },
         "toCalc": "A / Math.pow(1 + r / n, n * t)",
-        "defaultValue": 1000
+        "defaultValue": 1000,
+        "description": "<!-- lang:en --><p>Initial principal amount.</p><!-- /lang --><!-- lang:pt-BR --><p>Capital inicial investido.</p><!-- /lang --><!-- lang:es --><p>Capital inicial invertido.</p><!-- /lang -->"
       },
       {
         "id": "r",
@@ -197,7 +198,8 @@
           "text": "r"
         },
         "toCalc": "n * (Math.pow(A / P, 1 / (n * t)) - 1)",
-        "defaultValue": 0.05
+        "defaultValue": 0.05,
+        "description": "<!-- lang:en --><p>Annual nominal interest rate (decimal).</p><!-- /lang --><!-- lang:pt-BR --><p>Taxa de juros nominal anual (decimal).</p><!-- /lang --><!-- lang:es --><p>Tasa de interés nominal anual (decimal).</p><!-- /lang -->"
       },
       {
         "id": "n",
@@ -207,7 +209,8 @@
           "text": "n"
         },
         "toCalc": "12",
-        "defaultValue": 12
+        "defaultValue": 12,
+        "description": "<!-- lang:en --><p>Number of compounding periods per year.</p><!-- /lang --><!-- lang:pt-BR --><p>Número de períodos de capitalização por ano.</p><!-- /lang --><!-- lang:es --><p>Número de períodos de capitalización por año.</p><!-- /lang -->"
       },
       {
         "id": "t",
@@ -221,7 +224,8 @@
         "startDefaultValue": 1,
         "endDefaultValue": 30,
         "ticksDefaultValue": 10,
-        "defaultAxis": "X"
+        "defaultAxis": "X",
+        "description": "<!-- lang:en --><p>Time in years.</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo em anos.</p><!-- /lang --><!-- lang:es --><p>Tiempo en años.</p><!-- /lang -->"
       }
     ],
     "tags": ["finance", "math", "interest"]
@@ -261,7 +265,8 @@
         "toCalc": "(F * r * r) / (8.9875517923e9 * q2)",
         "defaultValue": 1,
         "defaultUnit": "coulomb (C)",
-        "quantity": "electric charge, quantity of electricity"
+        "quantity": "electric charge, quantity of electricity",
+        "description": "<!-- lang:en --><p>Magnitude of the first electric charge.</p><!-- /lang --><!-- lang:pt-BR --><p>Magnitude da primeira carga elétrica.</p><!-- /lang --><!-- lang:es --><p>Magnitud de la primera carga eléctrica.</p><!-- /lang -->"
       },
       {
         "id": "q2",
@@ -273,7 +278,8 @@
         "toCalc": "(F * r * r) / (8.9875517923e9 * q1)",
         "defaultValue": 1,
         "defaultUnit": "coulomb (C)",
-        "quantity": "electric charge, quantity of electricity"
+        "quantity": "electric charge, quantity of electricity",
+        "description": "<!-- lang:en --><p>Magnitude of the second electric charge.</p><!-- /lang --><!-- lang:pt-BR --><p>Magnitude da segunda carga elétrica.</p><!-- /lang --><!-- lang:es --><p>Magnitud de la segunda carga eléctrica.</p><!-- /lang -->"
       },
       {
         "id": "r",
@@ -289,7 +295,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Distance between the centers of the two charges.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância entre os centros das duas cargas.</p><!-- /lang --><!-- lang:es --><p>Distancia entre los centros de las dos cargas.</p><!-- /lang -->"
       }
     ]
   },
@@ -429,7 +436,8 @@
         "defaultValue": 24,
         "defaultAxis": "Y",
         "defaultUnit": "watt (W)",
-        "quantity": "power, radiant flux"
+        "quantity": "power, radiant flux",
+        "description": "<!-- lang:en --><p>Electrical power dissipated or delivered.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência elétrica dissipada ou fornecida.</p><!-- /lang --><!-- lang:es --><p>Potencia eléctrica disipada o suministrada.</p><!-- /lang -->"
       },
       {
         "id": "V",
@@ -445,7 +453,8 @@
         "ticksDefaultValue": 12,
         "defaultAxis": "X",
         "defaultUnit": "volt (V)",
-        "quantity": "electric potential difference, electromotive force"
+        "quantity": "electric potential difference, electromotive force",
+        "description": "<!-- lang:en --><p>Voltage across the circuit element.</p><!-- /lang --><!-- lang:pt-BR --><p>Tensão elétrica nos terminais do elemento.</p><!-- /lang --><!-- lang:es --><p>Voltaje a través del elemento del circuito.</p><!-- /lang -->"
       },
       {
         "id": "I",
@@ -457,7 +466,8 @@
         "toCalc": "P / V",
         "defaultValue": 2,
         "defaultUnit": "ampere (A)",
-        "quantity": "electric current"
+        "quantity": "electric current",
+        "description": "<!-- lang:en --><p>Electric current flowing through the element.</p><!-- /lang --><!-- lang:pt-BR --><p>Corrente elétrica que passa pelo elemento.</p><!-- /lang --><!-- lang:es --><p>Corriente eléctrica que fluye por el elemento.</p><!-- /lang -->"
       }
     ]
   },
@@ -483,7 +493,8 @@
         "defaultValue": 11186,
         "defaultAxis": "Y",
         "defaultUnit": "meter per second (m/s)",
-        "quantity": "speed, velocity"
+        "quantity": "speed, velocity",
+        "description": "<!-- lang:en --><p>Minimum speed needed to escape the gravitational field.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade mínima para escapar do campo gravitacional.</p><!-- /lang --><!-- lang:es --><p>Velocidad mínima necesaria para escapar del campo gravitatorio.</p><!-- /lang -->"
       },
       {
         "id": "M",
@@ -495,7 +506,8 @@
         "toCalc": "(ve * ve * r) / (2 * 6.6743e-11)",
         "defaultValue": 5.972e24,
         "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
+        "quantity": "mass",
+        "description": "<!-- lang:en --><p>Mass of the attracting celestial body.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do corpo celeste atrativo.</p><!-- /lang --><!-- lang:es --><p>Masa del cuerpo celeste atractor.</p><!-- /lang -->"
       },
       {
         "id": "r",
@@ -511,7 +523,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Distance from the center of mass.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância até o centro de massa.</p><!-- /lang --><!-- lang:es --><p>Distancia desde el centro de masa.</p><!-- /lang -->"
       }
     ]
   },
@@ -536,7 +549,8 @@
         "defaultValue": 6.6743e-9,
         "defaultAxis": "Y",
         "defaultUnit": "newton (N)",
-        "quantity": "force"
+        "quantity": "force",
+        "description": "<!-- lang:en --><p>Gravitational attraction force between the two masses.</p><!-- /lang --><!-- lang:pt-BR --><p>Força de atração gravitacional entre as duas massas.</p><!-- /lang --><!-- lang:es --><p>Fuerza de atracción gravitatoria entre las dos masas.</p><!-- /lang -->"
       },
       {
         "id": "m1",
@@ -548,7 +562,8 @@
         "toCalc": "(F * r * r) / (6.6743e-11 * m2)",
         "defaultValue": 10,
         "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
+        "quantity": "mass",
+        "description": "<!-- lang:en --><p>Mass of the first object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do primeiro objeto.</p><!-- /lang --><!-- lang:es --><p>Masa del primer objeto.</p><!-- /lang -->"
       },
       {
         "id": "m2",
@@ -560,7 +575,8 @@
         "toCalc": "(F * r * r) / (6.6743e-11 * m1)",
         "defaultValue": 10,
         "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
+        "quantity": "mass",
+        "description": "<!-- lang:en --><p>Mass of the second object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do segundo objeto.</p><!-- /lang --><!-- lang:es --><p>Masa del segundo objeto.</p><!-- /lang -->"
       },
       {
         "id": "r",
@@ -576,7 +592,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Distance between the centers of the two objects.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância entre os centros dos dois objetos.</p><!-- /lang --><!-- lang:es --><p>Distancia entre los centros de los dos objetos.</p><!-- /lang -->"
       }
     ],
     "tags": ["physics", "gravity", "astronomy"]
@@ -602,7 +619,8 @@
         "defaultValue": 101325,
         "defaultAxis": "Y",
         "defaultUnit": "pascal (Pa)",
-        "quantity": "pressure, stress"
+        "quantity": "pressure, stress",
+        "description": "<!-- lang:en --><p>Absolute pressure of the gas.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão absoluta do gás.</p><!-- /lang --><!-- lang:es --><p>Presión absoluta del gas.</p><!-- /lang -->"
       },
       {
         "id": "V",
@@ -618,7 +636,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "cubic meter (m³)",
-        "quantity": "volume"
+        "quantity": "volume",
+        "description": "<!-- lang:en --><p>Volume occupied by the gas.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume ocupado pelo gás.</p><!-- /lang --><!-- lang:es --><p>Volumen ocupado por el gas.</p><!-- /lang -->"
       },
       {
         "id": "n",
@@ -630,7 +649,8 @@
         "toCalc": "(P * V) / (8.314462618 * T)",
         "defaultValue": 1,
         "defaultUnit": "mole (mol)",
-        "quantity": "amount of substance"
+        "quantity": "amount of substance",
+        "description": "<!-- lang:en --><p>Amount of substance in moles.</p><!-- /lang --><!-- lang:pt-BR --><p>Quantidade de substância em mols.</p><!-- /lang --><!-- lang:es --><p>Cantidad de sustancia en moles.</p><!-- /lang -->"
       },
       {
         "id": "T",
@@ -642,7 +662,8 @@
         "toCalc": "(P * V) / (n * 8.314462618)",
         "defaultValue": 298.15,
         "defaultUnit": "kelvin (K)",
-        "quantity": "thermodynamic temperature"
+        "quantity": "thermodynamic temperature",
+        "description": "<!-- lang:en --><p>Absolute temperature of the gas.</p><!-- /lang --><!-- lang:pt-BR --><p>Temperatura absoluta do gás.</p><!-- /lang --><!-- lang:es --><p>Temperatura absoluta del gas.</p><!-- /lang -->"
       }
     ],
     "tags": ["chemistry", "thermodynamics", "physics"]
@@ -665,7 +686,7 @@
           "text": "E_k"
         },
         "toCalc": "0.5 * m * v * v",
-        "description": "<p>Energy possessed due to motion.</p>",
+        "description": "<!-- lang:en --><p>Energy possessed due to motion.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia associada ao movimento do corpo.</p><!-- /lang --><!-- lang:es --><p>Energía que posee un cuerpo debido a su movimiento.</p><!-- /lang -->",
         "defaultValue": 50,
         "defaultAxis": "Y",
         "defaultUnit": "joule (J)",
@@ -679,7 +700,7 @@
           "text": "m"
         },
         "toCalc": "(2 * Ek) / (v * v)",
-        "description": "<p>Inertial mass of the object.</p>",
+        "description": "<!-- lang:en --><p>Inertial mass of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa inercial do objeto.</p><!-- /lang --><!-- lang:es --><p>Masa inercial del objeto.</p><!-- /lang -->",
         "defaultValue": 4,
         "startDefaultValue": 1,
         "endDefaultValue": 20,
@@ -696,7 +717,7 @@
           "text": "v"
         },
         "toCalc": "Math.sqrt((2 * Ek) / m)",
-        "description": "<p>Speed of the object.</p>",
+        "description": "<!-- lang:en --><p>Speed of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade escalar do objeto.</p><!-- /lang --><!-- lang:es --><p>Rapidez del objeto.</p><!-- /lang -->",
         "defaultValue": 5,
         "startDefaultValue": 0,
         "endDefaultValue": 20,
@@ -729,7 +750,8 @@
         "defaultValue": 20,
         "defaultAxis": "Y",
         "defaultUnit": "newton (N)",
-        "quantity": "force"
+        "quantity": "force",
+        "description": "<!-- lang:en --><p>Net force acting on the body.</p><!-- /lang --><!-- lang:pt-BR --><p>Força resultante atuando sobre o corpo.</p><!-- /lang --><!-- lang:es --><p>Fuerza neta que actúa sobre el cuerpo.</p><!-- /lang -->"
       },
       {
         "id": "m",
@@ -741,7 +763,8 @@
         "toCalc": "F / a",
         "defaultValue": 2,
         "defaultUnit": "kilogram (kg)",
-        "quantity": "mass"
+        "quantity": "mass",
+        "description": "<!-- lang:en --><p>Mass of the body.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do corpo.</p><!-- /lang --><!-- lang:es --><p>Masa del cuerpo.</p><!-- /lang -->"
       },
       {
         "id": "a",
@@ -757,7 +780,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter per second squared (m/s²)",
-        "quantity": "acceleration"
+        "quantity": "acceleration",
+        "description": "<!-- lang:en --><p>Acceleration of the body.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração do corpo.</p><!-- /lang --><!-- lang:es --><p>Aceleración del cuerpo.</p><!-- /lang -->"
       }
     ],
     "tags": ["physics", "mechanics", "force"]
@@ -780,7 +804,7 @@
           "text": "V"
         },
         "toCalc": "I * R",
-        "description": "<p>Electric potential difference across the conductor.</p>",
+        "description": "<!-- lang:en --><p>Electric potential difference across the conductor.</p><!-- /lang --><!-- lang:pt-BR --><p>Diferença de potencial elétrico no condutor.</p><!-- /lang --><!-- lang:es --><p>Diferencia de potencial eléctrico en el conductor.</p><!-- /lang -->",
         "defaultValue": 12,
         "defaultAxis": "Y",
         "defaultUnit": "volt (V)",
@@ -794,7 +818,7 @@
           "text": "I"
         },
         "toCalc": "V / R",
-        "description": "<p>Electric current flowing through the circuit.</p>",
+        "description": "<!-- lang:en --><p>Electric current flowing through the circuit.</p><!-- /lang --><!-- lang:pt-BR --><p>Corrente elétrica que circula pelo circuito.</p><!-- /lang --><!-- lang:es --><p>Corriente eléctrica que fluye por el circuito.</p><!-- /lang -->",
         "defaultValue": 2,
         "startDefaultValue": 0,
         "endDefaultValue": 10,
@@ -811,7 +835,7 @@
           "text": "R"
         },
         "toCalc": "V / I",
-        "description": "<p>Electrical resistance.</p>",
+        "description": "<!-- lang:en --><p>Electrical resistance.</p><!-- /lang --><!-- lang:pt-BR --><p>Resistência elétrica.</p><!-- /lang --><!-- lang:es --><p>Resistencia eléctrica.</p><!-- /lang -->",
         "defaultValue": 6,
         "defaultAxis": "",
         "defaultUnit": "ohm (Ω)",
@@ -841,7 +865,8 @@
         "defaultValue": 5,
         "defaultAxis": "Y",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Length of the hypotenuse.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento da hipotenusa.</p><!-- /lang --><!-- lang:es --><p>Longitud de la hipotenusa.</p><!-- /lang -->"
       },
       {
         "id": "a",
@@ -857,7 +882,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Length of the first leg.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento do primeiro cateto.</p><!-- /lang --><!-- lang:es --><p>Longitud del primer cateto.</p><!-- /lang -->"
       },
       {
         "id": "b",
@@ -869,7 +895,8 @@
         "toCalc": "Math.sqrt(c*c - a*a)",
         "defaultValue": 4,
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Length of the second leg.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento do segundo cateto.</p><!-- /lang --><!-- lang:es --><p>Longitud del segundo cateto.</p><!-- /lang -->"
       }
     ],
     "tags": ["geometry", "math", "triangles"]
@@ -971,7 +998,8 @@
         "defaultValue": 2.0064092925890407,
         "defaultAxis": "Y",
         "defaultUnit": "second (s)",
-        "quantity": "time"
+        "quantity": "time",
+        "description": "<!-- lang:en --><p>Time for one complete oscillation.</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo para uma oscilação completa.</p><!-- /lang --><!-- lang:es --><p>Tiempo para una oscilación completa.</p><!-- /lang -->"
       },
       {
         "id": "L",
@@ -987,7 +1015,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Length of the pendulum string or rod.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento do fio ou haste do pêndulo.</p><!-- /lang --><!-- lang:es --><p>Longitud de la cuerda o varilla del péndulo.</p><!-- /lang -->"
       },
       {
         "id": "g",
@@ -999,7 +1028,8 @@
         "toCalc": "(4 * Math.PI * Math.PI * L) / (T * T)",
         "defaultValue": 9.80665,
         "defaultUnit": "meter per second squared (m/s²)",
-        "quantity": "acceleration"
+        "quantity": "acceleration",
+        "description": "<!-- lang:en --><p>Local gravitational acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração gravitacional local.</p><!-- /lang --><!-- lang:es --><p>Aceleración gravitacional local.</p><!-- /lang -->"
       }
     ]
   },
@@ -1025,7 +1055,8 @@
         "defaultValue": 33.510321638291124,
         "defaultAxis": "Y",
         "defaultUnit": "cubic meter (m³)",
-        "quantity": "volume"
+        "quantity": "volume",
+        "description": "<!-- lang:en --><p>Total volume enclosed by the sphere.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume total contido pela esfera.</p><!-- /lang --><!-- lang:es --><p>Volumen total encerrado por la esfera.</p><!-- /lang -->"
       },
       {
         "id": "r",
@@ -1041,7 +1072,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Radius of the sphere.</p><!-- /lang --><!-- lang:pt-BR --><p>Raio da esfera.</p><!-- /lang --><!-- lang:es --><p>Radio de la esfera.</p><!-- /lang -->"
       }
     ]
   },
@@ -1067,7 +1099,8 @@
         "defaultValue": 10,
         "defaultAxis": "Y",
         "defaultUnit": "meter per second (m/s)",
-        "quantity": "speed, velocity"
+        "quantity": "speed, velocity",
+        "description": "<!-- lang:en --><p>Final velocity of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade final do objeto.</p><!-- /lang --><!-- lang:es --><p>Velocidad final del objeto.</p><!-- /lang -->"
       },
       {
         "id": "v0",
@@ -1079,7 +1112,8 @@
         "toCalc": "Math.sqrt(v * v - 2 * a * ds)",
         "defaultValue": 0,
         "defaultUnit": "meter per second (m/s)",
-        "quantity": "speed, velocity"
+        "quantity": "speed, velocity",
+        "description": "<!-- lang:en --><p>Initial velocity of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade inicial do objeto.</p><!-- /lang --><!-- lang:es --><p>Velocidad inicial del objeto.</p><!-- /lang -->"
       },
       {
         "id": "a",
@@ -1091,7 +1125,8 @@
         "toCalc": "(v * v - v0 * v0) / (2 * ds)",
         "defaultValue": 5,
         "defaultUnit": "meter per second squared (m/s²)",
-        "quantity": "acceleration"
+        "quantity": "acceleration",
+        "description": "<!-- lang:en --><p>Constant acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração constante.</p><!-- /lang --><!-- lang:es --><p>Aceleración constante.</p><!-- /lang -->"
       },
       {
         "id": "ds",
@@ -1107,7 +1142,8 @@
         "ticksDefaultValue": 10,
         "defaultAxis": "X",
         "defaultUnit": "meter (m)",
-        "quantity": "length"
+        "quantity": "length",
+        "description": "<!-- lang:en --><p>Displacement traveled during acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Deslocamento percorrido durante a aceleração.</p><!-- /lang --><!-- lang:es --><p>Desplazamiento recorrido durante la aceleración.</p><!-- /lang -->"
       }
     ]
   },

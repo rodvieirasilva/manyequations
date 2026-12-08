@@ -19,7 +19,8 @@
       "defaultValue": 6.6743e-9,
       "defaultAxis": "Y",
       "defaultUnit": "newton (N)",
-      "quantity": "force"
+      "quantity": "force",
+      "description": "<!-- lang:en --><p>Gravitational attraction force between the two masses.</p><!-- /lang --><!-- lang:pt-BR --><p>Força de atração gravitacional entre as duas massas.</p><!-- /lang --><!-- lang:es --><p>Fuerza de atracción gravitatoria entre las dos masas.</p><!-- /lang -->"
     },
     {
       "id": "m1",
@@ -31,7 +32,8 @@
       "toCalc": "(F * r * r) / (6.6743e-11 * m2)",
       "defaultValue": 10,
       "defaultUnit": "kilogram (kg)",
-      "quantity": "mass"
+      "quantity": "mass",
+      "description": "<!-- lang:en --><p>Mass of the first object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do primeiro objeto.</p><!-- /lang --><!-- lang:es --><p>Masa del primer objeto.</p><!-- /lang -->"
     },
     {
       "id": "m2",
@@ -43,7 +45,8 @@
       "toCalc": "(F * r * r) / (6.6743e-11 * m1)",
       "defaultValue": 10,
       "defaultUnit": "kilogram (kg)",
-      "quantity": "mass"
+      "quantity": "mass",
+      "description": "<!-- lang:en --><p>Mass of the second object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do segundo objeto.</p><!-- /lang --><!-- lang:es --><p>Masa del segundo objeto.</p><!-- /lang -->"
     },
     {
       "id": "r",
@@ -59,7 +62,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Distance between the centers of the two objects.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância entre os centros dos dois objetos.</p><!-- /lang --><!-- lang:es --><p>Distancia entre los centros de los dos objetos.</p><!-- /lang -->"
     }
   ],
   "tags": ["physics", "gravity", "astronomy"]

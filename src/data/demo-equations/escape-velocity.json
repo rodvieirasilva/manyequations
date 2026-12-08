@@ -20,7 +20,8 @@
       "defaultValue": 11186,
       "defaultAxis": "Y",
       "defaultUnit": "meter per second (m/s)",
-      "quantity": "speed, velocity"
+      "quantity": "speed, velocity",
+      "description": "<!-- lang:en --><p>Minimum speed needed to escape the gravitational field.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade mínima para escapar do campo gravitacional.</p><!-- /lang --><!-- lang:es --><p>Velocidad mínima necesaria para escapar del campo gravitatorio.</p><!-- /lang -->"
     },
     {
       "id": "M",
@@ -32,7 +33,8 @@
       "toCalc": "(ve * ve * r) / (2 * 6.6743e-11)",
       "defaultValue": 5.972e24,
       "defaultUnit": "kilogram (kg)",
-      "quantity": "mass"
+      "quantity": "mass",
+      "description": "<!-- lang:en --><p>Mass of the attracting celestial body.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do corpo celeste atrativo.</p><!-- /lang --><!-- lang:es --><p>Masa del cuerpo celeste atractor.</p><!-- /lang -->"
     },
     {
       "id": "r",
@@ -48,7 +50,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Distance from the center of mass.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância até o centro de massa.</p><!-- /lang --><!-- lang:es --><p>Distancia desde el centro de masa.</p><!-- /lang -->"
     }
   ]
 }

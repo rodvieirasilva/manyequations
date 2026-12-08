@@ -19,7 +19,8 @@
       "defaultValue": 5,
       "defaultAxis": "Y",
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Length of the hypotenuse.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento da hipotenusa.</p><!-- /lang --><!-- lang:es --><p>Longitud de la hipotenusa.</p><!-- /lang -->"
     },
     {
       "id": "a",
@@ -35,7 +36,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Length of the first leg.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento do primeiro cateto.</p><!-- /lang --><!-- lang:es --><p>Longitud del primer cateto.</p><!-- /lang -->"
     },
     {
       "id": "b",
@@ -47,7 +49,8 @@
       "toCalc": "Math.sqrt(c*c - a*a)",
       "defaultValue": 4,
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Length of the second leg.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento do segundo cateto.</p><!-- /lang --><!-- lang:es --><p>Longitud del segundo cateto.</p><!-- /lang -->"
     }
   ],
   "tags": ["geometry", "math", "triangles"]

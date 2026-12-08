@@ -16,7 +16,7 @@
         "text": "E_k"
       },
       "toCalc": "0.5 * m * v * v",
-      "description": "<p>Energy possessed due to motion.</p>",
+      "description": "<!-- lang:en --><p>Energy possessed due to motion.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia associada ao movimento do corpo.</p><!-- /lang --><!-- lang:es --><p>Energía que posee un cuerpo debido a su movimiento.</p><!-- /lang -->",
       "defaultValue": 50,
       "defaultAxis": "Y",
       "defaultUnit": "joule (J)",
@@ -30,7 +30,7 @@
         "text": "m"
       },
       "toCalc": "(2 * Ek) / (v * v)",
-      "description": "<p>Inertial mass of the object.</p>",
+      "description": "<!-- lang:en --><p>Inertial mass of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa inercial do objeto.</p><!-- /lang --><!-- lang:es --><p>Masa inercial del objeto.</p><!-- /lang -->",
       "defaultValue": 4,
       "startDefaultValue": 1,
       "endDefaultValue": 20,
@@ -47,7 +47,7 @@
         "text": "v"
       },
       "toCalc": "Math.sqrt((2 * Ek) / m)",
-      "description": "<p>Speed of the object.</p>",
+      "description": "<!-- lang:en --><p>Speed of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade escalar do objeto.</p><!-- /lang --><!-- lang:es --><p>Rapidez del objeto.</p><!-- /lang -->",
       "defaultValue": 5,
       "startDefaultValue": 0,
       "endDefaultValue": 20,

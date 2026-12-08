@@ -20,7 +20,8 @@
       "defaultValue": 2.0064092925890407,
       "defaultAxis": "Y",
       "defaultUnit": "second (s)",
-      "quantity": "time"
+      "quantity": "time",
+      "description": "<!-- lang:en --><p>Time for one complete oscillation.</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo para uma oscilação completa.</p><!-- /lang --><!-- lang:es --><p>Tiempo para una oscilación completa.</p><!-- /lang -->"
     },
     {
       "id": "L",
@@ -36,7 +37,8 @@
       "ticksDefaultValue": 10,
       "defaultAxis": "X",
       "defaultUnit": "meter (m)",
-      "quantity": "length"
+      "quantity": "length",
+      "description": "<!-- lang:en --><p>Length of the pendulum string or rod.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento do fio ou haste do pêndulo.</p><!-- /lang --><!-- lang:es --><p>Longitud de la cuerda o varilla del péndulo.</p><!-- /lang -->"
     },
     {
       "id": "g",
@@ -48,7 +50,8 @@
       "toCalc": "(4 * Math.PI * Math.PI * L) / (T * T)",
       "defaultValue": 9.80665,
       "defaultUnit": "meter per second squared (m/s²)",
-      "quantity": "acceleration"
+      "quantity": "acceleration",
+      "description": "<!-- lang:en --><p>Local gravitational acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração gravitacional local.</p><!-- /lang --><!-- lang:es --><p>Aceleración gravitacional local.</p><!-- /lang -->"
     }
   ]
 }
