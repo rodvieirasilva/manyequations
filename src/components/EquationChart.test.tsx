@@ -81,6 +81,10 @@ describe('EquationChart', () => {
     expect(screen.getByTestId('mock-chart')).toHaveAttribute('data-y-title', 'Voltage (meter (m))');
 
     await user.selectOptions(screen.getByTestId('chart-axis-x'), 'R');
+    await user.click(screen.getByTestId('chart-swap-axes'));
+    expect(screen.getByTestId('chart-axis-y')).toHaveValue('R');
+    expect(screen.getByTestId('chart-axis-x')).toHaveValue('V');
+    await user.selectOptions(screen.getByTestId('chart-axis-x'), 'R');
     await user.clear(screen.getByTestId('chart-end'));
     await user.type(screen.getByTestId('chart-end'), '8');
     await user.clear(screen.getByTestId('chart-ticks'));
