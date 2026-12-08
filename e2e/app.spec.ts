@@ -26,9 +26,14 @@ test.describe('ManyEquations v2 E2E', () => {
     await expect(page.getByTestId('equations-grid')).toBeVisible();
     await expect(page.getByTestId('app-version')).toContainText(/v\d+\.\d+\.\d+/);
 
-    // Save offline button caches equations and updates status
-    await page.getByTestId('save-offline-btn').click();
-    await expect(page.getByTestId('save-offline-btn')).toContainText('Saved Offline');
+    // Save a single equation offline and filter by Offline tab
+    await page.getByTestId('offline-btn-ohms-law').click();
+    await expect(page.getByTestId('filter-offline')).toContainText('(1)');
+    await page.getByTestId('filter-offline').click();
+    await expect(page.getByTestId('equation-card-ohms-law')).toBeVisible();
+    await expect(page.getByTestId('equation-card-kinetic-energy')).toBeHidden();
+    await page.getByTestId('offline-btn-ohms-law').click();
+    await page.getByTestId('filter-all-equations').click();
 
     // Search for Kinetic Energy & clear search button
     const search = page.getByTestId('home-search-input');

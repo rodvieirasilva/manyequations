@@ -23,7 +23,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SAVE_OFFLINE') {
-    event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+    const urls = event.data.url ? [...APP_SHELL, event.data.url] : APP_SHELL;
+    event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urls)));
   }
 });
 

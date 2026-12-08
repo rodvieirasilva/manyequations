@@ -5,6 +5,7 @@ import { stripHtml } from '@/lib/sanitize';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { MathDisplay } from './MathDisplay';
 import { LikeButton } from './LikeButton';
+import { OfflineButton } from './OfflineButton';
 
 interface EquationCardProps {
   equation: Equation;
@@ -60,12 +61,13 @@ export function EquationCard({ equation }: EquationCardProps) {
           {equation.variables.length}{' '}
           {equation.variables.length === 1 ? t.variableSingular : t.variablePlural}
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <OfflineButton equation={equation} size="sm" />
           <LikeButton equation={equation} size="sm" />
           <Link
             to="/equations/$equationId"
             params={{ equationId: equation.id }}
-            className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            className="ml-1 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
           >
             {t.computeAndPlot}
           </Link>

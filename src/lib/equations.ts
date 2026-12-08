@@ -15,7 +15,7 @@ import {
 import demoEquationsRaw from '@/data/demo-equations.json';
 import type { Axis, Equation, EquationInput, MathValueType, Variable } from '@/types/equation';
 import { db, isFirebaseConfigured } from './firebase';
-import { readOfflineEquations, writeOfflineEquations } from './offline-cache';
+import { getSavedOfflineEquation, getSavedOfflineEquations } from './offline-cache';
 
 const COLLECTION_NAME = 'equations';
 
@@ -151,12 +151,9 @@ export async function listEquations(): Promise<Equation[]> {
     const snapshot = await getDocs(collection(db, COLLECTION_NAME));
     const items = snapshot.docs.map((d) => fromFirestore(d.id, d.data()));
     items.sort((a, b) => getTimestampMs(b.updateAt) - getTimestampMs(a.updateAt));
-    writeOfflineEquations(items);
     return items;
   } catch {
-    const cached = readOfflineEquations();
-    if (cached && cached.length > 0) return cached;
-    return [...demoStore];
+    return getSavedOfflineEquations();
   }
 }
 
@@ -172,8 +169,7 @@ export async function getEquationById(id: string): Promise<Equation | null> {
     }
     return fromFirestore(snap.id, snap.data());
   } catch {
-    const cached = readOfflineEquations();
-    return cached?.find((eq) => eq.id === cleanId) ?? null;
+    return getSavedOfflineEquation(cleanId);
   }
 }
 

@@ -1,54 +1,63 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LocaleProvider } from '@/hooks/useLocale';
 import {
-  getOfflineStatus,
-  readOfflineEquations,
-  warmServiceWorkerCache,
-  writeOfflineEquations,
+  getSavedOfflineEquation,
+  getSavedOfflineEquations,
+  isEquationSavedOffline,
+  warmServiceWorkerForEquation,
 } from '@/lib/offline-cache';
+import type { Equation } from '@/types/equation';
 import { ToastProvider } from './Toast';
 import { OfflineButton } from './OfflineButton';
 
-describe('OfflineButton & offline-cache', () => {
+const sampleEq: Equation = {
+  id: 'ohms-law',
+  name: "Ohm's Law",
+  mathValue: { type: 'stex', text: 'V = I R' },
+  description: '',
+  author_uid: 'other-user',
+  variables: [],
+};
+
+describe('OfflineButton & per-equation offline-cache', () => {
   beforeEach(() => {
     window.localStorage.clear();
   });
 
-  it('saves equations offline, updates status, and reacts to offline/online events', async () => {
+  it('saves and removes a single equation offline', async () => {
     const user = userEvent.setup();
-    expect(getOfflineStatus()).toEqual({ savedAt: null, count: 0 });
-    expect(readOfflineEquations()).toBeNull();
+    expect(isEquationSavedOffline('ohms-law')).toBe(false);
+    expect(getSavedOfflineEquation('ohms-law')).toBeNull();
+    expect(getSavedOfflineEquations()).toEqual([]);
 
     render(
       <LocaleProvider>
         <ToastProvider>
-          <OfflineButton />
+          <OfflineButton equation={sampleEq} size="md" />
         </ToastProvider>
       </LocaleProvider>,
     );
 
-    const btn = screen.getByTestId('save-offline-btn');
+    const btn = screen.getByTestId('offline-btn-ohms-law');
     expect(btn).toHaveTextContent('Save Offline');
+    expect(btn).toHaveAttribute('aria-pressed', 'false');
 
     await user.click(btn);
-    expect(await screen.findByText(/Saved equations for offline use/i)).toBeInTheDocument();
+    expect(await screen.findByText('Equation saved for offline use!')).toBeInTheDocument();
     expect(btn).toHaveTextContent('Saved Offline');
-    expect(getOfflineStatus().count).toBeGreaterThan(0);
-    expect(readOfflineEquations()?.length).toBeGreaterThan(0);
+    expect(btn).toHaveAttribute('aria-pressed', 'true');
+    expect(isEquationSavedOffline('ohms-law')).toBe(true);
+    expect(getSavedOfflineEquation('ohms-law')?.id).toBe('ohms-law');
+    expect(getSavedOfflineEquations()).toHaveLength(1);
 
-    act(() => {
-      window.dispatchEvent(new Event('offline'));
-    });
-    expect(btn).toHaveTextContent('Saved Offline');
+    await warmServiceWorkerForEquation('ohms-law');
 
-    act(() => {
-      window.dispatchEvent(new Event('online'));
-    });
-    await warmServiceWorkerCache();
-
-    const status = writeOfflineEquations([]);
-    expect(status.count).toBe(0);
+    await user.click(btn);
+    expect(await screen.findByText('Removed from offline storage.')).toBeInTheDocument();
+    expect(btn).toHaveAttribute('aria-pressed', 'false');
+    expect(isEquationSavedOffline('ohms-law')).toBe(false);
+    expect(getSavedOfflineEquations()).toEqual([]);
   });
 });

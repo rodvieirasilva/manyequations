@@ -1,52 +1,65 @@
 import type { Equation } from '@/types/equation';
 
-const OFFLINE_EQUATIONS_KEY = 'manyequations-offline-equations';
-const OFFLINE_SAVED_AT_KEY = 'manyequations-offline-saved-at';
+const OFFLINE_MAP_KEY = 'manyequations-offline-equations-v2';
+export const OFFLINE_CHANGE_EVENT = 'manyequations-offline-changed';
 
-export interface OfflineStatus {
-  savedAt: string | null;
-  count: number;
-}
-
-export function writeOfflineEquations(equations: Equation[]): OfflineStatus {
-  const savedAt = new Date().toISOString();
-  if (typeof window !== 'undefined') {
-    try {
-      window.localStorage.setItem(OFFLINE_EQUATIONS_KEY, JSON.stringify(equations));
-      window.localStorage.setItem(OFFLINE_SAVED_AT_KEY, savedAt);
-    } catch {
-      // Ignore storage quota errors
-    }
-  }
-  return { savedAt, count: equations.length };
-}
-
-export function readOfflineEquations(): Equation[] | null {
-  if (typeof window === 'undefined') return null;
+function readMap(): Record<string, Equation> {
+  if (typeof window === 'undefined') return {};
   try {
-    const raw = window.localStorage.getItem(OFFLINE_EQUATIONS_KEY);
-    if (!raw) return null;
+    const raw = window.localStorage.getItem(OFFLINE_MAP_KEY);
+    if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Equation[]) : null;
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Record<string, Equation>)
+      : {};
   } catch {
-    return null;
+    return {};
   }
 }
 
-export function getOfflineStatus(): OfflineStatus {
-  if (typeof window === 'undefined') return { savedAt: null, count: 0 };
-  const savedAt = window.localStorage.getItem(OFFLINE_SAVED_AT_KEY);
-  const cached = readOfflineEquations();
-  return { savedAt, count: cached?.length ?? 0 };
+function writeMap(map: Record<string, Equation>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(OFFLINE_MAP_KEY, JSON.stringify(map));
+    window.dispatchEvent(new Event(OFFLINE_CHANGE_EVENT));
+  } catch {
+    // Ignore storage quota errors
+  }
 }
 
-export async function warmServiceWorkerCache(): Promise<void> {
+export function isEquationSavedOffline(id: string): boolean {
+  return Boolean(readMap()[id]);
+}
+
+export function getSavedOfflineEquations(): Equation[] {
+  return Object.values(readMap());
+}
+
+export function getSavedOfflineEquation(id: string): Equation | null {
+  return readMap()[id] ?? null;
+}
+
+export function saveEquationOffline(equation: Equation): void {
+  const map = readMap();
+  map[equation.id] = equation;
+  writeMap(map);
+}
+
+export function removeEquationOffline(id: string): void {
+  const map = readMap();
+  if (id in map) {
+    delete map[id];
+    writeMap(map);
+  }
+}
+
+export async function warmServiceWorkerForEquation(equationId: string): Promise<void> {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
   try {
     const reg = await navigator.serviceWorker.getRegistration();
     const sw = reg?.active ?? navigator.serviceWorker.controller;
     if (sw) {
-      sw.postMessage({ type: 'SAVE_OFFLINE' });
+      sw.postMessage({ type: 'SAVE_OFFLINE', url: `/equations/${equationId}` });
     }
   } catch {
     // Ignore SW errors in unsupported environments

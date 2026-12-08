@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import Fuse from 'fuse.js';
-import { Heart, PlusCircle, Search, Sparkles, X } from 'lucide-react';
+import { CloudDownload, Heart, PlusCircle, Search, Sparkles, X } from 'lucide-react';
 import { useEquationsList } from '@/hooks/useEquations';
 import { useAuth } from '@/hooks/useAuth';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
+import { getSavedOfflineEquations, OFFLINE_CHANGE_EVENT } from '@/lib/offline-cache';
 import { stripHtml } from '@/lib/sanitize';
 import { EquationCard } from '@/components/EquationCard';
 import type { Equation } from '@/types/equation';
@@ -29,8 +30,17 @@ function HomePage() {
   const { locale, t } = useLocale();
   const { data: equationsData, isLoading, isError } = useEquationsList();
   const equations = equationsData ?? EMPTY_EQUATIONS;
-  const [scope, setScope] = useState<'all' | 'favorites' | 'mine'>('all');
+  const [scope, setScope] = useState<'all' | 'favorites' | 'offline' | 'mine'>('all');
+  const [offlineIds, setOfflineIds] = useState<string[]>(() =>
+    getSavedOfflineEquations().map((e) => e.id),
+  );
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const syncOffline = () => setOfflineIds(getSavedOfflineEquations().map((e) => e.id));
+    window.addEventListener(OFFLINE_CHANGE_EVENT, syncOffline);
+    return () => window.removeEventListener(OFFLINE_CHANGE_EVENT, syncOffline);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -52,12 +62,15 @@ function HomePage() {
   }, [equations, user]);
 
   const scopedEquations = useMemo(() => {
+    if (scope === 'offline') {
+      return equations.filter((eq) => offlineIds.includes(eq.id));
+    }
     if (!user?.uid || scope === 'all') return equations;
     if (scope === 'favorites') {
       return equations.filter((eq) => eq.likedBy?.includes(user.uid));
     }
     return equations.filter((eq) => eq.author_uid === user.uid);
-  }, [equations, scope, user]);
+  }, [equations, scope, user, offlineIds]);
 
   const fuse = useMemo(() => {
     const searchable = scopedEquations.map((eq) => ({
@@ -163,8 +176,8 @@ function HomePage() {
           {filteredEquations.length === 1 ? t.equationSingular : t.equationPlural}
         </p>
 
-        {isLoggedIn && (
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+        {(isLoggedIn || offlineIds.length > 0 || scope === 'offline') && (
+          <div className="inline-flex flex-wrap rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               onClick={() => setScope('all')}
@@ -177,31 +190,48 @@ function HomePage() {
             >
               {t.allEquations}
             </button>
+            {isLoggedIn && (
+              <button
+                type="button"
+                onClick={() => setScope('favorites')}
+                data-testid="filter-favorites"
+                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  scope === 'favorites'
+                    ? 'bg-rose-600 text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                }`}
+              >
+                <Heart className={`h-3 w-3 ${scope === 'favorites' ? 'fill-current' : ''}`} />
+                {t.favorites} ({favoritesCount})
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setScope('favorites')}
-              data-testid="filter-favorites"
+              onClick={() => setScope('offline')}
+              data-testid="filter-offline"
               className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                scope === 'favorites'
-                  ? 'bg-rose-600 text-white'
+                scope === 'offline'
+                  ? 'bg-emerald-600 text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
-              <Heart className={`h-3 w-3 ${scope === 'favorites' ? 'fill-current' : ''}`} />
-              {t.favorites} ({favoritesCount})
+              <CloudDownload className="h-3 w-3" />
+              {t.offlineTab} ({offlineIds.length})
             </button>
-            <button
-              type="button"
-              onClick={() => setScope('mine')}
-              data-testid="filter-my-equations"
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                scope === 'mine'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
-              {t.myEquations}
-            </button>
+            {isLoggedIn && (
+              <button
+                type="button"
+                onClick={() => setScope('mine')}
+                data-testid="filter-my-equations"
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  scope === 'mine'
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                }`}
+              >
+                {t.myEquations}
+              </button>
+            )}
           </div>
         )}
       </div>
