@@ -15,6 +15,9 @@ describe('MathDisplay', () => {
 
     rerender(<MathDisplay value={{ type: 'stex', text: '\\(x - y\\)' }} />);
     expect(screen.getByTestId('math-display').innerHTML).toContain('katex');
+
+    rerender(<MathDisplay value={{ type: 'stex', text: 'q_1' }} inline />);
+    expect(screen.getByTestId('math-display')).not.toHaveClass('overflow-x-auto');
   });
 
   it('sanitizes HTML math values', () => {

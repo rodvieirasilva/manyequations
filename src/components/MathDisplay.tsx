@@ -45,7 +45,11 @@ export function MathDisplay({ value, inline = false, className = '' }: MathDispl
   return (
     <div
       data-testid="math-display"
-      className={`overflow-x-auto ${inline ? 'inline-block align-middle' : 'py-1'} ${className}`}
+      className={`${
+        inline
+          ? 'inline-flex items-center leading-none'
+          : 'overflow-x-auto overflow-y-hidden py-1.5'
+      } ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
