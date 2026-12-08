@@ -126,8 +126,11 @@ function HomePage() {
             )}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            {['Quadratic', 'Kinetic', 'Ohm', 'Gas', 'Pythagorean'].map((chip) => (
+          <div
+            className="mt-4 flex flex-wrap items-center justify-center gap-2"
+            data-testid="search-chips"
+          >
+            {t.searchChips.map((chip) => (
               <button
                 key={chip}
                 type="button"
@@ -198,17 +201,15 @@ function HomePage() {
           className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-12 text-center dark:border-slate-700 dark:bg-slate-900/40"
         >
           <p className="text-base font-medium text-slate-900 dark:text-white">
-            No matching equations found
+            {t.noEquationsFound}
           </p>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Try clearing your search or create a new equation.
-          </p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.noEquationsHint}</p>
           <Link
             to="/equations/new"
             className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
           >
             <PlusCircle className="h-4 w-4" />
-            New Equation
+            {t.navNew}
           </Link>
         </div>
       ) : (

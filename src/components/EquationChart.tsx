@@ -16,6 +16,7 @@ import { looseLabels } from '@/lib/loose-label';
 import { plotVariable } from '@/lib/math-eval';
 import { useTheme } from '@/hooks/useTheme';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
+import { translateUnit } from '@/lib/si-units';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend, Filler);
 
@@ -83,7 +84,9 @@ export function EquationChart({ equation }: EquationChartProps) {
         x: {
           title: {
             display: Boolean(xVar),
-            text: xVar ? `${xVar.name}${xVar.defaultUnit ? ` (${xVar.defaultUnit})` : ''}` : '',
+            text: xVar
+              ? `${xVar.name}${xVar.defaultUnit ? ` (${translateUnit(xVar.defaultUnit, locale)})` : ''}`
+              : '',
             color: textColor,
           },
           ticks: { color: textColor },
@@ -92,7 +95,9 @@ export function EquationChart({ equation }: EquationChartProps) {
         y: {
           title: {
             display: Boolean(yVar),
-            text: yVar ? `${yVar.name}${yVar.defaultUnit ? ` (${yVar.defaultUnit})` : ''}` : '',
+            text: yVar
+              ? `${yVar.name}${yVar.defaultUnit ? ` (${translateUnit(yVar.defaultUnit, locale)})` : ''}`
+              : '',
             color: textColor,
           },
           ticks: { color: textColor },
@@ -100,7 +105,7 @@ export function EquationChart({ equation }: EquationChartProps) {
         },
       },
     };
-  }, [theme, xVar, yVar]);
+  }, [theme, xVar, yVar, locale]);
 
   if (variables.length < 2) {
     return (

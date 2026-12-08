@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import type { EquationInput, MathValueType, Variable } from '@/types/equation';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
+import { translateUnit } from '@/lib/si-units';
 import { isValidSlug, toSlug } from '@/lib/slugify';
 import { MathDisplay } from './MathDisplay';
 import { MultiLangDescriptionField } from './MultiLangDescriptionField';
@@ -26,7 +27,7 @@ export function EquationForm({
   onSubmit,
   onCancel,
 }: EquationFormProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const initialName =
     mode === 'fork' && initial?.name ? `${initial.name} (Fork)` : (initial?.name ?? '');
   const [name, setName] = useState(initialName);
@@ -284,7 +285,9 @@ export function EquationForm({
                       </span>
                       <span className="font-medium">{v.name}</span>
                       {v.defaultUnit && (
-                        <span className="text-xs text-slate-400">({v.defaultUnit})</span>
+                        <span className="text-xs text-slate-400">
+                          ({translateUnit(v.defaultUnit, locale)})
+                        </span>
                       )}
                     </div>
                     <p className="truncate font-mono text-xs text-slate-500">{v.toCalc}</p>

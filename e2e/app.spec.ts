@@ -285,6 +285,8 @@ test.describe('ManyEquations v2 E2E', () => {
   }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Study');
+    await expect(page.getByTestId('search-chips')).toContainText('Quadratic');
+    await expect(page.getByTestId('search-chips')).toContainText('Pythagorean');
     await expect(page.getByTestId('equation-card-quadratic-formula')).toContainText(
       'Quadratic Formula',
     );
@@ -292,6 +294,8 @@ test.describe('ManyEquations v2 E2E', () => {
     await page.getByTestId('locale-pt-BR').click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Estude');
     await expect(page.getByTestId('nav-new-equation')).toContainText('Nova Equação');
+    await expect(page.getByTestId('search-chips')).toContainText('Quadrática');
+    await expect(page.getByTestId('search-chips')).toContainText('Pitágoras');
     await expect(page.getByTestId('equation-card-quadratic-formula')).toContainText(
       'Fórmula Quadrática',
     );
@@ -299,6 +303,8 @@ test.describe('ManyEquations v2 E2E', () => {
     await page.getByTestId('locale-es').click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Estudia');
     await expect(page.getByTestId('nav-new-equation')).toContainText('Nueva Ecuación');
+    await expect(page.getByTestId('search-chips')).toContainText('Cuadrática');
+    await expect(page.getByTestId('search-chips')).toContainText('Pitágoras');
     await expect(page.getByTestId('equation-card-quadratic-formula')).toContainText(
       'Fórmula Cuadrática',
     );

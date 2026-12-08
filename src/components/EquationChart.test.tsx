@@ -9,9 +9,18 @@ import type { Equation } from '@/types/equation';
 vi.mock('react-chartjs-2', () => ({
   Line: ({
     data,
+    options,
   }: {
     data: { labels: number[]; datasets: Array<{ data: Array<number | null> }> };
-  }) => <div data-testid="mock-chart" data-points={JSON.stringify(data.datasets[0]?.data ?? [])} />,
+    options?: { scales?: { x?: { title?: { text?: string } }; y?: { title?: { text?: string } } } };
+  }) => (
+    <div
+      data-testid="mock-chart"
+      data-points={JSON.stringify(data.datasets[0]?.data ?? [])}
+      data-x-title={options?.scales?.x?.title?.text ?? ''}
+      data-y-title={options?.scales?.y?.title?.text ?? ''}
+    />
+  ),
 }));
 
 const eq: Equation = {
@@ -28,6 +37,7 @@ const eq: Equation = {
       toCalc: 'I * R',
       defaultAxis: 'Y',
       defaultValue: 10,
+      defaultUnit: 'meter (m)',
     },
     {
       id: 'I',
@@ -39,6 +49,7 @@ const eq: Equation = {
       endDefaultValue: 4,
       ticksDefaultValue: 5,
       defaultValue: 2,
+      defaultUnit: 'second (s)',
     },
     {
       id: 'R',
@@ -63,6 +74,11 @@ describe('EquationChart', () => {
 
     expect(screen.getByTestId('equation-chart')).toBeInTheDocument();
     expect(screen.getByTestId('mock-chart')).toHaveAttribute('data-points', '[0,5,10,15,20]');
+    expect(screen.getByTestId('mock-chart')).toHaveAttribute(
+      'data-x-title',
+      'Current (second (s))',
+    );
+    expect(screen.getByTestId('mock-chart')).toHaveAttribute('data-y-title', 'Voltage (meter (m))');
 
     await user.selectOptions(screen.getByTestId('chart-axis-x'), 'R');
     await user.clear(screen.getByTestId('chart-end'));
