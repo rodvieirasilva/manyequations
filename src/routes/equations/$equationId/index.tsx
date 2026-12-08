@@ -80,6 +80,7 @@ function EquationDetailPage() {
   }
 
   const isOwner = Boolean(isLoggedIn && user?.uid && user.uid === equation.author_uid);
+  const localizedName = resolveLocalizedText(equation.name, locale);
   const cleanDescription = sanitizeHtml(resolveLocalizedText(equation.description, locale));
 
   const handleDelete = async () => {
@@ -105,7 +106,7 @@ function EquationDetailPage() {
             className="text-2xl font-bold tracking-tight sm:text-3xl"
             data-testid="equation-title"
           >
-            {equation.name}
+            {localizedName}
           </h1>
         </div>
 
@@ -251,7 +252,7 @@ function EquationDetailPage() {
           <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-lg font-bold">Delete equation?</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              This will permanently remove <strong>{equation.name}</strong> from Firestore.
+              This will permanently remove <strong>{localizedName}</strong> from Firestore.
             </p>
             <div className="mt-6 flex justify-end gap-2">
               <button

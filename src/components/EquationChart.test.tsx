@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from '@/hooks/useTheme';
+import { LocaleProvider } from '@/hooks/useLocale';
 import { EquationChart } from './EquationChart';
 import type { Equation } from '@/types/equation';
 
@@ -53,9 +54,11 @@ describe('EquationChart', () => {
   it('renders chart controls, updates axes/range, and handles < 2 vars', async () => {
     const user = userEvent.setup();
     const { rerender } = render(
-      <ThemeProvider>
-        <EquationChart equation={eq} />
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <EquationChart equation={eq} />
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     expect(screen.getByTestId('equation-chart')).toBeInTheDocument();
@@ -68,9 +71,11 @@ describe('EquationChart', () => {
     await user.type(screen.getByTestId('chart-ticks'), '5');
 
     rerender(
-      <ThemeProvider>
-        <EquationChart equation={{ ...eq, variables: [] }} />
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <EquationChart equation={{ ...eq, variables: [] }} />
+        </ThemeProvider>
+      </LocaleProvider>,
     );
     expect(screen.getByText(/at least two variables/i)).toBeInTheDocument();
   });

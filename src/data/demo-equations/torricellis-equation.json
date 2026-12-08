@@ -1,6 +1,6 @@
 {
   "id": "torricellis-equation",
-  "name": "Torricelli's Equation",
+  "name": "<!-- lang:en -->Torricelli's Equation<!-- /lang --><!-- lang:pt-BR -->Equação de Torricelli<!-- /lang --><!-- lang:es -->Ecuación de Torricelli<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$v^2 = v_0^2 + 2 a \\Delta s$$"
@@ -12,7 +12,10 @@
     {
       "id": "v",
       "name": "Final Velocity",
-      "mathValue": { "type": "stex", "text": "v" },
+      "mathValue": {
+        "type": "stex",
+        "text": "v"
+      },
       "toCalc": "Math.sqrt(v0 * v0 + 2 * a * ds)",
       "defaultValue": 10,
       "defaultAxis": "Y",
@@ -22,7 +25,10 @@
     {
       "id": "v0",
       "name": "Initial Velocity",
-      "mathValue": { "type": "stex", "text": "v_0" },
+      "mathValue": {
+        "type": "stex",
+        "text": "v_0"
+      },
       "toCalc": "Math.sqrt(v * v - 2 * a * ds)",
       "defaultValue": 0,
       "defaultUnit": "meter per second (m/s)",
@@ -31,7 +37,10 @@
     {
       "id": "a",
       "name": "Acceleration",
-      "mathValue": { "type": "stex", "text": "a" },
+      "mathValue": {
+        "type": "stex",
+        "text": "a"
+      },
       "toCalc": "(v * v - v0 * v0) / (2 * ds)",
       "defaultValue": 5,
       "defaultUnit": "meter per second squared (m/s²)",
@@ -40,7 +49,10 @@
     {
       "id": "ds",
       "name": "Displacement",
-      "mathValue": { "type": "stex", "text": "\\Delta s" },
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta s"
+      },
       "toCalc": "(v * v - v0 * v0) / (2 * a)",
       "defaultValue": 10,
       "startDefaultValue": 0,

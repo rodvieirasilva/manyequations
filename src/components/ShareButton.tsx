@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Check, Copy, Download, FileText, Share2 } from 'lucide-react';
 import type { Equation } from '@/types/equation';
 import { equationToJson, equationToMarkdown } from '@/lib/export-ai';
-import { useLocale } from '@/lib/i18n';
+import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { useToast } from './Toast';
 
 interface ShareButtonProps {
@@ -10,7 +10,8 @@ interface ShareButtonProps {
 }
 
 export function ShareButton({ equation }: ShareButtonProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const localizedName = resolveLocalizedText(equation.name, locale);
   const { showToast } = useToast();
   const [open, setOpen] = useState(false);
   const [alignRight, setAlignRight] = useState(true);
@@ -50,8 +51,8 @@ export function ShareButton({ equation }: ShareButtonProps) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: equation.name,
-          text: `Check out ${equation.name} on Many Equations`,
+          title: localizedName,
+          text: `Check out ${localizedName} on Many Equations`,
           url: window.location.href,
         });
         setOpen(false);
@@ -64,7 +65,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
   };
 
   const handleDownloadJson = () => {
-    const json = equationToJson(equation);
+    const json = equationToJson(equation, locale);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -132,7 +133,7 @@ export function ShareButton({ equation }: ShareButtonProps) {
             type="button"
             role="menuitem"
             data-testid="copy-ai-markdown-btn"
-            onClick={() => void copyText(equationToMarkdown(equation))}
+            onClick={() => void copyText(equationToMarkdown(equation, locale))}
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <FileText className="h-4 w-4 text-emerald-500" />

@@ -1,6 +1,6 @@
 {
   "id": "quadratic-formula",
-  "name": "Quadratic Formula",
+  "name": "<!-- lang:en -->Quadratic Formula<!-- /lang --><!-- lang:pt-BR -->Fórmula Quadrática<!-- /lang --><!-- lang:es -->Fórmula Cuadrática<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"

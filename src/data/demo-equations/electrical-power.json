@@ -1,6 +1,6 @@
 {
   "id": "electrical-power",
-  "name": "Electrical Power",
+  "name": "<!-- lang:en -->Electrical Power<!-- /lang --><!-- lang:pt-BR -->Potência Elétrica<!-- /lang --><!-- lang:es -->Potencia Eléctrica<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$P = V \\cdot I$$"
@@ -12,7 +12,10 @@
     {
       "id": "P",
       "name": "Power",
-      "mathValue": { "type": "stex", "text": "P" },
+      "mathValue": {
+        "type": "stex",
+        "text": "P"
+      },
       "toCalc": "V * I",
       "defaultValue": 24,
       "defaultAxis": "Y",
@@ -22,7 +25,10 @@
     {
       "id": "V",
       "name": "Voltage",
-      "mathValue": { "type": "stex", "text": "V" },
+      "mathValue": {
+        "type": "stex",
+        "text": "V"
+      },
       "toCalc": "P / I",
       "defaultValue": 12,
       "startDefaultValue": 0,
@@ -35,7 +41,10 @@
     {
       "id": "I",
       "name": "Current",
-      "mathValue": { "type": "stex", "text": "I" },
+      "mathValue": {
+        "type": "stex",
+        "text": "I"
+      },
       "toCalc": "P / V",
       "defaultValue": 2,
       "defaultUnit": "ampere (A)",

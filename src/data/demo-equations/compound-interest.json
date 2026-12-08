@@ -1,11 +1,11 @@
 {
   "id": "compound-interest",
-  "name": "Compound Interest",
+  "name": "<!-- lang:en -->Compound Interest<!-- /lang --><!-- lang:pt-BR -->Juros Compostos<!-- /lang --><!-- lang:es -->Interés Compuesto<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$"
   },
-  "description": "<p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p>",
+  "description": "<!-- lang:en --><p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Calcula o valor futuro de um investimento <code>A</code> com capital inicial <code>P</code>, taxa anual <code>r</code>, frequência de capitalização <code>n</code> e anos <code>t</code>.</p><!-- /lang --><!-- lang:es --><p>Calcula el valor futuro de una inversión <code>A</code> con capital inicial <code>P</code>, tasa anual <code>r</code>, frecuencia de capitalización <code>n</code> y años <code>t</code>.</p><!-- /lang -->",
   "author_uid": "demo-user",
   "variables": [
     {

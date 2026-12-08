@@ -1,6 +1,6 @@
 {
   "id": "displacement-uniform-motion",
-  "name": "Uniform Motion Displacement",
+  "name": "<!-- lang:en -->Uniform Motion Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento no Movimento Uniforme<!-- /lang --><!-- lang:es -->Desplazamiento en Movimiento Uniforme<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$s = s_0 + v \\cdot \\Delta t$$"

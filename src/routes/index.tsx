@@ -4,7 +4,7 @@ import Fuse from 'fuse.js';
 import { PlusCircle, Search, Sparkles, X } from 'lucide-react';
 import { useEquationsList } from '@/hooks/useEquations';
 import { useAuth } from '@/hooks/useAuth';
-import { useLocale } from '@/lib/i18n';
+import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { stripHtml } from '@/lib/sanitize';
 import { EquationCard } from '@/components/EquationCard';
 import type { Equation } from '@/types/equation';
@@ -26,7 +26,7 @@ function HomePage() {
   const { q = '' } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const { user, isLoggedIn } = useAuth();
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const { data: equationsData, isLoading, isError } = useEquationsList();
   const equations = equationsData ?? EMPTY_EQUATIONS;
   const [onlyMine, setOnlyMine] = useState(false);
@@ -54,8 +54,8 @@ function HomePage() {
   const fuse = useMemo(() => {
     const searchable = scopedEquations.map((eq) => ({
       eq,
-      name: eq.name,
-      description: stripHtml(eq.description),
+      name: resolveLocalizedText(eq.name, locale),
+      description: stripHtml(resolveLocalizedText(eq.description, locale)),
       tags: (eq.tags ?? []).join(' '),
       formula: eq.mathValue.text,
       variables: eq.variables.map((v) => `${v.id} ${v.name}`).join(' '),
@@ -71,7 +71,7 @@ function HomePage() {
       threshold: 0.35,
       ignoreLocation: true,
     });
-  }, [scopedEquations]);
+  }, [scopedEquations, locale]);
 
   const filteredEquations = useMemo(() => {
     const query = q.trim();

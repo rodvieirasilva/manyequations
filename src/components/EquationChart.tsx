@@ -15,6 +15,7 @@ import type { Equation } from '@/types/equation';
 import { looseLabels } from '@/lib/loose-label';
 import { plotVariable } from '@/lib/math-eval';
 import { useTheme } from '@/hooks/useTheme';
+import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend, Filler);
 
@@ -24,6 +25,7 @@ interface EquationChartProps {
 
 export function EquationChart({ equation }: EquationChartProps) {
   const { theme } = useTheme();
+  const { locale } = useLocale();
   const variables = equation.variables;
 
   const defaultX = variables.find((v) => v.defaultAxis === 'X') ?? variables[1] ?? variables[0];
@@ -109,12 +111,13 @@ export function EquationChart({ equation }: EquationChartProps) {
   }
 
   const siblingVars = variables.filter((v) => v.id !== xId && v.id !== yId);
+  const localizedName = resolveLocalizedText(equation.name, locale);
 
   return (
     <div className="space-y-6" data-testid="equation-chart">
       <div className="h-80 sm:h-96 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <Line
-          aria-label={`Line chart of ${yVar?.name ?? 'Y'} versus ${xVar?.name ?? 'X'} for ${equation.name}`}
+          aria-label={`Line chart of ${yVar?.name ?? 'Y'} versus ${xVar?.name ?? 'X'} for ${localizedName}`}
           options={chartOptions}
           data={{
             labels,

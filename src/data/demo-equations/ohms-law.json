@@ -1,11 +1,11 @@
 {
   "id": "ohms-law",
-  "name": "Ohm's Law",
+  "name": "<!-- lang:en -->Ohm's Law<!-- /lang --><!-- lang:pt-BR -->Lei de Ohm<!-- /lang --><!-- lang:es -->Ley de Ohm<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$V = I \\cdot R$$"
   },
-  "description": "<p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p>",
+  "description": "<!-- lang:en --><p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona a tensão <code>V</code>, a corrente elétrica <code>I</code> e a resistência elétrica <code>R</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona el voltaje <code>V</code>, la corriente eléctrica <code>I</code> y la resistencia eléctrica <code>R</code>.</p><!-- /lang -->",
   "author_uid": "other-user",
   "variables": [
     {

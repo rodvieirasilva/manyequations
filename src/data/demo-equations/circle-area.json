@@ -1,6 +1,6 @@
 {
   "id": "circle-area",
-  "name": "Area of a Circle",
+  "name": "<!-- lang:en -->Area of a Circle<!-- /lang --><!-- lang:pt-BR -->Área de um Círculo<!-- /lang --><!-- lang:es -->Área de un Círculo<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$A = \\pi r^2$$"
@@ -12,7 +12,10 @@
     {
       "id": "A",
       "name": "Area",
-      "mathValue": { "type": "stex", "text": "A" },
+      "mathValue": {
+        "type": "stex",
+        "text": "A"
+      },
       "toCalc": "Math.PI * r * r",
       "description": "<!-- lang:en --><p>Area of the circle.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Área do círculo.</p><!-- /lang -->\n<!-- lang:es --><p>Área del círculo.</p><!-- /lang -->",
       "defaultValue": 12.566370614359172,
@@ -23,7 +26,10 @@
     {
       "id": "r",
       "name": "Radius",
-      "mathValue": { "type": "stex", "text": "r" },
+      "mathValue": {
+        "type": "stex",
+        "text": "r"
+      },
       "toCalc": "Math.sqrt(A / Math.PI)",
       "description": "<!-- lang:en --><p>Distance from the center to the circumference.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Distância do centro até a circunferência.</p><!-- /lang -->\n<!-- lang:es --><p>Distancia desde el centro hasta la circunferencia.</p><!-- /lang -->",
       "defaultValue": 2,

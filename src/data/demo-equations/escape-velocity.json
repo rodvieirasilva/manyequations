@@ -1,6 +1,6 @@
 {
   "id": "escape-velocity",
-  "name": "Escape Velocity",
+  "name": "<!-- lang:en -->Escape Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade de Escape<!-- /lang --><!-- lang:es -->Velocidad de Escape<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$v_e = \\sqrt{\\frac{2 G M}{r}}$$"
@@ -12,7 +12,10 @@
     {
       "id": "ve",
       "name": "Escape Velocity",
-      "mathValue": { "type": "stex", "text": "v_e" },
+      "mathValue": {
+        "type": "stex",
+        "text": "v_e"
+      },
       "toCalc": "Math.sqrt((2 * 6.6743e-11 * M) / r)",
       "defaultValue": 11186,
       "defaultAxis": "Y",
@@ -22,7 +25,10 @@
     {
       "id": "M",
       "name": "Central Mass",
-      "mathValue": { "type": "stex", "text": "M" },
+      "mathValue": {
+        "type": "stex",
+        "text": "M"
+      },
       "toCalc": "(ve * ve * r) / (2 * 6.6743e-11)",
       "defaultValue": 5.972e24,
       "defaultUnit": "kilogram (kg)",
@@ -31,7 +37,10 @@
     {
       "id": "r",
       "name": "Radius",
-      "mathValue": { "type": "stex", "text": "r" },
+      "mathValue": {
+        "type": "stex",
+        "text": "r"
+      },
       "toCalc": "(2 * 6.6743e-11 * M) / (ve * ve)",
       "defaultValue": 6371000,
       "startDefaultValue": 1000000,

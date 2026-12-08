@@ -16,8 +16,8 @@ function escapeXml(str) {
     .replace(/'/g, '&#39;');
 }
 
-function stripDescription(raw) {
-  if (!raw) return 'Study, compute, and plot mathematical and scientific equations.';
+function stripLocalized(raw, fallback = '') {
+  if (!raw) return fallback;
   const tagMatch =
     raw.match(/<!--\s*lang:[a-zA-Z-]+\s*-->([\s\S]*?)<!--\s*\/lang\s*-->/) ||
     raw.match(/\[lang(?:=|:)[a-zA-Z-]+\]([\s\S]*?)\[\/lang\]/);
@@ -26,7 +26,14 @@ function stripDescription(raw) {
     .replace(/\[\/?lang(?:[=:][^\]]+)?\]/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return text.slice(0, 160) || 'Study, compute, and plot mathematical and scientific equations.';
+  return text || fallback;
+}
+
+function stripDescription(raw) {
+  return stripLocalized(
+    raw,
+    'Study, compute, and plot mathematical and scientific equations.',
+  ).slice(0, 160);
 }
 
 function formatFormulaPreview(mathText) {
@@ -85,7 +92,7 @@ async function fetchPublicFirestoreEquations(projectId) {
 }
 
 function buildOgSvg(eq) {
-  const title = escapeXml((eq.name || 'Many Equations').slice(0, 42));
+  const title = escapeXml(stripLocalized(eq.name, 'Many Equations').slice(0, 42));
   const formula = escapeXml(formatFormulaPreview(eq.mathValue?.text));
   const desc = escapeXml(stripDescription(eq.description).slice(0, 90));
   const vars = Array.isArray(eq.variables)
@@ -121,8 +128,9 @@ function buildOgSvg(eq) {
 }
 
 function injectOgMeta(templateHtml, eq) {
-  const title = escapeXml(`${eq.name} — Many Equations`);
-  const ogTitle = escapeXml(eq.name || 'Many Equations');
+  const plainName = stripLocalized(eq.name, 'Many Equations');
+  const title = escapeXml(`${plainName} — Many Equations`);
+  const ogTitle = escapeXml(plainName);
   const desc = escapeXml(stripDescription(eq.description));
   const pageUrl = `${BASE_URL}/equations/${encodeURIComponent(eq.id)}`;
   const imageUrl = `${BASE_URL}/og/${encodeURIComponent(eq.id)}.png`;

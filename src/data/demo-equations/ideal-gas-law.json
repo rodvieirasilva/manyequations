@@ -1,11 +1,11 @@
 {
   "id": "ideal-gas-law",
-  "name": "Ideal Gas Law",
+  "name": "<!-- lang:en -->Ideal Gas Law<!-- /lang --><!-- lang:pt-BR -->Lei dos Gases Ideais<!-- /lang --><!-- lang:es -->Ley de los Gases Ideales<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$P V = n R T$$"
   },
-  "description": "<p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p>",
+  "description": "<!-- lang:en --><p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Equação de estado de um gás ideal relacionando pressão <code>P</code>, volume <code>V</code>, mols <code>n</code> e temperatura <code>T</code>.</p><!-- /lang --><!-- lang:es --><p>Ecuación de estado de un gas ideal que relaciona presión <code>P</code>, volumen <code>V</code>, moles <code>n</code> y temperatura <code>T</code>.</p><!-- /lang -->",
   "author_uid": "demo-user",
   "variables": [
     {

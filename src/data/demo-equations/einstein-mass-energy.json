@@ -1,6 +1,6 @@
 {
   "id": "einstein-mass-energy",
-  "name": "Mass-Energy Equivalence",
+  "name": "<!-- lang:en -->Mass-Energy Equivalence<!-- /lang --><!-- lang:pt-BR -->Equivalência Massa-Energia<!-- /lang --><!-- lang:es -->Equivalencia Masa-Energía<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$E = m c^2$$"
@@ -12,7 +12,10 @@
     {
       "id": "E",
       "name": "Energy",
-      "mathValue": { "type": "stex", "text": "E" },
+      "mathValue": {
+        "type": "stex",
+        "text": "E"
+      },
       "toCalc": "m * 299792458 * 299792458",
       "description": "<!-- lang:en --><p>Equivalent rest energy in joules.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Energia de repouso equivalente em joules.</p><!-- /lang -->\n<!-- lang:es --><p>Energía en reposo equivalente en julios.</p><!-- /lang -->",
       "defaultValue": 89875517873681760,
@@ -23,7 +26,10 @@
     {
       "id": "m",
       "name": "Mass",
-      "mathValue": { "type": "stex", "text": "m" },
+      "mathValue": {
+        "type": "stex",
+        "text": "m"
+      },
       "toCalc": "E / (299792458 * 299792458)",
       "description": "<!-- lang:en --><p>Rest mass of the object.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Massa de repouso do corpo.</p><!-- /lang -->\n<!-- lang:es --><p>Masa en reposo del objeto.</p><!-- /lang -->",
       "defaultValue": 1,

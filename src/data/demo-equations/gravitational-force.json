@@ -1,11 +1,11 @@
 {
   "id": "gravitational-force",
-  "name": "Newton's Law of Universal Gravitation",
+  "name": "<!-- lang:en -->Newton's Law of Universal Gravitation<!-- /lang --><!-- lang:pt-BR -->Lei da Gravitação Universal de Newton<!-- /lang --><!-- lang:es -->Ley de Gravitación Universal de Newton<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$F = G \\frac{m_1 m_2}{r^2}$$"
   },
-  "description": "<p>Gravitational attraction <code>F</code> between two masses <code>m₁</code> and <code>m₂</code> separated by distance <code>r</code>.</p>",
+  "description": "<!-- lang:en --><p>Gravitational attraction <code>F</code> between two masses <code>m₁</code> and <code>m₂</code> separated by distance <code>r</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Atração gravitacional <code>F</code> entre duas massas <code>m₁</code> e <code>m₂</code> separadas pela distância <code>r</code>.</p><!-- /lang --><!-- lang:es --><p>Atracción gravitatoria <code>F</code> entre dos masas <code>m₁</code> y <code>m₂</code> separadas por la distancia <code>r</code>.</p><!-- /lang -->",
   "author_uid": "demo-user",
   "variables": [
     {

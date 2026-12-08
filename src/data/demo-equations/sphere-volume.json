@@ -1,6 +1,6 @@
 {
   "id": "sphere-volume",
-  "name": "Volume of a Sphere",
+  "name": "<!-- lang:en -->Volume of a Sphere<!-- /lang --><!-- lang:pt-BR -->Volume de uma Esfera<!-- /lang --><!-- lang:es -->Volumen de una Esfera<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$V = \\frac{4}{3} \\pi r^3$$"
@@ -12,7 +12,10 @@
     {
       "id": "V",
       "name": "Volume",
-      "mathValue": { "type": "stex", "text": "V" },
+      "mathValue": {
+        "type": "stex",
+        "text": "V"
+      },
       "toCalc": "(4 / 3) * Math.PI * Math.pow(r, 3)",
       "defaultValue": 33.510321638291124,
       "defaultAxis": "Y",
@@ -22,7 +25,10 @@
     {
       "id": "r",
       "name": "Radius",
-      "mathValue": { "type": "stex", "text": "r" },
+      "mathValue": {
+        "type": "stex",
+        "text": "r"
+      },
       "toCalc": "Math.cbrt((3 * V) / (4 * Math.PI))",
       "defaultValue": 2,
       "startDefaultValue": 0,

@@ -1,7 +1,7 @@
 [
   {
     "id": "average-acceleration",
-    "name": "Average Acceleration",
+    "name": "<!-- lang:en -->Average Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Média<!-- /lang --><!-- lang:es -->Aceleración Media<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$\\overline{a} = \\frac{\\Delta v}{\\Delta t}$$"
@@ -58,7 +58,7 @@
   },
   {
     "id": "average-velocity",
-    "name": "Average Velocity",
+    "name": "<!-- lang:en -->Average Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Média<!-- /lang --><!-- lang:es -->Velocidad Media<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$\\overline{v} = \\frac{\\Delta d}{\\Delta t}$$"
@@ -115,7 +115,7 @@
   },
   {
     "id": "circle-area",
-    "name": "Area of a Circle",
+    "name": "<!-- lang:en -->Area of a Circle<!-- /lang --><!-- lang:pt-BR -->Área de um Círculo<!-- /lang --><!-- lang:es -->Área de un Círculo<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$A = \\pi r^2$$"
@@ -159,12 +159,12 @@
   },
   {
     "id": "compound-interest",
-    "name": "Compound Interest",
+    "name": "<!-- lang:en -->Compound Interest<!-- /lang --><!-- lang:pt-BR -->Juros Compostos<!-- /lang --><!-- lang:es -->Interés Compuesto<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$"
     },
-    "description": "<p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p>",
+    "description": "<!-- lang:en --><p>Calculates future investment value <code>A</code> with principal <code>P</code>, annual rate <code>r</code>, compounding frequency <code>n</code>, and years <code>t</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Calcula o valor futuro de um investimento <code>A</code> com capital inicial <code>P</code>, taxa anual <code>r</code>, frequência de capitalização <code>n</code> e anos <code>t</code>.</p><!-- /lang --><!-- lang:es --><p>Calcula el valor futuro de una inversión <code>A</code> con capital inicial <code>P</code>, tasa anual <code>r</code>, frecuencia de capitalización <code>n</code> y años <code>t</code>.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
       {
@@ -228,7 +228,7 @@
   },
   {
     "id": "coulombs-law",
-    "name": "Coulomb's Law",
+    "name": "<!-- lang:en -->Coulomb's Law<!-- /lang --><!-- lang:pt-BR -->Lei de Coulomb<!-- /lang --><!-- lang:es -->Ley de Coulomb<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$F = k_e \\frac{q_1 q_2}{r^2}$$"
@@ -295,7 +295,7 @@
   },
   {
     "id": "displacement-uniform-motion",
-    "name": "Uniform Motion Displacement",
+    "name": "<!-- lang:en -->Uniform Motion Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento no Movimento Uniforme<!-- /lang --><!-- lang:es -->Desplazamiento en Movimiento Uniforme<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$s = s_0 + v \\cdot \\Delta t$$"
@@ -365,7 +365,7 @@
   },
   {
     "id": "einstein-mass-energy",
-    "name": "Mass-Energy Equivalence",
+    "name": "<!-- lang:en -->Mass-Energy Equivalence<!-- /lang --><!-- lang:pt-BR -->Equivalência Massa-Energia<!-- /lang --><!-- lang:es -->Equivalencia Masa-Energía<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$E = m c^2$$"
@@ -409,7 +409,7 @@
   },
   {
     "id": "electrical-power",
-    "name": "Electrical Power",
+    "name": "<!-- lang:en -->Electrical Power<!-- /lang --><!-- lang:pt-BR -->Potência Elétrica<!-- /lang --><!-- lang:es -->Potencia Eléctrica<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$P = V \\cdot I$$"
@@ -463,7 +463,7 @@
   },
   {
     "id": "escape-velocity",
-    "name": "Escape Velocity",
+    "name": "<!-- lang:en -->Escape Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade de Escape<!-- /lang --><!-- lang:es -->Velocidad de Escape<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$v_e = \\sqrt{\\frac{2 G M}{r}}$$"
@@ -517,12 +517,12 @@
   },
   {
     "id": "gravitational-force",
-    "name": "Newton's Law of Universal Gravitation",
+    "name": "<!-- lang:en -->Newton's Law of Universal Gravitation<!-- /lang --><!-- lang:pt-BR -->Lei da Gravitação Universal de Newton<!-- /lang --><!-- lang:es -->Ley de Gravitación Universal de Newton<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$F = G \\frac{m_1 m_2}{r^2}$$"
     },
-    "description": "<p>Gravitational attraction <code>F</code> between two masses <code>m₁</code> and <code>m₂</code> separated by distance <code>r</code>.</p>",
+    "description": "<!-- lang:en --><p>Gravitational attraction <code>F</code> between two masses <code>m₁</code> and <code>m₂</code> separated by distance <code>r</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Atração gravitacional <code>F</code> entre duas massas <code>m₁</code> e <code>m₂</code> separadas pela distância <code>r</code>.</p><!-- /lang --><!-- lang:es --><p>Atracción gravitatoria <code>F</code> entre dos masas <code>m₁</code> y <code>m₂</code> separadas por la distancia <code>r</code>.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
       {
@@ -583,12 +583,12 @@
   },
   {
     "id": "ideal-gas-law",
-    "name": "Ideal Gas Law",
+    "name": "<!-- lang:en -->Ideal Gas Law<!-- /lang --><!-- lang:pt-BR -->Lei dos Gases Ideais<!-- /lang --><!-- lang:es -->Ley de los Gases Ideales<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$P V = n R T$$"
     },
-    "description": "<p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p>",
+    "description": "<!-- lang:en --><p>Equation of state of a hypothetical ideal gas relating pressure <code>P</code>, volume <code>V</code>, moles <code>n</code>, and temperature <code>T</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Equação de estado de um gás ideal relacionando pressão <code>P</code>, volume <code>V</code>, mols <code>n</code> e temperatura <code>T</code>.</p><!-- /lang --><!-- lang:es --><p>Ecuación de estado de un gas ideal que relaciona presión <code>P</code>, volumen <code>V</code>, moles <code>n</code> y temperatura <code>T</code>.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
       {
@@ -649,7 +649,7 @@
   },
   {
     "id": "kinetic-energy",
-    "name": "Kinetic Energy",
+    "name": "<!-- lang:en -->Kinetic Energy<!-- /lang --><!-- lang:pt-BR -->Energia Cinética<!-- /lang --><!-- lang:es -->Energía Cinética<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$E_k = \\frac{1}{2} m v^2$$"
@@ -710,12 +710,12 @@
   },
   {
     "id": "newtons-second-law",
-    "name": "Newton's Second Law",
+    "name": "<!-- lang:en -->Newton's Second Law<!-- /lang --><!-- lang:pt-BR -->Segunda Lei de Newton<!-- /lang --><!-- lang:es -->Segunda Ley de Newton<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$F = m \\cdot a$$"
     },
-    "description": "<p>Force equals mass times acceleration.</p>",
+    "description": "<!-- lang:en --><p>Force equals mass times acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>A força é igual à massa vezes a aceleração.</p><!-- /lang --><!-- lang:es --><p>La fuerza es igual a la masa por la aceleración.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
       {
@@ -764,12 +764,12 @@
   },
   {
     "id": "ohms-law",
-    "name": "Ohm's Law",
+    "name": "<!-- lang:en -->Ohm's Law<!-- /lang --><!-- lang:pt-BR -->Lei de Ohm<!-- /lang --><!-- lang:es -->Ley de Ohm<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$V = I \\cdot R$$"
     },
-    "description": "<p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p>",
+    "description": "<!-- lang:en --><p>Relates voltage <code>V</code>, electric current <code>I</code>, and electrical resistance <code>R</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona a tensão <code>V</code>, a corrente elétrica <code>I</code> e a resistência elétrica <code>R</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona el voltaje <code>V</code>, la corriente eléctrica <code>I</code> y la resistencia eléctrica <code>R</code>.</p><!-- /lang -->",
     "author_uid": "other-user",
     "variables": [
       {
@@ -822,12 +822,12 @@
   },
   {
     "id": "pythagorean-theorem",
-    "name": "Pythagorean Theorem",
+    "name": "<!-- lang:en -->Pythagorean Theorem<!-- /lang --><!-- lang:pt-BR -->Teorema de Pitágoras<!-- /lang --><!-- lang:es -->Teorema de Pitágoras<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$c = \\sqrt{a^2 + b^2}$$"
     },
-    "description": "<p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p>",
+    "description": "<!-- lang:en --><p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona os comprimentos dos dois catetos <code>a</code>, <code>b</code> e da hipotenusa <code>c</code> de um triângulo retângulo.</p><!-- /lang --><!-- lang:es --><p>Relaciona las longitudes de los dos catetos <code>a</code>, <code>b</code> y la hipotenusa <code>c</code> de un triángulo rectángulo.</p><!-- /lang -->",
     "author_uid": "demo-user",
     "variables": [
       {
@@ -876,7 +876,7 @@
   },
   {
     "id": "quadratic-formula",
-    "name": "Quadratic Formula",
+    "name": "<!-- lang:en -->Quadratic Formula<!-- /lang --><!-- lang:pt-BR -->Fórmula Quadrática<!-- /lang --><!-- lang:es -->Fórmula Cuadrática<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
@@ -951,7 +951,7 @@
   },
   {
     "id": "simple-pendulum-period",
-    "name": "Simple Pendulum Period",
+    "name": "<!-- lang:en -->Simple Pendulum Period<!-- /lang --><!-- lang:pt-BR -->Período do Pêndulo Simples<!-- /lang --><!-- lang:es -->Período del Péndulo Simple<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$T = 2\\pi \\sqrt{\\frac{L}{g}}$$"
@@ -1005,7 +1005,7 @@
   },
   {
     "id": "sphere-volume",
-    "name": "Volume of a Sphere",
+    "name": "<!-- lang:en -->Volume of a Sphere<!-- /lang --><!-- lang:pt-BR -->Volume de uma Esfera<!-- /lang --><!-- lang:es -->Volumen de una Esfera<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$V = \\frac{4}{3} \\pi r^3$$"
@@ -1047,7 +1047,7 @@
   },
   {
     "id": "torricellis-equation",
-    "name": "Torricelli's Equation",
+    "name": "<!-- lang:en -->Torricelli's Equation<!-- /lang --><!-- lang:pt-BR -->Equação de Torricelli<!-- /lang --><!-- lang:es -->Ecuación de Torricelli<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$v^2 = v_0^2 + 2 a \\Delta s$$"
@@ -1113,7 +1113,7 @@
   },
   {
     "id": "wave-function",
-    "name": "Sinusoidal Wave Function",
+    "name": "<!-- lang:en -->Sinusoidal Wave Function<!-- /lang --><!-- lang:pt-BR -->Função de Onda Senoidal<!-- /lang --><!-- lang:es -->Función de Onda Senoidal<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$y(x,t) = A \\sin(kx + kvt)$$"

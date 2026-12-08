@@ -1,6 +1,6 @@
 {
   "id": "coulombs-law",
-  "name": "Coulomb's Law",
+  "name": "<!-- lang:en -->Coulomb's Law<!-- /lang --><!-- lang:pt-BR -->Lei de Coulomb<!-- /lang --><!-- lang:es -->Ley de Coulomb<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$F = k_e \\frac{q_1 q_2}{r^2}$$"
@@ -12,10 +12,13 @@
     {
       "id": "F",
       "name": "Electrostatic Force",
-      "mathValue": { "type": "stex", "text": "F" },
+      "mathValue": {
+        "type": "stex",
+        "text": "F"
+      },
       "toCalc": "(8.9875517923e9 * q1 * q2) / (r * r)",
       "description": "<!-- lang:en --><p>Magnitude of the electrostatic force.</p><!-- /lang -->\n<!-- lang:pt-BR --><p>Módulo da força eletrostática.</p><!-- /lang -->\n<!-- lang:es --><p>Magnitud de la fuerza electrostática.</p><!-- /lang -->",
-      "defaultValue": 8.9875517923e9,
+      "defaultValue": 8987551792.3,
       "defaultAxis": "Y",
       "defaultUnit": "newton (N)",
       "quantity": "force"
@@ -23,7 +26,10 @@
     {
       "id": "q1",
       "name": "Charge 1",
-      "mathValue": { "type": "stex", "text": "q_1" },
+      "mathValue": {
+        "type": "stex",
+        "text": "q_1"
+      },
       "toCalc": "(F * r * r) / (8.9875517923e9 * q2)",
       "defaultValue": 1,
       "defaultUnit": "coulomb (C)",
@@ -32,7 +38,10 @@
     {
       "id": "q2",
       "name": "Charge 2",
-      "mathValue": { "type": "stex", "text": "q_2" },
+      "mathValue": {
+        "type": "stex",
+        "text": "q_2"
+      },
       "toCalc": "(F * r * r) / (8.9875517923e9 * q1)",
       "defaultValue": 1,
       "defaultUnit": "coulomb (C)",
@@ -41,7 +50,10 @@
     {
       "id": "r",
       "name": "Distance",
-      "mathValue": { "type": "stex", "text": "r" },
+      "mathValue": {
+        "type": "stex",
+        "text": "r"
+      },
       "toCalc": "Math.sqrt((8.9875517923e9 * q1 * q2) / F)",
       "defaultValue": 1,
       "startDefaultValue": 1,

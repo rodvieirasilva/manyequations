@@ -1,6 +1,6 @@
 {
   "id": "average-velocity",
-  "name": "Average Velocity",
+  "name": "<!-- lang:en -->Average Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Média<!-- /lang --><!-- lang:es -->Velocidad Media<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$\\overline{v} = \\frac{\\Delta d}{\\Delta t}$$"

@@ -75,7 +75,7 @@ describe('equations converters and demo store', () => {
     expect(initial.length).toBeGreaterThan(0);
 
     const fetched = await getEquationById('quadratic-formula#Quadratic');
-    expect(fetched?.name).toBe('Quadratic Formula');
+    expect(fetched?.name).toContain('Quadratic Formula');
 
     const created = await createEquation({
       name: 'New Test Eq',

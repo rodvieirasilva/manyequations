@@ -1,11 +1,11 @@
 {
   "id": "pythagorean-theorem",
-  "name": "Pythagorean Theorem",
+  "name": "<!-- lang:en -->Pythagorean Theorem<!-- /lang --><!-- lang:pt-BR -->Teorema de Pitágoras<!-- /lang --><!-- lang:es -->Teorema de Pitágoras<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$c = \\sqrt{a^2 + b^2}$$"
   },
-  "description": "<p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p>",
+  "description": "<!-- lang:en --><p>Relates the lengths of the two legs <code>a</code>, <code>b</code> and hypotenuse <code>c</code> of a right triangle.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona os comprimentos dos dois catetos <code>a</code>, <code>b</code> e da hipotenusa <code>c</code> de um triângulo retângulo.</p><!-- /lang --><!-- lang:es --><p>Relaciona las longitudes de los dos catetos <code>a</code>, <code>b</code> y la hipotenusa <code>c</code> de un triángulo rectángulo.</p><!-- /lang -->",
   "author_uid": "demo-user",
   "variables": [
     {

@@ -1,6 +1,6 @@
 {
   "id": "kinetic-energy",
-  "name": "Kinetic Energy",
+  "name": "<!-- lang:en -->Kinetic Energy<!-- /lang --><!-- lang:pt-BR -->Energia Cinética<!-- /lang --><!-- lang:es -->Energía Cinética<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$E_k = \\frac{1}{2} m v^2$$"

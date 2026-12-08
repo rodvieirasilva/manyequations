@@ -1,13 +1,15 @@
-import type { Equation } from '@/types/equation';
+import type { Equation, Locale } from '@/types/equation';
+import { resolveLocalizedText } from './i18n';
 import { stripHtml } from './sanitize';
 
 /**
  * Exports an equation into clean Markdown suitable for LLMs and documentation.
  */
-export function equationToMarkdown(eq: Equation): string {
-  const lines: string[] = [`# ${eq.name}`, '', '## Formula', '', eq.mathValue.text || '', ''];
+export function equationToMarkdown(eq: Equation, locale: Locale = 'en'): string {
+  const name = resolveLocalizedText(eq.name, locale);
+  const lines: string[] = [`# ${name}`, '', '## Formula', '', eq.mathValue.text || '', ''];
 
-  const desc = stripHtml(eq.description);
+  const desc = stripHtml(resolveLocalizedText(eq.description, locale));
   if (desc) {
     lines.push('## Description', '', desc, '');
   }
@@ -32,13 +34,13 @@ export function equationToMarkdown(eq: Equation): string {
 /**
  * Exports an equation as formatted JSON.
  */
-export function equationToJson(eq: Equation): string {
+export function equationToJson(eq: Equation, locale: Locale = 'en'): string {
   return JSON.stringify(
     {
       id: eq.id,
-      name: eq.name,
+      name: resolveLocalizedText(eq.name, locale),
       mathValue: eq.mathValue,
-      description: stripHtml(eq.description),
+      description: stripHtml(resolveLocalizedText(eq.description, locale)),
       variables: eq.variables.map((v) => ({
         id: v.id,
         name: v.name,
@@ -57,12 +59,16 @@ export function equationToJson(eq: Equation): string {
 /**
  * Builds Schema.org JSON-LD metadata for search engines and AI agents.
  */
-export function equationToJsonLd(eq: Equation, pageUrl: string): Record<string, unknown> {
+export function equationToJsonLd(
+  eq: Equation,
+  pageUrl: string,
+  locale: Locale = 'en',
+): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': ['MathSolver', 'CreativeWork'],
-    name: eq.name,
-    description: stripHtml(eq.description),
+    name: resolveLocalizedText(eq.name, locale),
+    description: stripHtml(resolveLocalizedText(eq.description, locale)),
     url: pageUrl,
     encodingFormat: eq.mathValue.type === 'stex' ? 'application/x-tex' : 'text/html',
     text: eq.mathValue.text,

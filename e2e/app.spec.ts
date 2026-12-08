@@ -268,26 +268,38 @@ test.describe('ManyEquations v2 E2E', () => {
   }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Study');
+    await expect(page.getByTestId('equation-card-quadratic-formula')).toContainText(
+      'Quadratic Formula',
+    );
 
     await page.getByTestId('locale-pt-BR').click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Estude');
     await expect(page.getByTestId('nav-new-equation')).toContainText('Nova Equação');
+    await expect(page.getByTestId('equation-card-quadratic-formula')).toContainText(
+      'Fórmula Quadrática',
+    );
 
     await page.getByTestId('locale-es').click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Estudia');
     await expect(page.getByTestId('nav-new-equation')).toContainText('Nueva Ecuación');
+    await expect(page.getByTestId('equation-card-quadratic-formula')).toContainText(
+      'Fórmula Cuadrática',
+    );
 
     await page.goto('/equations/quadratic-formula');
+    await expect(page.getByTestId('equation-title')).toContainText('Fórmula Cuadrática');
     await expect(page.locator('body')).toContainText('rama positiva');
     await page.getByTestId('tab-description').click();
     await expect(page.locator('body')).toContainText('Resuelve cualquier');
 
     await page.getByTestId('locale-pt-BR').click();
+    await expect(page.getByTestId('equation-title')).toContainText('Fórmula Quadrática');
     await expect(page.locator('body')).toContainText('Resolve qualquer');
     await page.getByTestId('tab-variables').click();
     await expect(page.locator('body')).toContainText('ramo positivo');
 
     await page.getByTestId('locale-en').click();
+    await expect(page.getByTestId('equation-title')).toContainText('Quadratic Formula');
     await expect(page.locator('body')).toContainText('positive discriminant branch');
     await page.getByTestId('tab-description').click();
     await expect(page.locator('body')).toContainText('Solves any quadratic');

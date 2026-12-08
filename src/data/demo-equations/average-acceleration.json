@@ -1,6 +1,6 @@
 {
   "id": "average-acceleration",
-  "name": "Average Acceleration",
+  "name": "<!-- lang:en -->Average Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Média<!-- /lang --><!-- lang:es -->Aceleración Media<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$\\overline{a} = \\frac{\\Delta v}{\\Delta t}$$"

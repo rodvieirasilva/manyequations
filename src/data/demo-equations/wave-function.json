@@ -1,6 +1,6 @@
 {
   "id": "wave-function",
-  "name": "Sinusoidal Wave Function",
+  "name": "<!-- lang:en -->Sinusoidal Wave Function<!-- /lang --><!-- lang:pt-BR -->Função de Onda Senoidal<!-- /lang --><!-- lang:es -->Función de Onda Senoidal<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$y(x,t) = A \\sin(kx + kvt)$$"

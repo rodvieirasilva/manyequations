@@ -1,6 +1,6 @@
 {
   "id": "simple-pendulum-period",
-  "name": "Simple Pendulum Period",
+  "name": "<!-- lang:en -->Simple Pendulum Period<!-- /lang --><!-- lang:pt-BR -->Período do Pêndulo Simples<!-- /lang --><!-- lang:es -->Período del Péndulo Simple<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$T = 2\\pi \\sqrt{\\frac{L}{g}}$$"
@@ -12,7 +12,10 @@
     {
       "id": "T",
       "name": "Period",
-      "mathValue": { "type": "stex", "text": "T" },
+      "mathValue": {
+        "type": "stex",
+        "text": "T"
+      },
       "toCalc": "2 * Math.PI * Math.sqrt(L / g)",
       "defaultValue": 2.0064092925890407,
       "defaultAxis": "Y",
@@ -22,7 +25,10 @@
     {
       "id": "L",
       "name": "Length",
-      "mathValue": { "type": "stex", "text": "L" },
+      "mathValue": {
+        "type": "stex",
+        "text": "L"
+      },
       "toCalc": "(g * T * T) / (4 * Math.PI * Math.PI)",
       "defaultValue": 1,
       "startDefaultValue": 0.2,
@@ -35,7 +41,10 @@
     {
       "id": "g",
       "name": "Gravity",
-      "mathValue": { "type": "stex", "text": "g" },
+      "mathValue": {
+        "type": "stex",
+        "text": "g"
+      },
       "toCalc": "(4 * Math.PI * Math.PI * L) / (T * T)",
       "defaultValue": 9.80665,
       "defaultUnit": "meter per second squared (m/s²)",

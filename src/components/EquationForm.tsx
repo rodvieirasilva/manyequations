@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import type { EquationInput, MathValueType, Variable } from '@/types/equation';
-import { useLocale } from '@/lib/i18n';
+import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { isValidSlug, toSlug } from '@/lib/slugify';
 import { MathDisplay } from './MathDisplay';
 import { MultiLangDescriptionField } from './MultiLangDescriptionField';
@@ -72,7 +72,7 @@ export function EquationForm({
   const handleNameChange = (nextName: string) => {
     setName(nextName);
     if (mode !== 'edit' && !idTouched) {
-      setCustomId(toSlug(nextName));
+      setCustomId(toSlug(resolveLocalizedText(nextName, 'en')));
     }
   };
 

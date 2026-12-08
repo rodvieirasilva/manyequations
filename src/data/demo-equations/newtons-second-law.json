@@ -1,11 +1,11 @@
 {
   "id": "newtons-second-law",
-  "name": "Newton's Second Law",
+  "name": "<!-- lang:en -->Newton's Second Law<!-- /lang --><!-- lang:pt-BR -->Segunda Lei de Newton<!-- /lang --><!-- lang:es -->Segunda Ley de Newton<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$F = m \\cdot a$$"
   },
-  "description": "<p>Force equals mass times acceleration.</p>",
+  "description": "<!-- lang:en --><p>Force equals mass times acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>A força é igual à massa vezes a aceleração.</p><!-- /lang --><!-- lang:es --><p>La fuerza es igual a la masa por la aceleración.</p><!-- /lang -->",
   "author_uid": "demo-user",
   "variables": [
     {
