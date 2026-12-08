@@ -89,7 +89,12 @@ describe('Home Page (/)', () => {
     await user.click(screen.getByRole('button', { name: 'do-signin' }));
     await user.click(screen.getByTestId('filter-my-equations'));
     expect(screen.queryByTestId('equation-card-ohms-law')).toBeNull();
-    await user.click(screen.getByRole('button', { name: 'All Equations' }));
+    await user.click(screen.getByTestId('filter-favorites'));
+    expect(screen.getByText('No favorite equations yet')).toBeInTheDocument();
+    await user.click(screen.getByTestId('filter-all-equations'));
     expect(screen.getByTestId('equation-card-ohms-law')).toBeInTheDocument();
+    await user.click(screen.getByTestId('like-btn-ohms-law'));
+    await user.click(screen.getByTestId('filter-favorites'));
+    await waitFor(() => expect(screen.getByTestId('equation-card-ohms-law')).toBeInTheDocument());
   }, 15000);
 });

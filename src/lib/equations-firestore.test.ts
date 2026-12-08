@@ -39,6 +39,8 @@ const mockGetDocs = vi.fn().mockResolvedValue({
 });
 
 vi.mock('firebase/firestore', () => ({
+  arrayUnion: vi.fn((v) => ({ __union: v })),
+  arrayRemove: vi.fn((v) => ({ __remove: v })),
   collection: vi.fn((_db, name) => ({ name })),
   doc: vi.fn((_db, col, id) => ({ col, id })),
   addDoc: (...args: unknown[]) => mockAddDoc(...args),
@@ -55,6 +57,7 @@ import {
   deleteEquation,
   getEquationById,
   listEquations,
+  toggleEquationLike,
   updateEquation,
 } from './equations';
 
@@ -103,5 +106,11 @@ describe('equations Firestore integration (mocked SDK)', () => {
 
     await deleteEquation('doc-1');
     expect(mockDeleteDoc).toHaveBeenCalled();
+
+    mockGetDoc.mockResolvedValueOnce({ data: () => ({ likedBy: ['u1'] }) });
+    expect(await toggleEquationLike('doc-1', 'u1', false)).toEqual(['u1']);
+
+    mockGetDoc.mockResolvedValueOnce({ data: () => ({ likedBy: [] }) });
+    expect(await toggleEquationLike('doc-1', 'u1', true)).toEqual([]);
   });
 });

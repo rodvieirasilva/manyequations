@@ -1,5 +1,7 @@
 import {
   addDoc,
+  arrayRemove,
+  arrayUnion,
   collection,
   deleteDoc,
   doc,
@@ -74,6 +76,14 @@ function normalizeTags(raw: unknown): string[] | undefined {
   return cleaned.length > 0 ? cleaned : undefined;
 }
 
+function normalizeLikedBy(raw: unknown): string[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const uids = Array.from(
+    new Set(raw.filter((item): item is string => typeof item === 'string' && item.trim() !== '')),
+  );
+  return uids.length > 0 ? uids : undefined;
+}
+
 export function fromFirestore(id: string, data: DocumentData): Equation {
   const variables = Array.isArray(data.variables) ? data.variables.map(normalizeVariable) : [];
   return {
@@ -82,6 +92,7 @@ export function fromFirestore(id: string, data: DocumentData): Equation {
     mathValue: normalizeMathValue(data.mathValue),
     description: typeof data.description === 'string' ? data.description : '',
     tags: normalizeTags(data.tags),
+    likedBy: normalizeLikedBy(data.likedBy),
     author_uid: typeof data.author_uid === 'string' ? data.author_uid : '',
     createAt: (data.createAt as Equation['createAt']) ?? null,
     updateAt: (data.updateAt as Equation['updateAt']) ?? null,
@@ -190,9 +201,11 @@ export async function createEquation(input: EquationInput, customId?: string): P
 export async function updateEquation(id: string, input: EquationInput): Promise<Equation> {
   if (!isFirebaseConfigured || !db) {
     const idx = demoStore.findIndex((eq) => eq.id === id);
+    const prevLikedBy = idx >= 0 ? demoStore[idx].likedBy : undefined;
     const updated: Equation = {
       ...input,
       id,
+      likedBy: prevLikedBy,
       updateAt: new Date().toISOString(),
     };
     if (idx >= 0) {
@@ -207,6 +220,29 @@ export async function updateEquation(id: string, input: EquationInput): Promise<
   });
   const snap = await getDoc(ref);
   return fromFirestore(id, snap.data() ?? input);
+}
+
+export async function toggleEquationLike(
+  id: string,
+  uid: string,
+  currentlyLiked: boolean,
+): Promise<string[]> {
+  if (!isFirebaseConfigured || !db) {
+    const target = demoStore.find((eq) => eq.id === id);
+    if (!target) return [];
+    const current = target.likedBy ?? [];
+    const next = currentlyLiked
+      ? current.filter((u) => u !== uid)
+      : Array.from(new Set([...current, uid]));
+    target.likedBy = next.length > 0 ? next : undefined;
+    return next;
+  }
+  const ref = doc(db, COLLECTION_NAME, id);
+  await updateDoc(ref, {
+    likedBy: currentlyLiked ? arrayRemove(uid) : arrayUnion(uid),
+  });
+  const snap = await getDoc(ref);
+  return normalizeLikedBy(snap.data()?.likedBy) ?? [];
 }
 
 export async function deleteEquation(id: string): Promise<void> {

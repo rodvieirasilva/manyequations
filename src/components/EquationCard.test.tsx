@@ -1,6 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider } from '@/hooks/useAuth';
 import { LocaleProvider } from '@/hooks/useLocale';
+import { ToastProvider } from '@/components/Toast';
 import { useLocale } from '@/lib/i18n';
 import { EquationCard } from './EquationCard';
 import type { Equation } from '@/types/equation';
@@ -10,6 +13,19 @@ vi.mock('@tanstack/react-router', () => ({
     <a href={props.to}>{children}</a>
   ),
 }));
+
+function TestProviders({ children }: { children: React.ReactNode }) {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return (
+    <QueryClientProvider client={qc}>
+      <LocaleProvider>
+        <AuthProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </AuthProvider>
+      </LocaleProvider>
+    </QueryClientProvider>
+  );
+}
 
 function LocaleSwitcherHelper() {
   const { setLocale } = useLocale();
@@ -28,22 +44,24 @@ describe('EquationCard', () => {
       mathValue: { type: 'stex', text: 'x = 1' },
       description: '<p>Test</p>',
       tags: ['algebra', 'math'],
+      likedBy: ['u1', 'u2'],
       author_uid: 'u1',
       variables: [{ id: 'x', name: 'X', mathValue: { type: 'stex', text: 'x' }, toCalc: '1' }],
     };
     const { rerender } = render(
-      <LocaleProvider>
+      <TestProviders>
         <EquationCard equation={eq1} />
-      </LocaleProvider>,
+      </TestProviders>,
     );
     expect(screen.getByText('Single Var')).toBeInTheDocument();
     expect(screen.getByText('#algebra')).toBeInTheDocument();
     expect(screen.getByText('1 variable')).toBeInTheDocument();
+    expect(screen.getByTestId('like-count-e1')).toHaveTextContent('2');
 
     rerender(
-      <LocaleProvider>
+      <TestProviders>
         <EquationCard equation={{ ...eq1, description: '', variables: [] }} />
-      </LocaleProvider>,
+      </TestProviders>,
     );
     expect(screen.getByText('0 variables')).toBeInTheDocument();
   });
@@ -59,10 +77,10 @@ describe('EquationCard', () => {
       variables: [],
     };
     render(
-      <LocaleProvider>
+      <TestProviders>
         <LocaleSwitcherHelper />
         <EquationCard equation={eq} />
-      </LocaleProvider>,
+      </TestProviders>,
     );
     expect(screen.getByText('Ohm Law')).toBeInTheDocument();
     expect(screen.getByText('English desc')).toBeInTheDocument();

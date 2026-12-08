@@ -6,6 +6,7 @@ import {
   getEquationById,
   listEquations,
   toFirestore,
+  toggleEquationLike,
   updateEquation,
 } from './equations';
 
@@ -122,5 +123,10 @@ describe('equations converters and demo store', () => {
       ),
     ).rejects.toThrow(/already taken/i);
     await deleteEquation('my-custom-slug');
+
+    const liked = await toggleEquationLike('ohms-law', 'demo-user', false);
+    expect(liked).toContain('demo-user');
+    const unliked = await toggleEquationLike('ohms-law', 'demo-user', true);
+    expect(unliked).not.toContain('demo-user');
   });
 });

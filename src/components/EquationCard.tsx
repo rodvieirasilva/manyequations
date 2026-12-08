@@ -4,6 +4,7 @@ import type { Equation } from '@/types/equation';
 import { stripHtml } from '@/lib/sanitize';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
 import { MathDisplay } from './MathDisplay';
+import { LikeButton } from './LikeButton';
 
 interface EquationCardProps {
   equation: Equation;
@@ -15,13 +16,15 @@ export function EquationCard({ equation }: EquationCardProps) {
   const summary = stripHtml(resolveLocalizedText(equation.description, locale));
 
   return (
-    <Link
-      to="/equations/$equationId"
-      params={{ equationId: equation.id }}
+    <article
       data-testid={`equation-card-${equation.id}`}
-      className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-indigo-500/60"
+      className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-indigo-500/60"
     >
-      <div>
+      <Link
+        to="/equations/$equationId"
+        params={{ equationId: equation.id }}
+        className="block flex-1 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      >
         <div className="flex items-start justify-between gap-2">
           <h2 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-400">
             {title}
@@ -49,16 +52,25 @@ export function EquationCard({ equation }: EquationCardProps) {
             ))}
           </div>
         )}
-      </div>
+      </Link>
 
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
         <span className="inline-flex items-center gap-1.5">
           <SlidersHorizontal className="h-3.5 w-3.5" />
           {equation.variables.length}{' '}
           {equation.variables.length === 1 ? t.variableSingular : t.variablePlural}
         </span>
-        <span className="font-medium text-indigo-600 dark:text-indigo-400">{t.computeAndPlot}</span>
+        <div className="flex items-center gap-2">
+          <LikeButton equation={equation} size="sm" />
+          <Link
+            to="/equations/$equationId"
+            params={{ equationId: equation.id }}
+            className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+          >
+            {t.computeAndPlot}
+          </Link>
+        </div>
       </div>
-    </Link>
+    </article>
   );
 }

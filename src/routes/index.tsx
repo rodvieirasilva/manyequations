@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import Fuse from 'fuse.js';
-import { PlusCircle, Search, Sparkles, X } from 'lucide-react';
+import { Heart, PlusCircle, Search, Sparkles, X } from 'lucide-react';
 import { useEquationsList } from '@/hooks/useEquations';
 import { useAuth } from '@/hooks/useAuth';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
@@ -29,7 +29,7 @@ function HomePage() {
   const { locale, t } = useLocale();
   const { data: equationsData, isLoading, isError } = useEquationsList();
   const equations = equationsData ?? EMPTY_EQUATIONS;
-  const [onlyMine, setOnlyMine] = useState(false);
+  const [scope, setScope] = useState<'all' | 'favorites' | 'mine'>('all');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -46,10 +46,18 @@ function HomePage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const favoritesCount = useMemo(() => {
+    if (!user?.uid) return 0;
+    return equations.filter((eq) => eq.likedBy?.includes(user.uid)).length;
+  }, [equations, user]);
+
   const scopedEquations = useMemo(() => {
-    if (!onlyMine || !user?.uid) return equations;
+    if (!user?.uid || scope === 'all') return equations;
+    if (scope === 'favorites') {
+      return equations.filter((eq) => eq.likedBy?.includes(user.uid));
+    }
     return equations.filter((eq) => eq.author_uid === user.uid);
-  }, [equations, onlyMine, user]);
+  }, [equations, scope, user]);
 
   const fuse = useMemo(() => {
     const searchable = scopedEquations.map((eq) => ({
@@ -159,9 +167,10 @@ function HomePage() {
           <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
-              onClick={() => setOnlyMine(false)}
+              onClick={() => setScope('all')}
+              data-testid="filter-all-equations"
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                !onlyMine
+                scope === 'all'
                   ? 'bg-indigo-600 text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
@@ -170,10 +179,23 @@ function HomePage() {
             </button>
             <button
               type="button"
-              onClick={() => setOnlyMine(true)}
+              onClick={() => setScope('favorites')}
+              data-testid="filter-favorites"
+              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                scope === 'favorites'
+                  ? 'bg-rose-600 text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              <Heart className={`h-3 w-3 ${scope === 'favorites' ? 'fill-current' : ''}`} />
+              {t.favorites} ({favoritesCount})
+            </button>
+            <button
+              type="button"
+              onClick={() => setScope('mine')}
               data-testid="filter-my-equations"
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                onlyMine
+                scope === 'mine'
                   ? 'bg-indigo-600 text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
@@ -203,9 +225,11 @@ function HomePage() {
           className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-12 text-center dark:border-slate-700 dark:bg-slate-900/40"
         >
           <p className="text-base font-medium text-slate-900 dark:text-white">
-            {t.noEquationsFound}
+            {scope === 'favorites' && !q.trim() ? t.noFavoritesFound : t.noEquationsFound}
           </p>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.noEquationsHint}</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            {scope === 'favorites' && !q.trim() ? t.noFavoritesHint : t.noEquationsHint}
+          </p>
           <Link
             to="/equations/new"
             className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"

@@ -17,6 +17,7 @@ import { MathDisplay } from '@/components/MathDisplay';
 import { VariableCalculator } from '@/components/VariableCalculator';
 import { EquationChart } from '@/components/EquationChart';
 import { ShareButton } from '@/components/ShareButton';
+import { LikeButton } from '@/components/LikeButton';
 import { EquationJsonLd } from '@/components/EquationJsonLd';
 import { useToast } from '@/components/Toast';
 
@@ -109,6 +110,7 @@ function EquationDetailPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <LikeButton equation={equation} size="md" />
           <ShareButton equation={equation} />
 
           {isLoggedIn && (

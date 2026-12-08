@@ -75,6 +75,18 @@ test.describe('ManyEquations v2 E2E', () => {
     await page.getByTestId('filter-my-equations').click();
     await expect(page.getByTestId('equation-card-ohms-law')).toBeHidden();
 
+    // Like an equation and view Favorites tab
+    await page.getByTestId('filter-all-equations').click();
+    await page.getByTestId('like-btn-ohms-law').click();
+    await expect(page.getByTestId('like-count-ohms-law')).toHaveText('1');
+    await expect(page.getByTestId('filter-favorites')).toContainText('(1)');
+    await page.getByTestId('filter-favorites').click();
+    await expect(page.getByTestId('equation-card-ohms-law')).toBeVisible();
+    await expect(page.getByTestId('equation-card-kinetic-energy')).toBeHidden();
+    await page.getByTestId('like-btn-ohms-law').click();
+    await expect(page.getByTestId('filter-favorites')).toContainText('(0)');
+    await page.getByTestId('filter-all-equations').click();
+
     // Create a new equation with auto-generated friendly ID
     await page.getByTestId('nav-new-equation').click();
     await page.getByTestId('eq-name-input').fill('E2E Circle Area');

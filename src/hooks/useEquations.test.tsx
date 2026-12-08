@@ -7,6 +7,7 @@ import {
   useDeleteEquation,
   useEquation,
   useEquationsList,
+  useToggleEquationLike,
   useUpdateEquation,
 } from './useEquations';
 
@@ -16,6 +17,7 @@ function EquationsProbe() {
   const createMut = useCreateEquation();
   const updateMut = useUpdateEquation('quadratic-formula');
   const deleteMut = useDeleteEquation();
+  const likeMut = useToggleEquationLike();
 
   return (
     <div>
@@ -54,6 +56,30 @@ function EquationsProbe() {
       <button type="button" onClick={() => void deleteMut.mutateAsync('non-existent')}>
         delete
       </button>
+      <button
+        type="button"
+        onClick={() =>
+          void likeMut.mutateAsync({
+            id: 'quadratic-formula',
+            uid: 'u1',
+            currentlyLiked: false,
+          })
+        }
+      >
+        like
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          void likeMut.mutateAsync({
+            id: 'quadratic-formula',
+            uid: 'u1',
+            currentlyLiked: true,
+          })
+        }
+      >
+        unlike
+      </button>
     </div>
   );
 }
@@ -75,6 +101,8 @@ describe('useEquations hooks', () => {
 
     await user.click(screen.getByRole('button', { name: 'create' }));
     await user.click(screen.getByRole('button', { name: 'update' }));
+    await user.click(screen.getByRole('button', { name: 'like' }));
+    await user.click(screen.getByRole('button', { name: 'unlike' }));
     await user.click(screen.getByRole('button', { name: 'delete' }));
   });
 });

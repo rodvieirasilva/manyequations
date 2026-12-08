@@ -34,10 +34,11 @@ export interface Equation {
   mathValue: MathValue;
   description: string;
   tags?: string[];
+  likedBy?: string[];
   author_uid: string;
   createAt?: Timestamp | Date | string | null;
   updateAt?: Timestamp | Date | string | null;
   variables: Variable[];
 }
 
-export type EquationInput = Omit<Equation, 'id' | 'createAt' | 'updateAt'>;
+export type EquationInput = Omit<Equation, 'id' | 'createAt' | 'updateAt' | 'likedBy'>;
