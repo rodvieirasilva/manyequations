@@ -23,7 +23,9 @@ export function equationToMarkdown(eq: Equation, locale: Locale = 'en'): string 
     );
     for (const v of eq.variables) {
       const unit = v.defaultUnit || '-';
-      lines.push(`| \`${v.id}\` | ${v.name} | ${unit} | \`${v.toCalc}\` |`);
+      lines.push(
+        `| \`${v.id}\` | ${resolveLocalizedText(v.name, locale)} | ${unit} | \`${v.toCalc}\` |`,
+      );
     }
     lines.push('');
   }
@@ -43,7 +45,7 @@ export function equationToJson(eq: Equation, locale: Locale = 'en'): string {
       description: stripHtml(resolveLocalizedText(eq.description, locale)),
       variables: eq.variables.map((v) => ({
         id: v.id,
-        name: v.name,
+        name: resolveLocalizedText(v.name, locale),
         mathValue: v.mathValue,
         toCalc: v.toCalc,
         defaultUnit: v.defaultUnit ?? null,

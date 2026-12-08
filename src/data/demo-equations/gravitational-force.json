@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "F",
-      "name": "Gravitational Force",
+      "name": "<!-- lang:en -->Gravitational Force<!-- /lang --><!-- lang:pt-BR -->Força Gravitacional<!-- /lang --><!-- lang:es -->Fuerza Gravitatoria<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "F"
@@ -24,7 +24,7 @@
     },
     {
       "id": "m1",
-      "name": "Mass 1",
+      "name": "<!-- lang:en -->Mass 1<!-- /lang --><!-- lang:pt-BR -->Massa 1<!-- /lang --><!-- lang:es -->Masa 1<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "m_1"
@@ -37,7 +37,7 @@
     },
     {
       "id": "m2",
-      "name": "Mass 2",
+      "name": "<!-- lang:en -->Mass 2<!-- /lang --><!-- lang:pt-BR -->Massa 2<!-- /lang --><!-- lang:es -->Masa 2<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "m_2"
@@ -50,7 +50,7 @@
     },
     {
       "id": "r",
-      "name": "Distance",
+      "name": "<!-- lang:en -->Distance<!-- /lang --><!-- lang:pt-BR -->Distância<!-- /lang --><!-- lang:es -->Distancia<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "r"

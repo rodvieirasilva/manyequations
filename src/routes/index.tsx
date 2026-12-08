@@ -58,7 +58,9 @@ function HomePage() {
       description: stripHtml(resolveLocalizedText(eq.description, locale)),
       tags: (eq.tags ?? []).join(' '),
       formula: eq.mathValue.text,
-      variables: eq.variables.map((v) => `${v.id} ${v.name}`).join(' '),
+      variables: eq.variables
+        .map((v) => `${v.id} ${resolveLocalizedText(v.name, locale)}`)
+        .join(' '),
     }));
     return new Fuse(searchable, {
       keys: [

@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "A",
-      "name": "Final Amount",
+      "name": "<!-- lang:en -->Final Amount<!-- /lang --><!-- lang:pt-BR -->Montante Final<!-- /lang --><!-- lang:es -->Monto Final<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "A"
@@ -22,7 +22,7 @@
     },
     {
       "id": "P",
-      "name": "Principal",
+      "name": "<!-- lang:en -->Principal<!-- /lang --><!-- lang:pt-BR -->Capital Inicial<!-- /lang --><!-- lang:es -->Capital Inicial<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "P"
@@ -33,7 +33,7 @@
     },
     {
       "id": "r",
-      "name": "Annual Rate",
+      "name": "<!-- lang:en -->Annual Rate<!-- /lang --><!-- lang:pt-BR -->Taxa Anual<!-- /lang --><!-- lang:es -->Tasa Anual<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "r"
@@ -44,7 +44,7 @@
     },
     {
       "id": "n",
-      "name": "Compounds / Year",
+      "name": "<!-- lang:en -->Compounds / Year<!-- /lang --><!-- lang:pt-BR -->Capitalizações / Ano<!-- /lang --><!-- lang:es -->Capitalizaciones / Año<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "n"
@@ -55,7 +55,7 @@
     },
     {
       "id": "t",
-      "name": "Time (Years)",
+      "name": "<!-- lang:en -->Time (Years)<!-- /lang --><!-- lang:pt-BR -->Tempo (Anos)<!-- /lang --><!-- lang:es -->Tiempo (Años)<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "t"

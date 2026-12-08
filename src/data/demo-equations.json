@@ -11,7 +11,7 @@
     "variables": [
       {
         "id": "a",
-        "name": "Average Acceleration",
+        "name": "<!-- lang:en -->Average Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Média<!-- /lang --><!-- lang:es -->Aceleración Media<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\overline{a}"
@@ -24,7 +24,7 @@
       },
       {
         "id": "dv",
-        "name": "Velocity Change",
+        "name": "<!-- lang:en -->Velocity Change<!-- /lang --><!-- lang:pt-BR -->Variação da Velocidade<!-- /lang --><!-- lang:es -->Cambio de Velocidad<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\Delta v"
@@ -38,7 +38,7 @@
       },
       {
         "id": "dt",
-        "name": "Time Interval",
+        "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\Delta t"
@@ -68,7 +68,7 @@
     "variables": [
       {
         "id": "v",
-        "name": "Average Velocity",
+        "name": "<!-- lang:en -->Average Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Média<!-- /lang --><!-- lang:es -->Velocidad Media<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\overline{v}"
@@ -81,7 +81,7 @@
       },
       {
         "id": "dd",
-        "name": "Distance Change",
+        "name": "<!-- lang:en -->Distance Change<!-- /lang --><!-- lang:pt-BR -->Variação da Distância<!-- /lang --><!-- lang:es -->Cambio de Distancia<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\Delta d"
@@ -95,7 +95,7 @@
       },
       {
         "id": "dt",
-        "name": "Time Interval",
+        "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\Delta t"
@@ -126,7 +126,7 @@
     "variables": [
       {
         "id": "A",
-        "name": "Area",
+        "name": "<!-- lang:en -->Area<!-- /lang --><!-- lang:pt-BR -->Área<!-- /lang --><!-- lang:es -->Área<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "A"
@@ -140,7 +140,7 @@
       },
       {
         "id": "r",
-        "name": "Radius",
+        "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "r"
@@ -169,7 +169,7 @@
     "variables": [
       {
         "id": "A",
-        "name": "Final Amount",
+        "name": "<!-- lang:en -->Final Amount<!-- /lang --><!-- lang:pt-BR -->Montante Final<!-- /lang --><!-- lang:es -->Monto Final<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "A"
@@ -181,7 +181,7 @@
       },
       {
         "id": "P",
-        "name": "Principal",
+        "name": "<!-- lang:en -->Principal<!-- /lang --><!-- lang:pt-BR -->Capital Inicial<!-- /lang --><!-- lang:es -->Capital Inicial<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "P"
@@ -192,7 +192,7 @@
       },
       {
         "id": "r",
-        "name": "Annual Rate",
+        "name": "<!-- lang:en -->Annual Rate<!-- /lang --><!-- lang:pt-BR -->Taxa Anual<!-- /lang --><!-- lang:es -->Tasa Anual<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "r"
@@ -203,7 +203,7 @@
       },
       {
         "id": "n",
-        "name": "Compounds / Year",
+        "name": "<!-- lang:en -->Compounds / Year<!-- /lang --><!-- lang:pt-BR -->Capitalizações / Ano<!-- /lang --><!-- lang:es -->Capitalizaciones / Año<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "n"
@@ -214,7 +214,7 @@
       },
       {
         "id": "t",
-        "name": "Time (Years)",
+        "name": "<!-- lang:en -->Time (Years)<!-- /lang --><!-- lang:pt-BR -->Tempo (Anos)<!-- /lang --><!-- lang:es -->Tiempo (Años)<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "t"
@@ -243,7 +243,7 @@
     "variables": [
       {
         "id": "F",
-        "name": "Electrostatic Force",
+        "name": "<!-- lang:en -->Electrostatic Force<!-- /lang --><!-- lang:pt-BR -->Força Eletrostática<!-- /lang --><!-- lang:es -->Fuerza Electrostática<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "F"
@@ -257,7 +257,7 @@
       },
       {
         "id": "q1",
-        "name": "Charge 1",
+        "name": "<!-- lang:en -->Charge 1<!-- /lang --><!-- lang:pt-BR -->Carga 1<!-- /lang --><!-- lang:es -->Carga 1<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "q_1"
@@ -270,7 +270,7 @@
       },
       {
         "id": "q2",
-        "name": "Charge 2",
+        "name": "<!-- lang:en -->Charge 2<!-- /lang --><!-- lang:pt-BR -->Carga 2<!-- /lang --><!-- lang:es -->Carga 2<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "q_2"
@@ -283,7 +283,7 @@
       },
       {
         "id": "r",
-        "name": "Distance",
+        "name": "<!-- lang:en -->Distance<!-- /lang --><!-- lang:pt-BR -->Distância<!-- /lang --><!-- lang:es -->Distancia<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "r"
@@ -312,7 +312,7 @@
     "variables": [
       {
         "id": "s",
-        "name": "Final Position",
+        "name": "<!-- lang:en -->Final Position<!-- /lang --><!-- lang:pt-BR -->Posição Final<!-- /lang --><!-- lang:es -->Posición Final<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "s"
@@ -326,7 +326,7 @@
       },
       {
         "id": "s0",
-        "name": "Initial Position",
+        "name": "<!-- lang:en -->Initial Position<!-- /lang --><!-- lang:pt-BR -->Posição Inicial<!-- /lang --><!-- lang:es -->Posición Inicial<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "s_0"
@@ -339,7 +339,7 @@
       },
       {
         "id": "v",
-        "name": "Constant Velocity",
+        "name": "<!-- lang:en -->Constant Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Constante<!-- /lang --><!-- lang:es -->Velocidad Constante<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "v"
@@ -352,7 +352,7 @@
       },
       {
         "id": "dt",
-        "name": "Time Interval",
+        "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\Delta t"
@@ -383,7 +383,7 @@
     "variables": [
       {
         "id": "E",
-        "name": "Energy",
+        "name": "<!-- lang:en -->Energy<!-- /lang --><!-- lang:pt-BR -->Energia<!-- /lang --><!-- lang:es -->Energía<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "E"
@@ -397,7 +397,7 @@
       },
       {
         "id": "m",
-        "name": "Mass",
+        "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "m"
@@ -427,7 +427,7 @@
     "variables": [
       {
         "id": "P",
-        "name": "Power",
+        "name": "<!-- lang:en -->Power<!-- /lang --><!-- lang:pt-BR -->Potência<!-- /lang --><!-- lang:es -->Potencia<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "P"
@@ -441,7 +441,7 @@
       },
       {
         "id": "V",
-        "name": "Voltage",
+        "name": "<!-- lang:en -->Voltage<!-- /lang --><!-- lang:pt-BR -->Tensão<!-- /lang --><!-- lang:es -->Voltaje<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "V"
@@ -458,7 +458,7 @@
       },
       {
         "id": "I",
-        "name": "Current",
+        "name": "<!-- lang:en -->Current<!-- /lang --><!-- lang:pt-BR -->Corrente<!-- /lang --><!-- lang:es -->Corriente<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "I"
@@ -484,7 +484,7 @@
     "variables": [
       {
         "id": "ve",
-        "name": "Escape Velocity",
+        "name": "<!-- lang:en -->Escape Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade de Escape<!-- /lang --><!-- lang:es -->Velocidad de Escape<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "v_e"
@@ -498,7 +498,7 @@
       },
       {
         "id": "M",
-        "name": "Central Mass",
+        "name": "<!-- lang:en -->Central Mass<!-- /lang --><!-- lang:pt-BR -->Massa Central<!-- /lang --><!-- lang:es -->Masa Central<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "M"
@@ -511,7 +511,7 @@
       },
       {
         "id": "r",
-        "name": "Radius",
+        "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "r"
@@ -540,7 +540,7 @@
     "variables": [
       {
         "id": "F",
-        "name": "Gravitational Force",
+        "name": "<!-- lang:en -->Gravitational Force<!-- /lang --><!-- lang:pt-BR -->Força Gravitacional<!-- /lang --><!-- lang:es -->Fuerza Gravitatoria<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "F"
@@ -554,7 +554,7 @@
       },
       {
         "id": "m1",
-        "name": "Mass 1",
+        "name": "<!-- lang:en -->Mass 1<!-- /lang --><!-- lang:pt-BR -->Massa 1<!-- /lang --><!-- lang:es -->Masa 1<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "m_1"
@@ -567,7 +567,7 @@
       },
       {
         "id": "m2",
-        "name": "Mass 2",
+        "name": "<!-- lang:en -->Mass 2<!-- /lang --><!-- lang:pt-BR -->Massa 2<!-- /lang --><!-- lang:es -->Masa 2<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "m_2"
@@ -580,7 +580,7 @@
       },
       {
         "id": "r",
-        "name": "Distance",
+        "name": "<!-- lang:en -->Distance<!-- /lang --><!-- lang:pt-BR -->Distância<!-- /lang --><!-- lang:es -->Distancia<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "r"
@@ -610,7 +610,7 @@
     "variables": [
       {
         "id": "P",
-        "name": "Pressure",
+        "name": "<!-- lang:en -->Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão<!-- /lang --><!-- lang:es -->Presión<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "P"
@@ -624,7 +624,7 @@
       },
       {
         "id": "V",
-        "name": "Volume",
+        "name": "<!-- lang:en -->Volume<!-- /lang --><!-- lang:pt-BR -->Volume<!-- /lang --><!-- lang:es -->Volumen<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "V"
@@ -641,7 +641,7 @@
       },
       {
         "id": "n",
-        "name": "Amount of Substance",
+        "name": "<!-- lang:en -->Amount of Substance<!-- /lang --><!-- lang:pt-BR -->Quantidade de Substância<!-- /lang --><!-- lang:es -->Cantidad de Sustancia<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "n"
@@ -654,7 +654,7 @@
       },
       {
         "id": "T",
-        "name": "Temperature",
+        "name": "<!-- lang:en -->Temperature<!-- /lang --><!-- lang:pt-BR -->Temperatura<!-- /lang --><!-- lang:es -->Temperatura<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "T"
@@ -680,7 +680,7 @@
     "variables": [
       {
         "id": "Ek",
-        "name": "Kinetic Energy",
+        "name": "<!-- lang:en -->Kinetic Energy<!-- /lang --><!-- lang:pt-BR -->Energia Cinética<!-- /lang --><!-- lang:es -->Energía Cinética<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "E_k"
@@ -694,7 +694,7 @@
       },
       {
         "id": "m",
-        "name": "Mass",
+        "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "m"
@@ -711,7 +711,7 @@
       },
       {
         "id": "v",
-        "name": "Velocity",
+        "name": "<!-- lang:en -->Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade<!-- /lang --><!-- lang:es -->Velocidad<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "v"
@@ -741,7 +741,7 @@
     "variables": [
       {
         "id": "F",
-        "name": "Force",
+        "name": "<!-- lang:en -->Force<!-- /lang --><!-- lang:pt-BR -->Força<!-- /lang --><!-- lang:es -->Fuerza<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "F"
@@ -755,7 +755,7 @@
       },
       {
         "id": "m",
-        "name": "Mass",
+        "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "m"
@@ -768,7 +768,7 @@
       },
       {
         "id": "a",
-        "name": "Acceleration",
+        "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "a"
@@ -798,7 +798,7 @@
     "variables": [
       {
         "id": "V",
-        "name": "Voltage",
+        "name": "<!-- lang:en -->Voltage<!-- /lang --><!-- lang:pt-BR -->Tensão<!-- /lang --><!-- lang:es -->Voltaje<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "V"
@@ -812,7 +812,7 @@
       },
       {
         "id": "I",
-        "name": "Current",
+        "name": "<!-- lang:en -->Current<!-- /lang --><!-- lang:pt-BR -->Corrente<!-- /lang --><!-- lang:es -->Corriente<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "I"
@@ -829,7 +829,7 @@
       },
       {
         "id": "R",
-        "name": "Resistance",
+        "name": "<!-- lang:en -->Resistance<!-- /lang --><!-- lang:pt-BR -->Resistência<!-- /lang --><!-- lang:es -->Resistencia<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "R"
@@ -856,7 +856,7 @@
     "variables": [
       {
         "id": "c",
-        "name": "Hypotenuse",
+        "name": "<!-- lang:en -->Hypotenuse<!-- /lang --><!-- lang:pt-BR -->Hipotenusa<!-- /lang --><!-- lang:es -->Hipotenusa<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "c"
@@ -870,7 +870,7 @@
       },
       {
         "id": "a",
-        "name": "Side A",
+        "name": "<!-- lang:en -->Side A<!-- /lang --><!-- lang:pt-BR -->Cateto A<!-- /lang --><!-- lang:es -->Cateto A<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "a"
@@ -887,7 +887,7 @@
       },
       {
         "id": "b",
-        "name": "Side B",
+        "name": "<!-- lang:en -->Side B<!-- /lang --><!-- lang:pt-BR -->Cateto B<!-- /lang --><!-- lang:es -->Cateto B<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "b"
@@ -903,7 +903,7 @@
   },
   {
     "id": "quadratic-formula",
-    "name": "<!-- lang:en -->Quadratic Formula<!-- /lang --><!-- lang:pt-BR -->Fórmula Quadrática<!-- /lang --><!-- lang:es -->Fórmula Cuadrática<!-- /lang -->",
+    "name": "<!-- lang:en -->Quadratic Formula<!-- /lang --><!-- lang:pt-BR -->Fórmula de Bhaskara<!-- /lang --><!-- lang:es -->Fórmula Cuadrática<!-- /lang -->",
     "mathValue": {
       "type": "stex",
       "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
@@ -913,7 +913,7 @@
     "variables": [
       {
         "id": "x",
-        "name": "Root (positive branch)",
+        "name": "<!-- lang:en -->Root (positive branch)<!-- /lang --><!-- lang:pt-BR -->Raiz (ramo positivo)<!-- /lang --><!-- lang:es -->Raíz (rama positiva)<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "x"
@@ -927,7 +927,7 @@
       },
       {
         "id": "a",
-        "name": "Quadratic Coefficient",
+        "name": "<!-- lang:en -->Quadratic Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente Quadrático<!-- /lang --><!-- lang:es -->Coeficiente Cuadrático<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "a"
@@ -944,7 +944,7 @@
       },
       {
         "id": "b",
-        "name": "Linear Coefficient",
+        "name": "<!-- lang:en -->Linear Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente Linear<!-- /lang --><!-- lang:es -->Coeficiente Lineal<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "b"
@@ -961,7 +961,7 @@
       },
       {
         "id": "c",
-        "name": "Constant Term",
+        "name": "<!-- lang:en -->Constant Term<!-- /lang --><!-- lang:pt-BR -->Termo Independente<!-- /lang --><!-- lang:es -->Término Independiente<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "c"
@@ -989,7 +989,7 @@
     "variables": [
       {
         "id": "T",
-        "name": "Period",
+        "name": "<!-- lang:en -->Period<!-- /lang --><!-- lang:pt-BR -->Período<!-- /lang --><!-- lang:es -->Período<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "T"
@@ -1003,7 +1003,7 @@
       },
       {
         "id": "L",
-        "name": "Length",
+        "name": "<!-- lang:en -->Length<!-- /lang --><!-- lang:pt-BR -->Comprimento<!-- /lang --><!-- lang:es -->Longitud<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "L"
@@ -1020,7 +1020,7 @@
       },
       {
         "id": "g",
-        "name": "Gravity",
+        "name": "<!-- lang:en -->Gravity<!-- /lang --><!-- lang:pt-BR -->Gravidade<!-- /lang --><!-- lang:es -->Gravedad<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "g"
@@ -1046,7 +1046,7 @@
     "variables": [
       {
         "id": "V",
-        "name": "Volume",
+        "name": "<!-- lang:en -->Volume<!-- /lang --><!-- lang:pt-BR -->Volume<!-- /lang --><!-- lang:es -->Volumen<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "V"
@@ -1060,7 +1060,7 @@
       },
       {
         "id": "r",
-        "name": "Radius",
+        "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "r"
@@ -1090,7 +1090,7 @@
     "variables": [
       {
         "id": "v",
-        "name": "Final Velocity",
+        "name": "<!-- lang:en -->Final Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Final<!-- /lang --><!-- lang:es -->Velocidad Final<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "v"
@@ -1104,7 +1104,7 @@
       },
       {
         "id": "v0",
-        "name": "Initial Velocity",
+        "name": "<!-- lang:en -->Initial Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Inicial<!-- /lang --><!-- lang:es -->Velocidad Inicial<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "v_0"
@@ -1117,7 +1117,7 @@
       },
       {
         "id": "a",
-        "name": "Acceleration",
+        "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "a"
@@ -1130,7 +1130,7 @@
       },
       {
         "id": "ds",
-        "name": "Displacement",
+        "name": "<!-- lang:en -->Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento<!-- /lang --><!-- lang:es -->Desplazamiento<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "\\Delta s"
@@ -1159,7 +1159,7 @@
     "variables": [
       {
         "id": "y",
-        "name": "Wave Displacement",
+        "name": "<!-- lang:en -->Wave Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento da Onda<!-- /lang --><!-- lang:es -->Desplazamiento de la Onda<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "y(x,t)"
@@ -1173,7 +1173,7 @@
       },
       {
         "id": "A",
-        "name": "Amplitude",
+        "name": "<!-- lang:en -->Amplitude<!-- /lang --><!-- lang:pt-BR -->Amplitude<!-- /lang --><!-- lang:es -->Amplitud<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "A"
@@ -1186,7 +1186,7 @@
       },
       {
         "id": "k",
-        "name": "Wave Number",
+        "name": "<!-- lang:en -->Wave Number<!-- /lang --><!-- lang:pt-BR -->Número de Onda<!-- /lang --><!-- lang:es -->Número de Onda<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "k"
@@ -1199,7 +1199,7 @@
       },
       {
         "id": "x",
-        "name": "Position",
+        "name": "<!-- lang:en -->Position<!-- /lang --><!-- lang:pt-BR -->Posição<!-- /lang --><!-- lang:es -->Posición<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "x"
@@ -1216,7 +1216,7 @@
       },
       {
         "id": "v",
-        "name": "Wave Speed",
+        "name": "<!-- lang:en -->Wave Speed<!-- /lang --><!-- lang:pt-BR -->Velocidade da Onda<!-- /lang --><!-- lang:es -->Velocidad de la Onda<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "v"
@@ -1229,7 +1229,7 @@
       },
       {
         "id": "t",
-        "name": "Time",
+        "name": "<!-- lang:en -->Time<!-- /lang --><!-- lang:pt-BR -->Tempo<!-- /lang --><!-- lang:es -->Tiempo<!-- /lang -->",
         "mathValue": {
           "type": "stex",
           "text": "t"

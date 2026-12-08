@@ -71,7 +71,9 @@ export function VariableCalculator({
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-slate-900 dark:text-white">{variable.name}</span>
+              <span className="font-semibold text-slate-900 dark:text-white">
+                {resolveLocalizedText(variable.name, locale)}
+              </span>
               {variable.defaultUnit && (
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                   {translateUnit(variable.defaultUnit, locale)}
@@ -116,7 +118,8 @@ export function VariableCalculator({
                 <label key={s.id} className="block">
                   <span className="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                     <span>
-                      {s.name} (<code className="font-mono">{s.id}</code>)
+                      {resolveLocalizedText(s.name, locale)} (
+                      <code className="font-mono">{s.id}</code>)
                     </span>
                     {s.defaultUnit && (
                       <span className="text-slate-400">{translateUnit(s.defaultUnit, locale)}</span>

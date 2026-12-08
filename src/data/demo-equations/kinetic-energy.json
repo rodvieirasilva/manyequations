@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "Ek",
-      "name": "Kinetic Energy",
+      "name": "<!-- lang:en -->Kinetic Energy<!-- /lang --><!-- lang:pt-BR -->Energia Cinética<!-- /lang --><!-- lang:es -->Energía Cinética<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "E_k"
@@ -24,7 +24,7 @@
     },
     {
       "id": "m",
-      "name": "Mass",
+      "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "m"
@@ -41,7 +41,7 @@
     },
     {
       "id": "v",
-      "name": "Velocity",
+      "name": "<!-- lang:en -->Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade<!-- /lang --><!-- lang:es -->Velocidad<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "v"

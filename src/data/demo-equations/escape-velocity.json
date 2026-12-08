@@ -11,7 +11,7 @@
   "variables": [
     {
       "id": "ve",
-      "name": "Escape Velocity",
+      "name": "<!-- lang:en -->Escape Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade de Escape<!-- /lang --><!-- lang:es -->Velocidad de Escape<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "v_e"
@@ -25,7 +25,7 @@
     },
     {
       "id": "M",
-      "name": "Central Mass",
+      "name": "<!-- lang:en -->Central Mass<!-- /lang --><!-- lang:pt-BR -->Massa Central<!-- /lang --><!-- lang:es -->Masa Central<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "M"
@@ -38,7 +38,7 @@
     },
     {
       "id": "r",
-      "name": "Radius",
+      "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "r"

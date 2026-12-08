@@ -11,7 +11,7 @@
   "variables": [
     {
       "id": "P",
-      "name": "Power",
+      "name": "<!-- lang:en -->Power<!-- /lang --><!-- lang:pt-BR -->Potência<!-- /lang --><!-- lang:es -->Potencia<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "P"
@@ -25,7 +25,7 @@
     },
     {
       "id": "V",
-      "name": "Voltage",
+      "name": "<!-- lang:en -->Voltage<!-- /lang --><!-- lang:pt-BR -->Tensão<!-- /lang --><!-- lang:es -->Voltaje<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "V"
@@ -42,7 +42,7 @@
     },
     {
       "id": "I",
-      "name": "Current",
+      "name": "<!-- lang:en -->Current<!-- /lang --><!-- lang:pt-BR -->Corrente<!-- /lang --><!-- lang:es -->Corriente<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "I"

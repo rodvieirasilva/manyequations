@@ -150,7 +150,7 @@
     "heroTitle": "Estude, calcule e compartilhe equações",
     "heroSubtitle": "Busque fórmulas por nome, variável ou tema — calcule valores e gere gráficos na hora.",
     "searchPlaceholder": "Buscar equações (pressione / ou Ctrl+K)...",
-    "searchChips": ["Quadrática", "Cinética", "Ohm", "Gases", "Pitágoras"],
+    "searchChips": ["Bhaskara", "Cinética", "Ohm", "Gases", "Pitágoras"],
     "showing": "Mostrando",
     "equationSingular": "equação",
     "equationPlural": "equações",

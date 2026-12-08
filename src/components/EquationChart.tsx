@@ -72,6 +72,11 @@ export function EquationChart({ equation }: EquationChartProps) {
     const isDark = theme === 'dark';
     const textColor = isDark ? '#cbd5e1' : '#334155';
     const gridColor = isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(15, 23, 42, 0.08)';
+    const formatAxis = (v?: Equation['variables'][number]) => {
+      if (!v) return '';
+      const name = resolveLocalizedText(v.name, locale);
+      return v.defaultUnit ? `${name} (${translateUnit(v.defaultUnit, locale)})` : name;
+    };
     return {
       responsive: true,
       maintainAspectRatio: false,
@@ -84,9 +89,7 @@ export function EquationChart({ equation }: EquationChartProps) {
         x: {
           title: {
             display: Boolean(xVar),
-            text: xVar
-              ? `${xVar.name}${xVar.defaultUnit ? ` (${translateUnit(xVar.defaultUnit, locale)})` : ''}`
-              : '',
+            text: formatAxis(xVar),
             color: textColor,
           },
           ticks: { color: textColor },
@@ -95,9 +98,7 @@ export function EquationChart({ equation }: EquationChartProps) {
         y: {
           title: {
             display: Boolean(yVar),
-            text: yVar
-              ? `${yVar.name}${yVar.defaultUnit ? ` (${translateUnit(yVar.defaultUnit, locale)})` : ''}`
-              : '',
+            text: formatAxis(yVar),
             color: textColor,
           },
           ticks: { color: textColor },
@@ -117,18 +118,20 @@ export function EquationChart({ equation }: EquationChartProps) {
 
   const siblingVars = variables.filter((v) => v.id !== xId && v.id !== yId);
   const localizedName = resolveLocalizedText(equation.name, locale);
+  const xLabel = xVar ? resolveLocalizedText(xVar.name, locale) : 'X';
+  const yLabel = yVar ? resolveLocalizedText(yVar.name, locale) : 'Y';
 
   return (
     <div className="space-y-6" data-testid="equation-chart">
       <div className="h-80 sm:h-96 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <Line
-          aria-label={`Line chart of ${yVar?.name ?? 'Y'} versus ${xVar?.name ?? 'X'} for ${localizedName}`}
+          aria-label={`Line chart of ${yLabel} versus ${xLabel} for ${localizedName}`}
           options={chartOptions}
           data={{
             labels,
             datasets: [
               {
-                label: yVar?.name ?? '',
+                label: yVar ? yLabel : '',
                 data: seriesData,
                 borderColor: '#4f46e5',
                 backgroundColor: 'rgba(79, 70, 229, 0.15)',
@@ -158,7 +161,7 @@ export function EquationChart({ equation }: EquationChartProps) {
             >
               {variables.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.name} ({v.id})
+                  {resolveLocalizedText(v.name, locale)} ({v.id})
                 </option>
               ))}
             </select>
@@ -214,7 +217,7 @@ export function EquationChart({ equation }: EquationChartProps) {
           {siblingVars.map((v) => (
             <label key={v.id} className="block">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                {t.chartConstantPrefix} {v.name} (<code>{v.id}</code>)
+                {t.chartConstantPrefix} {resolveLocalizedText(v.name, locale)} (<code>{v.id}</code>)
               </span>
               <input
                 type="number"

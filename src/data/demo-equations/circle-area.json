@@ -11,7 +11,7 @@
   "variables": [
     {
       "id": "A",
-      "name": "Area",
+      "name": "<!-- lang:en -->Area<!-- /lang --><!-- lang:pt-BR -->Área<!-- /lang --><!-- lang:es -->Área<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "A"
@@ -25,7 +25,7 @@
     },
     {
       "id": "r",
-      "name": "Radius",
+      "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "r"

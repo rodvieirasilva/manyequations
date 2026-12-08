@@ -11,7 +11,7 @@
   "variables": [
     {
       "id": "F",
-      "name": "Electrostatic Force",
+      "name": "<!-- lang:en -->Electrostatic Force<!-- /lang --><!-- lang:pt-BR -->Força Eletrostática<!-- /lang --><!-- lang:es -->Fuerza Electrostática<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "F"
@@ -25,7 +25,7 @@
     },
     {
       "id": "q1",
-      "name": "Charge 1",
+      "name": "<!-- lang:en -->Charge 1<!-- /lang --><!-- lang:pt-BR -->Carga 1<!-- /lang --><!-- lang:es -->Carga 1<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "q_1"
@@ -38,7 +38,7 @@
     },
     {
       "id": "q2",
-      "name": "Charge 2",
+      "name": "<!-- lang:en -->Charge 2<!-- /lang --><!-- lang:pt-BR -->Carga 2<!-- /lang --><!-- lang:es -->Carga 2<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "q_2"
@@ -51,7 +51,7 @@
     },
     {
       "id": "r",
-      "name": "Distance",
+      "name": "<!-- lang:en -->Distance<!-- /lang --><!-- lang:pt-BR -->Distância<!-- /lang --><!-- lang:es -->Distancia<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "r"

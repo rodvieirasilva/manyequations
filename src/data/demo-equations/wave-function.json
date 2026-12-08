@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "y",
-      "name": "Wave Displacement",
+      "name": "<!-- lang:en -->Wave Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento da Onda<!-- /lang --><!-- lang:es -->Desplazamiento de la Onda<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "y(x,t)"
@@ -24,7 +24,7 @@
     },
     {
       "id": "A",
-      "name": "Amplitude",
+      "name": "<!-- lang:en -->Amplitude<!-- /lang --><!-- lang:pt-BR -->Amplitude<!-- /lang --><!-- lang:es -->Amplitud<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "A"
@@ -37,7 +37,7 @@
     },
     {
       "id": "k",
-      "name": "Wave Number",
+      "name": "<!-- lang:en -->Wave Number<!-- /lang --><!-- lang:pt-BR -->Número de Onda<!-- /lang --><!-- lang:es -->Número de Onda<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "k"
@@ -50,7 +50,7 @@
     },
     {
       "id": "x",
-      "name": "Position",
+      "name": "<!-- lang:en -->Position<!-- /lang --><!-- lang:pt-BR -->Posição<!-- /lang --><!-- lang:es -->Posición<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "x"
@@ -67,7 +67,7 @@
     },
     {
       "id": "v",
-      "name": "Wave Speed",
+      "name": "<!-- lang:en -->Wave Speed<!-- /lang --><!-- lang:pt-BR -->Velocidade da Onda<!-- /lang --><!-- lang:es -->Velocidad de la Onda<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "v"
@@ -80,7 +80,7 @@
     },
     {
       "id": "t",
-      "name": "Time",
+      "name": "<!-- lang:en -->Time<!-- /lang --><!-- lang:pt-BR -->Tempo<!-- /lang --><!-- lang:es -->Tiempo<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "t"

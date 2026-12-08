@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "P",
-      "name": "Pressure",
+      "name": "<!-- lang:en -->Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão<!-- /lang --><!-- lang:es -->Presión<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "P"
@@ -24,7 +24,7 @@
     },
     {
       "id": "V",
-      "name": "Volume",
+      "name": "<!-- lang:en -->Volume<!-- /lang --><!-- lang:pt-BR -->Volume<!-- /lang --><!-- lang:es -->Volumen<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "V"
@@ -41,7 +41,7 @@
     },
     {
       "id": "n",
-      "name": "Amount of Substance",
+      "name": "<!-- lang:en -->Amount of Substance<!-- /lang --><!-- lang:pt-BR -->Quantidade de Substância<!-- /lang --><!-- lang:es -->Cantidad de Sustancia<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "n"
@@ -54,7 +54,7 @@
     },
     {
       "id": "T",
-      "name": "Temperature",
+      "name": "<!-- lang:en -->Temperature<!-- /lang --><!-- lang:pt-BR -->Temperatura<!-- /lang --><!-- lang:es -->Temperatura<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "T"

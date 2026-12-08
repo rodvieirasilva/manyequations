@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "V",
-      "name": "Voltage",
+      "name": "<!-- lang:en -->Voltage<!-- /lang --><!-- lang:pt-BR -->Tensão<!-- /lang --><!-- lang:es -->Voltaje<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "V"
@@ -24,7 +24,7 @@
     },
     {
       "id": "I",
-      "name": "Current",
+      "name": "<!-- lang:en -->Current<!-- /lang --><!-- lang:pt-BR -->Corrente<!-- /lang --><!-- lang:es -->Corriente<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "I"
@@ -41,7 +41,7 @@
     },
     {
       "id": "R",
-      "name": "Resistance",
+      "name": "<!-- lang:en -->Resistance<!-- /lang --><!-- lang:pt-BR -->Resistência<!-- /lang --><!-- lang:es -->Resistencia<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "R"

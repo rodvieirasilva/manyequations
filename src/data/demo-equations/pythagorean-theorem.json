@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "c",
-      "name": "Hypotenuse",
+      "name": "<!-- lang:en -->Hypotenuse<!-- /lang --><!-- lang:pt-BR -->Hipotenusa<!-- /lang --><!-- lang:es -->Hipotenusa<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "c"
@@ -24,7 +24,7 @@
     },
     {
       "id": "a",
-      "name": "Side A",
+      "name": "<!-- lang:en -->Side A<!-- /lang --><!-- lang:pt-BR -->Cateto A<!-- /lang --><!-- lang:es -->Cateto A<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "a"
@@ -41,7 +41,7 @@
     },
     {
       "id": "b",
-      "name": "Side B",
+      "name": "<!-- lang:en -->Side B<!-- /lang --><!-- lang:pt-BR -->Cateto B<!-- /lang --><!-- lang:es -->Cateto B<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "b"

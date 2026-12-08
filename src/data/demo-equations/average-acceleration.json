@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "a",
-      "name": "Average Acceleration",
+      "name": "<!-- lang:en -->Average Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Média<!-- /lang --><!-- lang:es -->Aceleración Media<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "\\overline{a}"
@@ -23,7 +23,7 @@
     },
     {
       "id": "dv",
-      "name": "Velocity Change",
+      "name": "<!-- lang:en -->Velocity Change<!-- /lang --><!-- lang:pt-BR -->Variação da Velocidade<!-- /lang --><!-- lang:es -->Cambio de Velocidad<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "\\Delta v"
@@ -37,7 +37,7 @@
     },
     {
       "id": "dt",
-      "name": "Time Interval",
+      "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "\\Delta t"

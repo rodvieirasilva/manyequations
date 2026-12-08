@@ -11,7 +11,7 @@
   "variables": [
     {
       "id": "v",
-      "name": "Final Velocity",
+      "name": "<!-- lang:en -->Final Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Final<!-- /lang --><!-- lang:es -->Velocidad Final<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "v"
@@ -25,7 +25,7 @@
     },
     {
       "id": "v0",
-      "name": "Initial Velocity",
+      "name": "<!-- lang:en -->Initial Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Inicial<!-- /lang --><!-- lang:es -->Velocidad Inicial<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "v_0"
@@ -38,7 +38,7 @@
     },
     {
       "id": "a",
-      "name": "Acceleration",
+      "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "a"
@@ -51,7 +51,7 @@
     },
     {
       "id": "ds",
-      "name": "Displacement",
+      "name": "<!-- lang:en -->Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento<!-- /lang --><!-- lang:es -->Desplazamiento<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "\\Delta s"

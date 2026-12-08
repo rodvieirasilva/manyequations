@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "F",
-      "name": "Force",
+      "name": "<!-- lang:en -->Force<!-- /lang --><!-- lang:pt-BR -->Força<!-- /lang --><!-- lang:es -->Fuerza<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "F"
@@ -24,7 +24,7 @@
     },
     {
       "id": "m",
-      "name": "Mass",
+      "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "m"
@@ -37,7 +37,7 @@
     },
     {
       "id": "a",
-      "name": "Acceleration",
+      "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "a"

@@ -11,7 +11,7 @@
   "variables": [
     {
       "id": "T",
-      "name": "Period",
+      "name": "<!-- lang:en -->Period<!-- /lang --><!-- lang:pt-BR -->Período<!-- /lang --><!-- lang:es -->Período<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "T"
@@ -25,7 +25,7 @@
     },
     {
       "id": "L",
-      "name": "Length",
+      "name": "<!-- lang:en -->Length<!-- /lang --><!-- lang:pt-BR -->Comprimento<!-- /lang --><!-- lang:es -->Longitud<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "L"
@@ -42,7 +42,7 @@
     },
     {
       "id": "g",
-      "name": "Gravity",
+      "name": "<!-- lang:en -->Gravity<!-- /lang --><!-- lang:pt-BR -->Gravidade<!-- /lang --><!-- lang:es -->Gravedad<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "g"

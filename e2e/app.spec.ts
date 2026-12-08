@@ -294,10 +294,10 @@ test.describe('ManyEquations v2 E2E', () => {
     await page.getByTestId('locale-pt-BR').click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Estude');
     await expect(page.getByTestId('nav-new-equation')).toContainText('Nova Equação');
-    await expect(page.getByTestId('search-chips')).toContainText('Quadrática');
+    await expect(page.getByTestId('search-chips')).toContainText('Bhaskara');
     await expect(page.getByTestId('search-chips')).toContainText('Pitágoras');
     await expect(page.getByTestId('equation-card-quadratic-formula')).toContainText(
-      'Fórmula Quadrática',
+      'Fórmula de Bhaskara',
     );
 
     await page.getByTestId('locale-es').click();
@@ -311,18 +311,21 @@ test.describe('ManyEquations v2 E2E', () => {
 
     await page.goto('/equations/quadratic-formula');
     await expect(page.getByTestId('equation-title')).toContainText('Fórmula Cuadrática');
-    await expect(page.locator('body')).toContainText('rama positiva');
+    await expect(page.locator('body')).toContainText('Raíz (rama positiva)');
+    await expect(page.locator('body')).toContainText('Coeficiente Cuadrático');
     await page.getByTestId('tab-description').click();
     await expect(page.locator('body')).toContainText('Resuelve cualquier');
 
     await page.getByTestId('locale-pt-BR').click();
-    await expect(page.getByTestId('equation-title')).toContainText('Fórmula Quadrática');
+    await expect(page.getByTestId('equation-title')).toContainText('Fórmula de Bhaskara');
     await expect(page.locator('body')).toContainText('Resolve qualquer');
     await page.getByTestId('tab-variables').click();
-    await expect(page.locator('body')).toContainText('ramo positivo');
+    await expect(page.locator('body')).toContainText('Raiz (ramo positivo)');
+    await expect(page.locator('body')).toContainText('Coeficiente Quadrático');
 
     await page.getByTestId('locale-en').click();
     await expect(page.getByTestId('equation-title')).toContainText('Quadratic Formula');
+    await expect(page.locator('body')).toContainText('Root (positive branch)');
     await expect(page.locator('body')).toContainText('positive discriminant branch');
     await page.getByTestId('tab-description').click();
     await expect(page.locator('body')).toContainText('Solves any quadratic');

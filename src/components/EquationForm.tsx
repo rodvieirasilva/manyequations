@@ -283,7 +283,7 @@ export function EquationForm({
                       <span className="font-mono text-sm font-semibold text-indigo-600 dark:text-indigo-400">
                         {v.id}
                       </span>
-                      <span className="font-medium">{v.name}</span>
+                      <span className="font-medium">{resolveLocalizedText(v.name, locale)}</span>
                       {v.defaultUnit && (
                         <span className="text-xs text-slate-400">
                           ({translateUnit(v.defaultUnit, locale)})
@@ -296,7 +296,7 @@ export function EquationForm({
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       type="button"
-                      aria-label={`Edit ${v.name}`}
+                      aria-label={`Edit ${resolveLocalizedText(v.name, locale)}`}
                       onClick={() => {
                         setEditingVarIdx(idx);
                         setModalOpen(true);
@@ -307,7 +307,7 @@ export function EquationForm({
                     </button>
                     <button
                       type="button"
-                      aria-label={`Remove ${v.name}`}
+                      aria-label={`Remove ${resolveLocalizedText(v.name, locale)}`}
                       onClick={() => setVariables((prev) => prev.filter((_, i) => i !== idx))}
                       className="rounded-lg p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
                     >

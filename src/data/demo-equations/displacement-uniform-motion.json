@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "s",
-      "name": "Final Position",
+      "name": "<!-- lang:en -->Final Position<!-- /lang --><!-- lang:pt-BR -->Posição Final<!-- /lang --><!-- lang:es -->Posición Final<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "s"
@@ -24,7 +24,7 @@
     },
     {
       "id": "s0",
-      "name": "Initial Position",
+      "name": "<!-- lang:en -->Initial Position<!-- /lang --><!-- lang:pt-BR -->Posição Inicial<!-- /lang --><!-- lang:es -->Posición Inicial<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "s_0"
@@ -37,7 +37,7 @@
     },
     {
       "id": "v",
-      "name": "Constant Velocity",
+      "name": "<!-- lang:en -->Constant Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Constante<!-- /lang --><!-- lang:es -->Velocidad Constante<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "v"
@@ -50,7 +50,7 @@
     },
     {
       "id": "dt",
-      "name": "Time Interval",
+      "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "\\Delta t"

@@ -1,6 +1,6 @@
 {
   "id": "quadratic-formula",
-  "name": "<!-- lang:en -->Quadratic Formula<!-- /lang --><!-- lang:pt-BR -->Fórmula Quadrática<!-- /lang --><!-- lang:es -->Fórmula Cuadrática<!-- /lang -->",
+  "name": "<!-- lang:en -->Quadratic Formula<!-- /lang --><!-- lang:pt-BR -->Fórmula de Bhaskara<!-- /lang --><!-- lang:es -->Fórmula Cuadrática<!-- /lang -->",
   "mathValue": {
     "type": "stex",
     "text": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$"
@@ -10,7 +10,7 @@
   "variables": [
     {
       "id": "x",
-      "name": "Root (positive branch)",
+      "name": "<!-- lang:en -->Root (positive branch)<!-- /lang --><!-- lang:pt-BR -->Raiz (ramo positivo)<!-- /lang --><!-- lang:es -->Raíz (rama positiva)<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "x"
@@ -24,7 +24,7 @@
     },
     {
       "id": "a",
-      "name": "Quadratic Coefficient",
+      "name": "<!-- lang:en -->Quadratic Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente Quadrático<!-- /lang --><!-- lang:es -->Coeficiente Cuadrático<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "a"
@@ -41,7 +41,7 @@
     },
     {
       "id": "b",
-      "name": "Linear Coefficient",
+      "name": "<!-- lang:en -->Linear Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente Linear<!-- /lang --><!-- lang:es -->Coeficiente Lineal<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "b"
@@ -58,7 +58,7 @@
     },
     {
       "id": "c",
-      "name": "Constant Term",
+      "name": "<!-- lang:en -->Constant Term<!-- /lang --><!-- lang:pt-BR -->Termo Independente<!-- /lang --><!-- lang:es -->Término Independiente<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "c"

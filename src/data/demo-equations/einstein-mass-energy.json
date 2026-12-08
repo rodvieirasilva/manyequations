@@ -11,7 +11,7 @@
   "variables": [
     {
       "id": "E",
-      "name": "Energy",
+      "name": "<!-- lang:en -->Energy<!-- /lang --><!-- lang:pt-BR -->Energia<!-- /lang --><!-- lang:es -->Energía<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "E"
@@ -25,7 +25,7 @@
     },
     {
       "id": "m",
-      "name": "Mass",
+      "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
       "mathValue": {
         "type": "stex",
         "text": "m"
