@@ -1,9 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
+import { Save } from 'lucide-react';
 import type { EquationInput, MathValueType, Variable } from '@/types/equation';
 import { resolveLocalizedText, useLocale } from '@/lib/i18n';
-import { translateUnit } from '@/lib/si-units';
 import { isValidSlug, toSlug } from '@/lib/slugify';
+import { EquationTagsInput } from './EquationTagsInput';
+import { EquationVariablesList } from './EquationVariablesList';
 import { MathDisplay } from './MathDisplay';
 import { MultiLangDescriptionField } from './MultiLangDescriptionField';
 import { VariableFormModal } from './VariableFormModal';
@@ -27,7 +28,7 @@ export function EquationForm({
   onSubmit,
   onCancel,
 }: EquationFormProps) {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const initialName =
     mode === 'fork' && initial?.name ? `${initial.name} (Fork)` : (initial?.name ?? '');
   const [name, setName] = useState(initialName);
@@ -40,7 +41,6 @@ export function EquationForm({
   );
   const [description, setDescription] = useState(initial?.description ?? '');
   const [tags, setTags] = useState<string[]>(initial?.tags ?? []);
-  const [tagDraft, setTagDraft] = useState('');
   const [variables, setVariables] = useState<Variable[]>(initial?.variables ?? []);
 
   const [editingVarIdx, setEditingVarIdx] = useState<number | null>(null);
@@ -75,14 +75,6 @@ export function EquationForm({
     if (mode !== 'edit' && !idTouched) {
       setCustomId(toSlug(resolveLocalizedText(nextName, 'en')));
     }
-  };
-
-  const handleAddTag = (raw: string) => {
-    const normalized = raw.trim().toLowerCase().replace(/,+$/, '').trim();
-    if (normalized && !tags.includes(normalized)) {
-      setTags((prev) => [...prev, normalized]);
-    }
-    setTagDraft('');
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -202,123 +194,21 @@ export function EquationForm({
             editorTestId="eq-desc-editor"
           />
 
-          <div>
-            <span className="text-sm font-medium">{t.tagsLabel}</span>
-            <div className="mt-1.5 flex gap-2">
-              <input
-                type="text"
-                value={tagDraft}
-                onChange={(e) => setTagDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ',') {
-                    e.preventDefault();
-                    handleAddTag(tagDraft);
-                  }
-                }}
-                placeholder={t.tagsPlaceholder}
-                data-testid="eq-tags-input"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950"
-              />
-              <button
-                type="button"
-                onClick={() => handleAddTag(tagDraft)}
-                data-testid="eq-tag-add-btn"
-                className="shrink-0 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
-              >
-                {t.addTag}
-              </button>
-            </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t.tagsHint}</p>
-            {tags.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                  >
-                    #{tag}
-                    <button
-                      type="button"
-                      onClick={() => setTags((prev) => prev.filter((item) => item !== tag))}
-                      aria-label={`Remove tag ${tag}`}
-                      data-testid={`eq-tag-remove-${tag}`}
-                      className="rounded-full p-0.5 hover:bg-indigo-100 dark:hover:bg-indigo-900"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+          <EquationTagsInput tags={tags} onChange={setTags} />
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">
-              {t.variablesHeading} ({variables.length})
-            </h2>
-            <button
-              type="button"
-              onClick={() => {
-                setEditingVarIdx(null);
-                setModalOpen(true);
-              }}
-              data-testid="add-variable-btn"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300"
-            >
-              <Plus className="h-4 w-4" />
-              {t.addVariable}
-            </button>
-          </div>
-
-          {variables.length === 0 ? (
-            <p className="text-sm text-slate-500">{t.variablesEmptyHint}</p>
-          ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
-              {variables.map((v, idx) => (
-                <div key={v.id} className="flex items-center justify-between gap-4 py-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-                        {v.id}
-                      </span>
-                      <span className="font-medium">{resolveLocalizedText(v.name, locale)}</span>
-                      {v.defaultUnit && (
-                        <span className="text-xs text-slate-400">
-                          ({translateUnit(v.defaultUnit, locale)})
-                        </span>
-                      )}
-                    </div>
-                    <p className="truncate font-mono text-xs text-slate-500">{v.toCalc}</p>
-                  </div>
-
-                  <div className="flex items-center gap-1 shrink-0">
-                    <button
-                      type="button"
-                      aria-label={`Edit ${resolveLocalizedText(v.name, locale)}`}
-                      onClick={() => {
-                        setEditingVarIdx(idx);
-                        setModalOpen(true);
-                      }}
-                      className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={`Remove ${resolveLocalizedText(v.name, locale)}`}
-                      onClick={() => setVariables((prev) => prev.filter((_, i) => i !== idx))}
-                      className="rounded-lg p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <EquationVariablesList
+          variables={variables}
+          onAdd={() => {
+            setEditingVarIdx(null);
+            setModalOpen(true);
+          }}
+          onEdit={(idx) => {
+            setEditingVarIdx(idx);
+            setModalOpen(true);
+          }}
+          onRemove={(idx) => setVariables((prev) => prev.filter((_, i) => i !== idx))}
+        />
 
         <div className="flex justify-end gap-3">
           <button

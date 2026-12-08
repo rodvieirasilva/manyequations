@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: '.',
-  testMatch: process.env.RECORD_DEMO === 'true' ? '**/record-demo.spec.ts' : '**/app.spec.ts',
+  testMatch: process.env.RECORD_DEMO === 'true' ? '**/record-demo.spec.ts' : '**/*.spec.ts',
+  testIgnore: process.env.RECORD_DEMO === 'true' ? undefined : '**/record-demo.spec.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
