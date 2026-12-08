@@ -53,10 +53,6 @@ run = "node scripts/generate-favicons.mjs"
 description = "Record Playwright walkthrough and generate docs/demo.gif"
 run = "./scripts/generate-gif.sh"
 
-[tasks."index-demo"]
-description = "Index src/data/demo-equations/*.json into src/data/demo-equations.json"
-run = "node scripts/index-demo.mjs"
-
 [tasks."sync:secrets"]
 description = "Sync Firebase Web SDK config & deploy service account to GitHub Actions secrets"
 run = "./scripts/sync-secrets.sh"

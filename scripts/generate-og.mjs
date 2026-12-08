@@ -177,9 +177,12 @@ if (!fs.existsSync(INDEX_HTML)) {
 }
 
 const templateHtml = fs.readFileSync(INDEX_HTML, 'utf8');
-const demoEquations = JSON.parse(
-  fs.readFileSync(path.resolve('src/data/demo-equations.json'), 'utf8'),
-);
+const demoDir = path.resolve('src/data/demo-equations');
+const demoEquations = fs
+  .readdirSync(demoDir)
+  .filter((f) => f.endsWith('.json'))
+  .sort()
+  .map((f) => JSON.parse(fs.readFileSync(path.join(demoDir, f), 'utf8')));
 const liveEquations = await fetchPublicFirestoreEquations(process.env.VITE_FIREBASE_PROJECT_ID);
 
 const byId = new Map();

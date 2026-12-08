@@ -387,9 +387,12 @@ test.describe('ManyEquations v2 E2E', () => {
   test('verifies all catalog equations reload localized titles and descriptions across EN, PT-BR, and ES', async ({
     page,
   }) => {
-    const demoEquations: DemoEq[] = JSON.parse(
-      fs.readFileSync(path.resolve(process.cwd(), 'src/data/demo-equations.json'), 'utf8'),
-    );
+    const demoDir = path.resolve(process.cwd(), 'src/data/demo-equations');
+    const demoEquations: DemoEq[] = fs
+      .readdirSync(demoDir)
+      .filter((f) => f.endsWith('.json'))
+      .sort()
+      .map((f) => JSON.parse(fs.readFileSync(path.join(demoDir, f), 'utf8')));
     expect(demoEquations.length).toBeGreaterThanOrEqual(47);
 
     await page.goto('/');

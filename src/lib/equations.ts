@@ -12,17 +12,23 @@ import {
   updateDoc,
   type DocumentData,
 } from 'firebase/firestore';
-import demoEquationsRaw from '@/data/demo-equations.json';
 import type { Axis, Equation, EquationInput, MathValueType, Variable } from '@/types/equation';
 import { db, isFirebaseConfigured } from './firebase';
 import { getSavedOfflineEquation, getSavedOfflineEquations } from './offline-cache';
 
 const COLLECTION_NAME = 'equations';
 
-const demoStore: Equation[] = (demoEquationsRaw as Equation[]).map((eq) => ({
-  ...eq,
-  variables: eq.variables.map((v) => ({ ...v })),
-}));
+const demoEquationModules = import.meta.glob<Equation>('../data/demo-equations/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+const demoStore: Equation[] = Object.values(demoEquationModules)
+  .sort((a, b) => a.id.localeCompare(b.id))
+  .map((eq) => ({
+    ...eq,
+    variables: eq.variables.map((v) => ({ ...v })),
+  }));
 
 function stripUndefined<T extends Record<string, unknown>>(obj: T): Partial<T> {
   const result: Record<string, unknown> = {};

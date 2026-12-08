@@ -98,13 +98,9 @@ Review `docs/demo.gif` and commit it in your PR.
 
 ---
 
-## 6. Indexing Demo Equations
+## 6. Demo Equations Catalog
 
-Each built-in equation lives in its own file under `src/data/demo-equations/<id>.json`. After adding or editing an equation JSON file, regenerate `src/data/demo-equations.json`:
-
-```bash
-mise run index-demo
-```
+Each built-in equation lives in its own file under `src/data/demo-equations/<id>.json` and is loaded directly at build/test time via `import.meta.glob` (no manual indexing step required).
 
 ---
 

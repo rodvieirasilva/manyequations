@@ -27,7 +27,6 @@ Always prefer short `mise run <task>` commands (defined in `mise.toml`) over lon
 | `mise run format`        | Format all files with Prettier                                                                          |
 | `mise run gen:favicons`  | Regenerate favicons, OG image, and manifest from `assets/logo.svg`                                      |
 | `mise run gen:gif`       | Record Playwright walkthrough and encode `docs/demo.gif`                                                |
-| `mise run index-demo`    | Combine `src/data/demo-equations/*.json` into `src/data/demo-equations.json`                            |
 | `mise run sync:secrets`  | Sync Firebase Web SDK config & deploy service account to GitHub Actions secrets                         |
 
 ## Engineering Rules
@@ -43,4 +42,4 @@ Always prefer short `mise run <task>` commands (defined in `mise.toml`) over lon
 6. **`data-testid` Stripping:** Add `data-testid` to interactive elements for Vitest/Playwright, and ensure production `dist/` contains zero `data-testid` attributes (`scripts/vite-strip-testid.ts` + `scripts/check-no-testids.sh`).
 7. **Minimum 80% Coverage:** All PRs must maintain >= 80% coverage across statements, branches, functions, and lines.
 8. **Firestore Backward Compatibility:** Preserve existing `equations` and `users` field names (`createAt`, `updateAt`, `author_uid`, `mathValue`, `variables[].toCalc`). Multi-language descriptions are encoded inside `description` via `<!-- lang:code -->...<!-- /lang -->` tags (`src/lib/i18n.ts`).
-9. **Demo Catalog & CI Deploys:** Edit individual files under `src/data/demo-equations/<id>.json` and run `mise run index-demo` to regenerate `src/data/demo-equations.json`. Production deploys run via GitHub Actions on `master` (never deploy locally).
+9. **Demo Catalog & CI Deploys:** Edit individual files under `src/data/demo-equations/<id>.json` (loaded directly via `import.meta.glob`). Production deploys run via GitHub Actions on `master` (never deploy locally).

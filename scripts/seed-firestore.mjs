@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import path from 'node:path';
 import { initializeApp } from 'firebase/app';
 import { doc, getDoc, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 
@@ -31,7 +32,12 @@ const app = initializeApp({
 });
 
 const db = getFirestore(app);
-const seedData = JSON.parse(fs.readFileSync('src/data/demo-equations.json', 'utf8'));
+const demoDir = path.resolve('src/data/demo-equations');
+const seedData = fs
+  .readdirSync(demoDir)
+  .filter((f) => f.endsWith('.json'))
+  .sort()
+  .map((f) => JSON.parse(fs.readFileSync(path.join(demoDir, f), 'utf8')));
 
 for (const eq of seedData) {
   const ref = doc(db, 'equations', eq.id);

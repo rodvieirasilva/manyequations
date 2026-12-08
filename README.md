@@ -65,7 +65,6 @@ Live app: [https://manyequations.web.app](https://manyequations.web.app)
 | Dev server          | `mise run dev`           | Start Vite dev server                                                                |
 | Full verify         | `mise run verify`        | Format, `check`, and Playwright E2E tests (including WCAG 2.1 AA)                    |
 | Quality gate        | `mise run check`         | Lint, Prettier, Typecheck, Knip, `jscpd`, >=80% Coverage, Build, `data-testid` check |
-| Index demo data     | `mise run index-demo`    | Combine `src/data/demo-equations/*.json` into `src/data/demo-equations.json`         |
 | Sync GH secrets     | `mise run sync:secrets`  | Sync Firebase SDK & deploy service account to GitHub Secrets                         |
 | Unit & Integration  | `mise run test:coverage` | Run Vitest with V8 coverage (>= 80% threshold)                                       |
 | E2E tests           | `mise run test:e2e`      | Run Playwright E2E suite against demo mode                                           |
