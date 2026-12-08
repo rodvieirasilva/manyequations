@@ -153,7 +153,7 @@ function EquationDetailPage() {
       </div>
 
       <div className="flex min-h-28 items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="text-xl sm:text-2xl">
+        <div className="w-full text-xl sm:text-2xl">
           <MathDisplay value={equation.mathValue} />
         </div>
       </div>
