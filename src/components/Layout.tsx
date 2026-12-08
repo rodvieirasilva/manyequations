@@ -14,6 +14,7 @@ import {
 import { useAuth } from '@/hooks/useAuth';
 import { useLocale } from '@/lib/i18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { OfflineButton } from './OfflineButton';
 import { useTheme } from '@/hooks/useTheme';
 import {
   APP_VERSION,
@@ -86,6 +87,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="hidden md:flex items-center gap-2">
+            <OfflineButton testId="save-offline-btn" />
             <LanguageSwitcher value={locale} onChange={setLocale} testIdPrefix="locale" />
             <button
               type="button"
@@ -216,13 +218,14 @@ export function Layout({ children }: { children: ReactNode }) {
                   {t.navNew}
                 </Link>
               </nav>
-              <div className="mt-4">
+              <div className="mt-4 space-y-2">
                 <LanguageSwitcher
                   value={locale}
                   onChange={setLocale}
                   testIdPrefix="mobile-locale"
                   fullWidth
                 />
+                <OfflineButton testId="mobile-save-offline-btn" fullWidth />
               </div>
             </div>
 

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { AuthProvider, useAuth } from '@/hooks/useAuth';
 import { LocaleProvider } from '@/hooks/useLocale';
 import { ThemeProvider } from '@/hooks/useTheme';
+import { ToastProvider } from './Toast';
 import { Layout } from './Layout';
 
 vi.mock('@tanstack/react-router', () => ({
@@ -30,10 +31,12 @@ describe('Layout', () => {
       <LocaleProvider>
         <ThemeProvider>
           <AuthProvider>
-            <Layout>
-              <div>Main Content</div>
-              <SignInHelper />
-            </Layout>
+            <ToastProvider>
+              <Layout>
+                <div>Main Content</div>
+                <SignInHelper />
+              </Layout>
+            </ToastProvider>
           </AuthProvider>
         </ThemeProvider>
       </LocaleProvider>,
