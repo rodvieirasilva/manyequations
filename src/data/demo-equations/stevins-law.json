@@ -1,0 +1,72 @@
+{
+  "id": "stevins-law",
+  "name": "<!-- lang:en -->Stevin's Law (Hydrostatic Pressure)<!-- /lang --><!-- lang:pt-BR -->Teorema de Stevin (Pressão Hidrostática)<!-- /lang --><!-- lang:es -->Teorema de Stevin (Presión Hidrostática)<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$P = \\rho \\cdot g \\cdot h$$"
+  },
+  "description": "<!-- lang:en --><p>Hydrostatic gauge pressure <code>P</code> at depth <code>h</code> in a fluid of density <code>ρ</code> under gravity <code>g</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão hidrostática efetiva <code>P</code> à profundidade <code>h</code> em um fluido de densidade <code>ρ</code> sob gravidade <code>g</code>.</p><!-- /lang --><!-- lang:es --><p>Presión hidrostática manométrica <code>P</code> a profundidad <code>h</code> en un fluido de densidad <code>ρ</code> bajo gravedad <code>g</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "hydrostatics"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "P",
+      "name": "<!-- lang:en -->Hydrostatic Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Hidrostática<!-- /lang --><!-- lang:es -->Presión Hidrostática<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "P"
+      },
+      "toCalc": "rho * g * h",
+      "description": "<!-- lang:en --><p>Pressure exerted by the fluid column.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão exercida pela coluna de fluido.</p><!-- /lang --><!-- lang:es --><p>Presión ejercida por la columna de fluido.</p><!-- /lang -->",
+      "defaultValue": 98100,
+      "defaultAxis": "Y",
+      "defaultUnit": "pascal (Pa)",
+      "quantity": "pressure, stress"
+    },
+    {
+      "id": "rho",
+      "name": "<!-- lang:en -->Fluid Density<!-- /lang --><!-- lang:pt-BR -->Densidade do Fluido<!-- /lang --><!-- lang:es -->Densidad del Fluido<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\rho"
+      },
+      "toCalc": "P / (g * h)",
+      "description": "<!-- lang:en --><p>Density of the fluid (water ≈ 1000 kg/m³).</p><!-- /lang --><!-- lang:pt-BR --><p>Densidade do fluido (água ≈ 1000 kg/m³).</p><!-- /lang --><!-- lang:es --><p>Densidad del fluido (agua ≈ 1000 kg/m³).</p><!-- /lang -->",
+      "defaultValue": 1000,
+      "defaultAxis": "",
+      "defaultUnit": "kilogram per cubic meter (kg/m³)",
+      "quantity": "mass density"
+    },
+    {
+      "id": "g",
+      "name": "<!-- lang:en -->Gravity<!-- /lang --><!-- lang:pt-BR -->Gravidade<!-- /lang --><!-- lang:es -->Gravedad<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "g"
+      },
+      "toCalc": "P / (rho * h)",
+      "description": "<!-- lang:en --><p>Gravitational acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração da gravidade.</p><!-- /lang --><!-- lang:es --><p>Aceleración de la gravedad.</p><!-- /lang -->",
+      "defaultValue": 9.81,
+      "defaultAxis": "",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "h",
+      "name": "<!-- lang:en -->Depth<!-- /lang --><!-- lang:pt-BR -->Profundidade<!-- /lang --><!-- lang:es -->Profundidad<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "h"
+      },
+      "toCalc": "P / (rho * g)",
+      "description": "<!-- lang:en --><p>Vertical depth below the surface.</p><!-- /lang --><!-- lang:pt-BR --><p>Profundidade vertical abaixo da superfície.</p><!-- /lang --><!-- lang:es --><p>Profundidad vertical bajo la superficie.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 50,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

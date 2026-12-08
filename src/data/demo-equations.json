@@ -1,5 +1,121 @@
 [
   {
+    "id": "acceleration-vector",
+    "name": "<!-- lang:en -->Resultant Acceleration Vector<!-- /lang --><!-- lang:pt-BR -->Vetor Aceleração Resultante<!-- /lang --><!-- lang:es -->Vector Aceleración Resultante<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$a = \\sqrt{a_t^2 + a_c^2}$$"
+    },
+    "description": "<!-- lang:en --><p>Magnitude of the resultant acceleration <code>a</code> combining tangential acceleration <code>aₜ</code> and centripetal acceleration <code>a_c</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Módulo do vetor aceleração resultante <code>a</code> combinando a aceleração tangencial <code>aₜ</code> e a aceleração centrípeta <code>a_c</code>.</p><!-- /lang --><!-- lang:es --><p>Magnitud del vector aceleración resultante <code>a</code> combinando la aceleración tangencial <code>aₜ</code> y la aceleración centrípeta <code>a_c</code>.</p><!-- /lang -->",
+    "tags": ["physics", "kinematics", "circular-motion"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "a",
+        "name": "<!-- lang:en -->Resultant Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Resultante<!-- /lang --><!-- lang:es -->Aceleración Resultante<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "a"
+        },
+        "toCalc": "Math.sqrt(at * at + ac * ac)",
+        "description": "<!-- lang:en --><p>Magnitude of total acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Módulo da aceleração total.</p><!-- /lang --><!-- lang:es --><p>Magnitud de la aceleración total.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "at",
+        "name": "<!-- lang:en -->Tangential Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Tangencial<!-- /lang --><!-- lang:es -->Aceleración Tangencial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "a_t"
+        },
+        "toCalc": "Math.sqrt(a * a - ac * ac)",
+        "description": "<!-- lang:en --><p>Component tangent to the trajectory.</p><!-- /lang --><!-- lang:pt-BR --><p>Componente tangente à trajetória.</p><!-- /lang --><!-- lang:es --><p>Componente tangente a la trayectoria.</p><!-- /lang -->",
+        "defaultValue": 3,
+        "startDefaultValue": 0,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "ac",
+        "name": "<!-- lang:en -->Centripetal Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Centrípeta<!-- /lang --><!-- lang:es -->Aceleración Centrípeta<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "a_c"
+        },
+        "toCalc": "Math.sqrt(a * a - at * at)",
+        "description": "<!-- lang:en --><p>Component directed toward the center of curvature.</p><!-- /lang --><!-- lang:pt-BR --><p>Componente voltada para o centro da curvatura.</p><!-- /lang --><!-- lang:es --><p>Componente dirigida hacia el centro de curvatura.</p><!-- /lang -->",
+        "defaultValue": 4,
+        "defaultAxis": "",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      }
+    ]
+  },
+  {
+    "id": "angular-displacement",
+    "name": "<!-- lang:en -->Angular Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento Angular<!-- /lang --><!-- lang:es -->Desplazamiento Angular<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\Delta \\varphi = \\frac{\\Delta s}{R}$$"
+    },
+    "description": "<!-- lang:en --><p>Relates angular displacement <code>Δφ</code> (in radians) to arc length <code>Δs</code> and circle radius <code>R</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona o deslocamento angular <code>Δφ</code> (em radianos) ao comprimento do arco <code>Δs</code> e ao raio <code>R</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona el desplazamiento angular <code>Δφ</code> (en radianes) con la longitud de arco <code>Δs</code> y el radio <code>R</code>.</p><!-- /lang -->",
+    "tags": ["physics", "kinematics", "circular-motion"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "dphi",
+        "name": "<!-- lang:en -->Angular Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento Angular<!-- /lang --><!-- lang:es -->Desplazamiento Angular<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta \\varphi"
+        },
+        "toCalc": "ds / R",
+        "description": "<!-- lang:en --><p>Angle swept in radians.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo percorrido em radianos.</p><!-- /lang --><!-- lang:es --><p>Ángulo barrido en radianes.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "Y",
+        "defaultUnit": "radian (rad)",
+        "quantity": "plane angle"
+      },
+      {
+        "id": "ds",
+        "name": "<!-- lang:en -->Arc Length<!-- /lang --><!-- lang:pt-BR -->Variação de Espaço<!-- /lang --><!-- lang:es -->Longitud de Arco<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta s"
+        },
+        "toCalc": "dphi * R",
+        "description": "<!-- lang:en --><p>Linear distance along the arc.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância linear ao longo do arco.</p><!-- /lang --><!-- lang:es --><p>Distancia lineal a lo largo del arco.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 30,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "R",
+        "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "R"
+        },
+        "toCalc": "ds / dphi",
+        "description": "<!-- lang:en --><p>Radius of the circular trajectory.</p><!-- /lang --><!-- lang:pt-BR --><p>Raio da trajetória circular.</p><!-- /lang --><!-- lang:es --><p>Radio de la trayectoria circular.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "defaultAxis": "",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
     "id": "average-acceleration",
     "name": "<!-- lang:en -->Average Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Média<!-- /lang --><!-- lang:es -->Aceleración Media<!-- /lang -->",
     "mathValue": {
@@ -112,6 +228,208 @@
       }
     ],
     "tags": ["physics", "kinematics", "velocity"]
+  },
+  {
+    "id": "boyles-law",
+    "name": "<!-- lang:en -->Boyle's Law (Isothermal)<!-- /lang --><!-- lang:pt-BR -->Transformação Isotérmica (Lei de Boyle)<!-- /lang --><!-- lang:es -->Ley de Boyle (Isotérmica)<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$P_1 \\cdot V_1 = P_2 \\cdot V_2$$"
+    },
+    "description": "<!-- lang:en --><p>At constant temperature, the pressure <code>P</code> and volume <code>V</code> of a fixed amount of ideal gas are inversely proportional.</p><!-- /lang --><!-- lang:pt-BR --><p>A temperatura constante, a pressão <code>P</code> e o volume <code>V</code> de uma massa fixa de gás ideal são inversamente proporcionais.</p><!-- /lang --><!-- lang:es --><p>A temperatura constante, la presión <code>P</code> y el volumen <code>V</code> de una cantidad fija de gas ideal son inversamente proporcionales.</p><!-- /lang -->",
+    "tags": ["physics", "thermodynamics", "gases"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P1",
+        "name": "<!-- lang:en -->Initial Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Inicial<!-- /lang --><!-- lang:es -->Presión Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P_1"
+        },
+        "toCalc": "(P2 * V2) / V1",
+        "description": "<!-- lang:en --><p>Pressure in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Presión en el estado inicial.</p><!-- /lang -->",
+        "defaultValue": 100000,
+        "defaultAxis": "",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "V1",
+        "name": "<!-- lang:en -->Initial Volume<!-- /lang --><!-- lang:pt-BR -->Volume Inicial<!-- /lang --><!-- lang:es -->Volumen Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "V_1"
+        },
+        "toCalc": "(P2 * V2) / P1",
+        "description": "<!-- lang:en --><p>Volume in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Volumen en el estado inicial.</p><!-- /lang -->",
+        "defaultValue": 4,
+        "defaultAxis": "",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
+      },
+      {
+        "id": "P2",
+        "name": "<!-- lang:en -->Final Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Final<!-- /lang --><!-- lang:es -->Presión Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P_2"
+        },
+        "toCalc": "(P1 * V1) / V2",
+        "description": "<!-- lang:en --><p>Pressure in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão no estado final.</p><!-- /lang --><!-- lang:es --><p>Presión en el estado final.</p><!-- /lang -->",
+        "defaultValue": 200000,
+        "defaultAxis": "Y",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "V2",
+        "name": "<!-- lang:en -->Final Volume<!-- /lang --><!-- lang:pt-BR -->Volume Final<!-- /lang --><!-- lang:es -->Volumen Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "V_2"
+        },
+        "toCalc": "(P1 * V1) / P2",
+        "description": "<!-- lang:en --><p>Volume in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume no estado final.</p><!-- /lang --><!-- lang:es --><p>Volumen en el estado final.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "startDefaultValue": 1,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
+      }
+    ]
+  },
+  {
+    "id": "centripetal-acceleration",
+    "name": "<!-- lang:en -->Centripetal Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Centrípeta<!-- /lang --><!-- lang:es -->Aceleración Centrípeta<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$a_c = \\frac{v^2}{R}$$"
+    },
+    "description": "<!-- lang:en --><p>Acceleration directed toward the center of a circular path of radius <code>R</code> for an object moving at speed <code>v</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração dirigida ao centro de uma trajetória circular de raio <code>R</code> para um corpo com velocidade <code>v</code>.</p><!-- /lang --><!-- lang:es --><p>Aceleración dirigida hacia el centro de una trayectoria circular de radio <code>R</code> para un objeto con velocidad <code>v</code>.</p><!-- /lang -->",
+    "tags": ["physics", "kinematics", "circular-motion"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "ac",
+        "name": "<!-- lang:en -->Centripetal Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Centrípeta<!-- /lang --><!-- lang:es -->Aceleración Centrípeta<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "a_c"
+        },
+        "toCalc": "(v * v) / R",
+        "description": "<!-- lang:en --><p>Centripetal acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração centrípeta.</p><!-- /lang --><!-- lang:es --><p>Aceleración centrípeta.</p><!-- /lang -->",
+        "defaultValue": 20,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "v",
+        "name": "<!-- lang:en -->Speed<!-- /lang --><!-- lang:pt-BR -->Velocidade<!-- /lang --><!-- lang:es -->Velocidad<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "v"
+        },
+        "toCalc": "Math.sqrt(ac * R)",
+        "description": "<!-- lang:en --><p>Linear speed along the circular path.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade linear na trajetória circular.</p><!-- /lang --><!-- lang:es --><p>Velocidad lineal en la trayectoria circular.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "R",
+        "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "R"
+        },
+        "toCalc": "(v * v) / ac",
+        "description": "<!-- lang:en --><p>Radius of the circular path.</p><!-- /lang --><!-- lang:pt-BR --><p>Raio da trajetória circular.</p><!-- /lang --><!-- lang:es --><p>Radio de la trayectoria circular.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "defaultAxis": "",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "charles-law",
+    "name": "<!-- lang:en -->Charles's Law (Isobaric)<!-- /lang --><!-- lang:pt-BR -->Transformação Isobárica (Lei de Charles)<!-- /lang --><!-- lang:es -->Ley de Charles (Isobárica)<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$$"
+    },
+    "description": "<!-- lang:en --><p>At constant pressure, the volume <code>V</code> of an ideal gas is directly proportional to its absolute temperature <code>T</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>A pressão constante, o volume <code>V</code> de um gás ideal é diretamente proporcional à sua temperatura absoluta <code>T</code>.</p><!-- /lang --><!-- lang:es --><p>A presión constante, el volumen <code>V</code> de un gas ideal es directamente proporcional a su temperatura absoluta <code>T</code>.</p><!-- /lang -->",
+    "tags": ["physics", "thermodynamics", "gases"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "V1",
+        "name": "<!-- lang:en -->Initial Volume<!-- /lang --><!-- lang:pt-BR -->Volume Inicial<!-- /lang --><!-- lang:es -->Volumen Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "V_1"
+        },
+        "toCalc": "(V2 / T2) * T1",
+        "description": "<!-- lang:en --><p>Volume in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Volumen en el estado inicial.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
+      },
+      {
+        "id": "T1",
+        "name": "<!-- lang:en -->Initial Temperature<!-- /lang --><!-- lang:pt-BR -->Temperatura Inicial<!-- /lang --><!-- lang:es -->Temperatura Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "T_1"
+        },
+        "toCalc": "(T2 / V2) * V1",
+        "description": "<!-- lang:en --><p>Absolute temperature in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Temperatura absoluta no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Temperatura absoluta en el estado inicial.</p><!-- /lang -->",
+        "defaultValue": 300,
+        "defaultAxis": "",
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      },
+      {
+        "id": "V2",
+        "name": "<!-- lang:en -->Final Volume<!-- /lang --><!-- lang:pt-BR -->Volume Final<!-- /lang --><!-- lang:es -->Volumen Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "V_2"
+        },
+        "toCalc": "(V1 / T1) * T2",
+        "description": "<!-- lang:en --><p>Volume in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume no estado final.</p><!-- /lang --><!-- lang:es --><p>Volumen en el estado final.</p><!-- /lang -->",
+        "defaultValue": 4,
+        "defaultAxis": "Y",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
+      },
+      {
+        "id": "T2",
+        "name": "<!-- lang:en -->Final Temperature<!-- /lang --><!-- lang:pt-BR -->Temperatura Final<!-- /lang --><!-- lang:es -->Temperatura Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "T_2"
+        },
+        "toCalc": "(T1 / V1) * V2",
+        "description": "<!-- lang:en --><p>Absolute temperature in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Temperatura absoluta no estado final.</p><!-- /lang --><!-- lang:es --><p>Temperatura absoluta en el estado final.</p><!-- /lang -->",
+        "defaultValue": 600,
+        "startDefaultValue": 200,
+        "endDefaultValue": 800,
+        "ticksDefaultValue": 12,
+        "defaultAxis": "X",
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      }
+    ]
   },
   {
     "id": "circle-area",
@@ -297,6 +615,64 @@
         "defaultUnit": "meter (m)",
         "quantity": "length",
         "description": "<!-- lang:en --><p>Distance between the centers of the two charges.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância entre os centros das duas cargas.</p><!-- /lang --><!-- lang:es --><p>Distancia entre los centros de las dos cargas.</p><!-- /lang -->"
+      }
+    ]
+  },
+  {
+    "id": "density-formula",
+    "name": "<!-- lang:en -->Density<!-- /lang --><!-- lang:pt-BR -->Densidade<!-- /lang --><!-- lang:es -->Densidad<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\rho = \\frac{m}{V}$$"
+    },
+    "description": "<!-- lang:en --><p>Volumetric mass density <code>ρ</code> defined as mass <code>m</code> divided by volume <code>V</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Densidade volumétrica <code>ρ</code> definida como a massa <code>m</code> dividida pelo volume <code>V</code>.</p><!-- /lang --><!-- lang:es --><p>Densidad volumétrica <code>ρ</code> definida como la masa <code>m</code> dividida por el volumen <code>V</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "hydrostatics"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "rho",
+        "name": "<!-- lang:en -->Density<!-- /lang --><!-- lang:pt-BR -->Densidade<!-- /lang --><!-- lang:es -->Densidad<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\rho"
+        },
+        "toCalc": "m / V",
+        "description": "<!-- lang:en --><p>Mass per unit volume.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa por unidade de volume.</p><!-- /lang --><!-- lang:es --><p>Masa por unidad de volumen.</p><!-- /lang -->",
+        "defaultValue": 1000,
+        "defaultAxis": "Y",
+        "defaultUnit": "kilogram per cubic meter (kg/m³)",
+        "quantity": "mass density"
+      },
+      {
+        "id": "m",
+        "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "m"
+        },
+        "toCalc": "rho * V",
+        "description": "<!-- lang:en --><p>Total mass of the substance.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa total da substância.</p><!-- /lang --><!-- lang:es --><p>Masa total de la sustancia.</p><!-- /lang -->",
+        "defaultValue": 2000,
+        "startDefaultValue": 0,
+        "endDefaultValue": 5000,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "V",
+        "name": "<!-- lang:en -->Volume<!-- /lang --><!-- lang:pt-BR -->Volume<!-- /lang --><!-- lang:es -->Volumen<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "V"
+        },
+        "toCalc": "m / rho",
+        "description": "<!-- lang:en --><p>Volume occupied by the substance.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume ocupado pela substância.</p><!-- /lang --><!-- lang:es --><p>Volumen ocupado por la sustancia.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "cubic meter (m³)",
+        "quantity": "volume"
       }
     ]
   },
@@ -529,6 +905,134 @@
     ]
   },
   {
+    "id": "friction-force",
+    "name": "<!-- lang:en -->Friction Force<!-- /lang --><!-- lang:pt-BR -->Força de Atrito<!-- /lang --><!-- lang:es -->Fuerza de Fricción<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$F_a = \\mu \\cdot N$$"
+    },
+    "description": "<!-- lang:en --><p>Relates friction force <code>Fₐ</code> to the coefficient of friction <code>μ</code> and normal force <code>N</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona a força de atrito <code>Fₐ</code> ao coeficiente de atrito <code>μ</code> e à força normal <code>N</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona la fuerza de fricción <code>Fₐ</code> con el coeficiente de rozamiento <code>μ</code> y la fuerza normal <code>N</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "mechanics"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "Fa",
+        "name": "<!-- lang:en -->Friction Force<!-- /lang --><!-- lang:pt-BR -->Força de Atrito<!-- /lang --><!-- lang:es -->Fuerza de Fricción<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "F_a"
+        },
+        "toCalc": "mu * N",
+        "description": "<!-- lang:en --><p>Opposing friction force.</p><!-- /lang --><!-- lang:pt-BR --><p>Força de atrito que se opõe ao movimento.</p><!-- /lang --><!-- lang:es --><p>Fuerza de fricción opuesta al movimiento.</p><!-- /lang -->",
+        "defaultValue": 15,
+        "defaultAxis": "Y",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "mu",
+        "name": "<!-- lang:en -->Friction Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente de Atrito<!-- /lang --><!-- lang:es -->Coeficiente de Fricción<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\mu"
+        },
+        "toCalc": "Fa / N",
+        "description": "<!-- lang:en --><p>Dimensionless coefficient of friction.</p><!-- /lang --><!-- lang:pt-BR --><p>Coeficiente adimensional de atrito.</p><!-- /lang --><!-- lang:es --><p>Coeficiente adimensional de rozamiento.</p><!-- /lang -->",
+        "defaultValue": 0.3,
+        "defaultAxis": ""
+      },
+      {
+        "id": "N",
+        "name": "<!-- lang:en -->Normal Force<!-- /lang --><!-- lang:pt-BR -->Força Normal<!-- /lang --><!-- lang:es -->Fuerza Normal<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "N"
+        },
+        "toCalc": "Fa / mu",
+        "description": "<!-- lang:en --><p>Perpendicular contact force.</p><!-- /lang --><!-- lang:pt-BR --><p>Força de contato perpendicular à superfície.</p><!-- /lang --><!-- lang:es --><p>Fuerza de contacto perpendicular a la superficie.</p><!-- /lang -->",
+        "defaultValue": 50,
+        "startDefaultValue": 0,
+        "endDefaultValue": 100,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      }
+    ]
+  },
+  {
+    "id": "gay-lussacs-law",
+    "name": "<!-- lang:en -->Gay-Lussac's Law (Isochoric)<!-- /lang --><!-- lang:pt-BR -->Transformação Isométrica (Lei de Gay-Lussac)<!-- /lang --><!-- lang:es -->Ley de Gay-Lussac (Isocórica)<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\frac{P_1}{T_1} = \\frac{P_2}{T_2}$$"
+    },
+    "description": "<!-- lang:en --><p>At constant volume, the pressure <code>P</code> of an ideal gas is directly proportional to its absolute temperature <code>T</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>A volume constante, a pressão <code>P</code> de um gás ideal é diretamente proporcional à sua temperatura absoluta <code>T</code>.</p><!-- /lang --><!-- lang:es --><p>A volumen constante, la presión <code>P</code> de un gas ideal es directamente proporcional a su temperatura absoluta <code>T</code>.</p><!-- /lang -->",
+    "tags": ["physics", "thermodynamics", "gases"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P1",
+        "name": "<!-- lang:en -->Initial Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Inicial<!-- /lang --><!-- lang:es -->Presión Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P_1"
+        },
+        "toCalc": "(P2 / T2) * T1",
+        "description": "<!-- lang:en --><p>Pressure in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Presión en el estado inicial.</p><!-- /lang -->",
+        "defaultValue": 100000,
+        "defaultAxis": "",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "T1",
+        "name": "<!-- lang:en -->Initial Temperature<!-- /lang --><!-- lang:pt-BR -->Temperatura Inicial<!-- /lang --><!-- lang:es -->Temperatura Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "T_1"
+        },
+        "toCalc": "(T2 / P2) * P1",
+        "description": "<!-- lang:en --><p>Absolute temperature in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Temperatura absoluta no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Temperatura absoluta en el estado inicial.</p><!-- /lang -->",
+        "defaultValue": 300,
+        "defaultAxis": "",
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      },
+      {
+        "id": "P2",
+        "name": "<!-- lang:en -->Final Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Final<!-- /lang --><!-- lang:es -->Presión Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P_2"
+        },
+        "toCalc": "(P1 / T1) * T2",
+        "description": "<!-- lang:en --><p>Pressure in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão no estado final.</p><!-- /lang --><!-- lang:es --><p>Presión en el estado final.</p><!-- /lang -->",
+        "defaultValue": 200000,
+        "defaultAxis": "Y",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "T2",
+        "name": "<!-- lang:en -->Final Temperature<!-- /lang --><!-- lang:pt-BR -->Temperatura Final<!-- /lang --><!-- lang:es -->Temperatura Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "T_2"
+        },
+        "toCalc": "(T1 / P1) * P2",
+        "description": "<!-- lang:en --><p>Absolute temperature in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Temperatura absoluta no estado final.</p><!-- /lang --><!-- lang:es --><p>Temperatura absoluta en el estado final.</p><!-- /lang -->",
+        "defaultValue": 600,
+        "startDefaultValue": 200,
+        "endDefaultValue": 800,
+        "ticksDefaultValue": 12,
+        "defaultAxis": "X",
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      }
+    ]
+  },
+  {
     "id": "gravitational-force",
     "name": "<!-- lang:en -->Newton's Law of Universal Gravitation<!-- /lang --><!-- lang:pt-BR -->Lei da Gravitação Universal de Newton<!-- /lang --><!-- lang:es -->Ley de Gravitación Universal de Newton<!-- /lang -->",
     "mathValue": {
@@ -597,6 +1101,136 @@
       }
     ],
     "tags": ["physics", "gravity", "astronomy"]
+  },
+  {
+    "id": "gravitational-potential-energy",
+    "name": "<!-- lang:en -->Gravitational Potential Energy<!-- /lang --><!-- lang:pt-BR -->Energia Potencial Gravitacional<!-- /lang --><!-- lang:es -->Energía Potencial Gravitatoria<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$E_p = m \\cdot g \\cdot h$$"
+    },
+    "description": "<!-- lang:en --><p>Potential energy <code>Eₚ</code> stored in a body of mass <code>m</code> at height <code>h</code> under gravity <code>g</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia potencial <code>Eₚ</code> armazenada em um corpo de massa <code>m</code> à altura <code>h</code> sob a gravidade <code>g</code>.</p><!-- /lang --><!-- lang:es --><p>Energía potencial <code>Eₚ</code> almacenada en un cuerpo de masa <code>m</code> a altura <code>h</code> bajo la gravedad <code>g</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "energy"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "Ep",
+        "name": "<!-- lang:en -->Potential Energy<!-- /lang --><!-- lang:pt-BR -->Energia Potencial<!-- /lang --><!-- lang:es -->Energía Potencial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "E_p"
+        },
+        "toCalc": "m * g * h",
+        "description": "<!-- lang:en --><p>Gravitational potential energy.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia potencial gravitacional.</p><!-- /lang --><!-- lang:es --><p>Energía potencial gravitatoria.</p><!-- /lang -->",
+        "defaultValue": 98.1,
+        "defaultAxis": "Y",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "m",
+        "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "m"
+        },
+        "toCalc": "Ep / (g * h)",
+        "description": "<!-- lang:en --><p>Mass of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do objeto.</p><!-- /lang --><!-- lang:es --><p>Masa del objeto.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "g",
+        "name": "<!-- lang:en -->Gravity<!-- /lang --><!-- lang:pt-BR -->Gravidade<!-- /lang --><!-- lang:es -->Gravedad<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "g"
+        },
+        "toCalc": "Ep / (m * h)",
+        "description": "<!-- lang:en --><p>Local gravitational acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração gravitacional local.</p><!-- /lang --><!-- lang:es --><p>Aceleración gravitatoria local.</p><!-- /lang -->",
+        "defaultValue": 9.81,
+        "defaultAxis": "",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "h",
+        "name": "<!-- lang:en -->Height<!-- /lang --><!-- lang:pt-BR -->Altura<!-- /lang --><!-- lang:es -->Altura<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "h"
+        },
+        "toCalc": "Ep / (m * g)",
+        "description": "<!-- lang:en --><p>Height above reference level.</p><!-- /lang --><!-- lang:pt-BR --><p>Altura em relação ao nível de referência.</p><!-- /lang --><!-- lang:es --><p>Altura sobre el nivel de referencia.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "heat-flux",
+    "name": "<!-- lang:en -->Heat Flow Rate<!-- /lang --><!-- lang:pt-BR -->Fluxo de Calor<!-- /lang --><!-- lang:es -->Flujo de Calor<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\Phi = \\frac{Q}{\\Delta t}$$"
+    },
+    "description": "<!-- lang:en --><p>Rate of heat transfer <code>Φ</code> equal to heat energy <code>Q</code> transferred per unit time <code>Δt</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Taxa de transferência de calor <code>Φ</code> igual à quantidade de calor <code>Q</code> transferida por intervalo de tempo <code>Δt</code>.</p><!-- /lang --><!-- lang:es --><p>Tasa de transferencia de calor <code>Φ</code> igual a la cantidad de calor <code>Q</code> transferida por unidad de tiempo <code>Δt</code>.</p><!-- /lang -->",
+    "tags": ["physics", "thermodynamics", "heat"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "Phi",
+        "name": "<!-- lang:en -->Heat Flow<!-- /lang --><!-- lang:pt-BR -->Fluxo de Calor<!-- /lang --><!-- lang:es -->Flujo de Calor<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Phi"
+        },
+        "toCalc": "Q / dt",
+        "description": "<!-- lang:en --><p>Thermal power transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência térmica transferida.</p><!-- /lang --><!-- lang:es --><p>Potencia térmica transferida.</p><!-- /lang -->",
+        "defaultValue": 200,
+        "defaultAxis": "Y",
+        "defaultUnit": "watt (W)",
+        "quantity": "power, radiant flux"
+      },
+      {
+        "id": "Q",
+        "name": "<!-- lang:en -->Heat Energy<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor<!-- /lang --><!-- lang:es -->Cantidad de Calor<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "Q"
+        },
+        "toCalc": "Phi * dt",
+        "description": "<!-- lang:en --><p>Total heat energy transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia térmica total transferida.</p><!-- /lang --><!-- lang:es --><p>Energía térmica total transferida.</p><!-- /lang -->",
+        "defaultValue": 2000,
+        "startDefaultValue": 0,
+        "endDefaultValue": 5000,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "dt",
+        "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta t"
+        },
+        "toCalc": "Q / Phi",
+        "description": "<!-- lang:en --><p>Elapsed time.</p><!-- /lang --><!-- lang:pt-BR --><p>Intervalo de tempo.</p><!-- /lang --><!-- lang:es --><p>Intervalo de tiempo.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "defaultAxis": "",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      }
+    ]
   },
   {
     "id": "ideal-gas-law",
@@ -730,6 +1364,421 @@
     "tags": ["physics", "mechanics", "energy"]
   },
   {
+    "id": "latent-heat",
+    "name": "<!-- lang:en -->Latent Heat<!-- /lang --><!-- lang:pt-BR -->Calor Latente<!-- /lang --><!-- lang:es -->Calor Latente<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$Q = m \\cdot L$$"
+    },
+    "description": "<!-- lang:en --><p>Heat <code>Q</code> absorbed or released during a phase change of mass <code>m</code> with specific latent heat <code>L</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Calor <code>Q</code> absorvido ou liberado durante a mudança de estado físico de uma massa <code>m</code> com calor latente <code>L</code>.</p><!-- /lang --><!-- lang:es --><p>Calor <code>Q</code> absorbido o liberado durante el cambio de fase de una masa <code>m</code> con calor latente <code>L</code>.</p><!-- /lang -->",
+    "tags": ["physics", "thermodynamics", "heat"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "Q",
+        "name": "<!-- lang:en -->Heat Energy<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor<!-- /lang --><!-- lang:es -->Cantidad de Calor<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "Q"
+        },
+        "toCalc": "m * L",
+        "description": "<!-- lang:en --><p>Total heat for phase transition.</p><!-- /lang --><!-- lang:pt-BR --><p>Calor total para mudança de fase.</p><!-- /lang --><!-- lang:es --><p>Calor total para el cambio de fase.</p><!-- /lang -->",
+        "defaultValue": 334000,
+        "defaultAxis": "Y",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "m",
+        "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "m"
+        },
+        "toCalc": "Q / L",
+        "description": "<!-- lang:en --><p>Mass undergoing phase change.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa em mudança de estado.</p><!-- /lang --><!-- lang:es --><p>Masa que cambia de fase.</p><!-- /lang -->",
+        "defaultValue": 1,
+        "startDefaultValue": 0,
+        "endDefaultValue": 5,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "L",
+        "name": "<!-- lang:en -->Specific Latent Heat<!-- /lang --><!-- lang:pt-BR -->Calor Latente Específico<!-- /lang --><!-- lang:es -->Calor Latente Específico<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "L"
+        },
+        "toCalc": "Q / m",
+        "description": "<!-- lang:en --><p>Latent heat per unit mass (ice fusion ≈ 334000 J/kg).</p><!-- /lang --><!-- lang:pt-BR --><p>Calor latente por unidade de massa (fusão do gelo ≈ 334000 J/kg).</p><!-- /lang --><!-- lang:es --><p>Calor latente por unidad de masa (fusión del hielo ≈ 334000 J/kg).</p><!-- /lang -->",
+        "defaultValue": 334000,
+        "defaultAxis": "",
+        "defaultUnit": "J/kg"
+      }
+    ]
+  },
+  {
+    "id": "lens-vergence",
+    "name": "<!-- lang:en -->Lens Vergence<!-- /lang --><!-- lang:pt-BR -->Vergência de uma Lente<!-- /lang --><!-- lang:es -->Vergencia de una Lente<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$V = \\frac{1}{f}$$"
+    },
+    "description": "<!-- lang:en --><p>Optical power (vergence) <code>V</code> of a lens in diopters, equal to the reciprocal of its focal length <code>f</code> in meters.</p><!-- /lang --><!-- lang:pt-BR --><p>Vergência (grau) <code>V</code> de uma lente em dioptrias, igual ao inverso da distância focal <code>f</code> em metros.</p><!-- /lang --><!-- lang:es --><p>Potencia óptica (vergencia) <code>V</code> de una lente en dioptrías, igual al inverso de su distancia focal <code>f</code> en metros.</p><!-- /lang -->",
+    "tags": ["physics", "optics", "lenses"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "V",
+        "name": "<!-- lang:en -->Vergence<!-- /lang --><!-- lang:pt-BR -->Vergência<!-- /lang --><!-- lang:es -->Vergencia<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "V"
+        },
+        "toCalc": "1 / f",
+        "description": "<!-- lang:en --><p>Optical power in diopters (m⁻¹).</p><!-- /lang --><!-- lang:pt-BR --><p>Vergência em dioptrias (m⁻¹).</p><!-- /lang --><!-- lang:es --><p>Vergencia en dioptrías (m⁻¹).</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "Y",
+        "defaultUnit": "diopter (di)"
+      },
+      {
+        "id": "f",
+        "name": "<!-- lang:en -->Focal Length<!-- /lang --><!-- lang:pt-BR -->Distância Focal<!-- /lang --><!-- lang:es -->Distancia Focal<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "f"
+        },
+        "toCalc": "1 / V",
+        "description": "<!-- lang:en --><p>Focal length of the lens in meters.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância focal da lente em metros.</p><!-- /lang --><!-- lang:es --><p>Distancia focal de la lente en metros.</p><!-- /lang -->",
+        "defaultValue": 0.5,
+        "startDefaultValue": 0.2,
+        "endDefaultValue": 2,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "linear-magnification",
+    "name": "<!-- lang:en -->Linear Magnification<!-- /lang --><!-- lang:pt-BR -->Aumento Linear Transversal<!-- /lang --><!-- lang:es -->Aumento Lineal Transversal<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\frac{i}{o} = -\\frac{p'}{p}$$"
+    },
+    "description": "<!-- lang:en --><p>Relates image height <code>i</code> and object height <code>o</code> to image distance <code>p′</code> and object distance <code>p</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona o tamanho da imagem <code>i</code> e do objeto <code>o</code> às distâncias da imagem <code>p′</code> e do objeto <code>p</code> ao espelho/lente.</p><!-- /lang --><!-- lang:es --><p>Relaciona la altura de la imagen <code>i</code> y del objeto <code>o</code> con las distancias de la imagen <code>p′</code> y del objeto <code>p</code>.</p><!-- /lang -->",
+    "tags": ["physics", "optics", "mirrors"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "i",
+        "name": "<!-- lang:en -->Image Height<!-- /lang --><!-- lang:pt-BR -->Tamanho da Imagem<!-- /lang --><!-- lang:es -->Altura de la Imagen<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "i"
+        },
+        "toCalc": "(-pPrime / p) * o",
+        "description": "<!-- lang:en --><p>Signed height of the formed image.</p><!-- /lang --><!-- lang:pt-BR --><p>Tamanho com sinal da imagem formada.</p><!-- /lang --><!-- lang:es --><p>Altura con signo de la imagen formada.</p><!-- /lang -->",
+        "defaultValue": -4,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "o",
+        "name": "<!-- lang:en -->Object Height<!-- /lang --><!-- lang:pt-BR -->Tamanho do Objeto<!-- /lang --><!-- lang:es -->Altura del Objeto<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "o"
+        },
+        "toCalc": "(-p / pPrime) * i",
+        "description": "<!-- lang:en --><p>Height of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Tamanho do objeto.</p><!-- /lang --><!-- lang:es --><p>Altura del objeto.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "pPrime",
+        "name": "<!-- lang:en -->Image Distance<!-- /lang --><!-- lang:pt-BR -->Distância da Imagem<!-- /lang --><!-- lang:es -->Distancia de la Imagen<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "p'"
+        },
+        "toCalc": "-(i / o) * p",
+        "description": "<!-- lang:en --><p>Distance from image to mirror/lens.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância da imagem ao espelho/lente.</p><!-- /lang --><!-- lang:es --><p>Distancia de la imagen al espejo/lente.</p><!-- /lang -->",
+        "defaultValue": 20,
+        "startDefaultValue": 5,
+        "endDefaultValue": 50,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "p",
+        "name": "<!-- lang:en -->Object Distance<!-- /lang --><!-- lang:pt-BR -->Distância do Objeto<!-- /lang --><!-- lang:es -->Distancia del Objeto<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "p"
+        },
+        "toCalc": "-(o / i) * pPrime",
+        "description": "<!-- lang:en --><p>Distance from object to mirror/lens.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância do objeto ao espelho/lente.</p><!-- /lang --><!-- lang:es --><p>Distancia del objeto al espejo/lente.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "defaultAxis": "",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
+    "id": "linear-thermal-expansion",
+    "name": "<!-- lang:en -->Linear Thermal Expansion<!-- /lang --><!-- lang:pt-BR -->Dilatação Térmica Linear<!-- /lang --><!-- lang:es -->Dilatación Térmica Lineal<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\Delta L = L_0 \\cdot \\alpha \\cdot \\Delta T$$"
+    },
+    "description": "<!-- lang:en --><p>Change in length <code>ΔL</code> of a solid rod of initial length <code>L₀</code> and expansion coefficient <code>α</code> for temperature change <code>ΔT</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Variação de comprimento <code>ΔL</code> de uma barra de comprimento inicial <code>L₀</code> e coeficiente <code>α</code> sob variação térmica <code>ΔT</code>.</p><!-- /lang --><!-- lang:es --><p>Cambio de longitud <code>ΔL</code> de una barra de longitud inicial <code>L₀</code> y coeficiente <code>α</code> ante un cambio de temperatura <code>ΔT</code>.</p><!-- /lang -->",
+    "tags": ["physics", "thermodynamics", "heat"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "dL",
+        "name": "<!-- lang:en -->Length Change<!-- /lang --><!-- lang:pt-BR -->Variação de Comprimento<!-- /lang --><!-- lang:es -->Cambio de Longitud<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta L"
+        },
+        "toCalc": "L0 * alpha * dT",
+        "description": "<!-- lang:en --><p>Linear expansion or contraction.</p><!-- /lang --><!-- lang:pt-BR --><p>Dilatação ou contração linear.</p><!-- /lang --><!-- lang:es --><p>Expansión o contracción lineal.</p><!-- /lang -->",
+        "defaultValue": 0.0012,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "L0",
+        "name": "<!-- lang:en -->Initial Length<!-- /lang --><!-- lang:pt-BR -->Comprimento Inicial<!-- /lang --><!-- lang:es -->Longitud Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "L_0"
+        },
+        "toCalc": "dL / (alpha * dT)",
+        "description": "<!-- lang:en --><p>Original length before heating.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento original antes do aquecimento.</p><!-- /lang --><!-- lang:es --><p>Longitud original antes del calentamiento.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "alpha",
+        "name": "<!-- lang:en -->Expansion Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente de Dilatação<!-- /lang --><!-- lang:es -->Coeficiente de Dilatación<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\alpha"
+        },
+        "toCalc": "dL / (L0 * dT)",
+        "description": "<!-- lang:en --><p>Linear thermal expansion coefficient (steel ≈ 1.2e-5 K⁻¹).</p><!-- /lang --><!-- lang:pt-BR --><p>Coeficiente de dilatação linear (aço ≈ 1,2e-5 K⁻¹).</p><!-- /lang --><!-- lang:es --><p>Coeficiente de dilatación lineal (acero ≈ 1.2e-5 K⁻¹).</p><!-- /lang -->",
+        "defaultValue": 0.000012,
+        "defaultAxis": "",
+        "defaultUnit": "1/K"
+      },
+      {
+        "id": "dT",
+        "name": "<!-- lang:en -->Temperature Change<!-- /lang --><!-- lang:pt-BR -->Variação de Temperatura<!-- /lang --><!-- lang:es -->Cambio de Temperatura<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta T"
+        },
+        "toCalc": "dL / (L0 * alpha)",
+        "description": "<!-- lang:en --><p>Temperature difference.</p><!-- /lang --><!-- lang:pt-BR --><p>Variação de temperatura.</p><!-- /lang --><!-- lang:es --><p>Diferencia de temperatura.</p><!-- /lang -->",
+        "defaultValue": 50,
+        "startDefaultValue": 0,
+        "endDefaultValue": 200,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      }
+    ]
+  },
+  {
+    "id": "mechanical-efficiency",
+    "name": "<!-- lang:en -->Mechanical Efficiency<!-- /lang --><!-- lang:pt-BR -->Rendimento Mecânico<!-- /lang --><!-- lang:es -->Rendimiento Mecánico<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\eta = \\frac{P_u}{P_t}$$"
+    },
+    "description": "<!-- lang:en --><p>Ratio of useful output power <code>Pᵤ</code> to total input power <code>Pₜ</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Razão entre a potência útil <code>Pᵤ</code> e a potência total fornecida <code>Pₜ</code>.</p><!-- /lang --><!-- lang:es --><p>Relación entre la potencia útil <code>Pᵤ</code> y la potencia total suministrada <code>Pₜ</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "energy"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "eta",
+        "name": "<!-- lang:en -->Efficiency<!-- /lang --><!-- lang:pt-BR -->Rendimento<!-- /lang --><!-- lang:es -->Rendimiento<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\eta"
+        },
+        "toCalc": "Pu / Pt",
+        "description": "<!-- lang:en --><p>Dimensionless efficiency ratio (0 to 1).</p><!-- /lang --><!-- lang:pt-BR --><p>Rendimento adimensional (0 a 1).</p><!-- /lang --><!-- lang:es --><p>Rendimiento adimensional (0 a 1).</p><!-- /lang -->",
+        "defaultValue": 0.8,
+        "defaultAxis": "Y"
+      },
+      {
+        "id": "Pu",
+        "name": "<!-- lang:en -->Useful Power<!-- /lang --><!-- lang:pt-BR -->Potência Útil<!-- /lang --><!-- lang:es -->Potencia Útil<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P_u"
+        },
+        "toCalc": "eta * Pt",
+        "description": "<!-- lang:en --><p>Power effectively converted into useful work.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência efetivamente aproveitada.</p><!-- /lang --><!-- lang:es --><p>Potencia aprovechada eficazmente.</p><!-- /lang -->",
+        "defaultValue": 80,
+        "startDefaultValue": 0,
+        "endDefaultValue": 100,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "watt (W)",
+        "quantity": "power, radiant flux"
+      },
+      {
+        "id": "Pt",
+        "name": "<!-- lang:en -->Total Power<!-- /lang --><!-- lang:pt-BR -->Potência Total<!-- /lang --><!-- lang:es -->Potencia Total<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P_t"
+        },
+        "toCalc": "Pu / eta",
+        "description": "<!-- lang:en --><p>Total power supplied to the system.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência total fornecida ao sistema.</p><!-- /lang --><!-- lang:es --><p>Potencia total suministrada al sistema.</p><!-- /lang -->",
+        "defaultValue": 100,
+        "defaultAxis": "",
+        "defaultUnit": "watt (W)",
+        "quantity": "power, radiant flux"
+      }
+    ]
+  },
+  {
+    "id": "mechanical-power",
+    "name": "<!-- lang:en -->Mechanical Power<!-- /lang --><!-- lang:pt-BR -->Potência Mecânica<!-- /lang --><!-- lang:es -->Potencia Mecánica<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$P = \\frac{W}{\\Delta t}$$"
+    },
+    "description": "<!-- lang:en --><p>Average power <code>P</code> equal to work <code>W</code> performed divided by elapsed time <code>Δt</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência média <code>P</code> igual ao trabalho <code>W</code> realizado dividido pelo intervalo de tempo <code>Δt</code>.</p><!-- /lang --><!-- lang:es --><p>Potencia media <code>P</code> igual al trabajo <code>W</code> realizado dividido por el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "energy"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P",
+        "name": "<!-- lang:en -->Power<!-- /lang --><!-- lang:pt-BR -->Potência<!-- /lang --><!-- lang:es -->Potencia<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P"
+        },
+        "toCalc": "W / dt",
+        "description": "<!-- lang:en --><p>Rate of doing work.</p><!-- /lang --><!-- lang:pt-BR --><p>Taxa de realização de trabalho.</p><!-- /lang --><!-- lang:es --><p>Rapidez con la que se realiza trabajo.</p><!-- /lang -->",
+        "defaultValue": 50,
+        "defaultAxis": "Y",
+        "defaultUnit": "watt (W)",
+        "quantity": "power, radiant flux"
+      },
+      {
+        "id": "W",
+        "name": "<!-- lang:en -->Work<!-- /lang --><!-- lang:pt-BR -->Trabalho<!-- /lang --><!-- lang:es -->Trabajo<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "W"
+        },
+        "toCalc": "P * dt",
+        "description": "<!-- lang:en --><p>Total mechanical work.</p><!-- /lang --><!-- lang:pt-BR --><p>Trabalho mecânico total.</p><!-- /lang --><!-- lang:es --><p>Trabajo mecánico total.</p><!-- /lang -->",
+        "defaultValue": 500,
+        "startDefaultValue": 0,
+        "endDefaultValue": 1000,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "dt",
+        "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta t"
+        },
+        "toCalc": "W / P",
+        "description": "<!-- lang:en --><p>Duration of work transfer.</p><!-- /lang --><!-- lang:pt-BR --><p>Duração da realização do trabalho.</p><!-- /lang --><!-- lang:es --><p>Duración de la transferencia de trabajo.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "defaultAxis": "",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      }
+    ]
+  },
+  {
+    "id": "mechanical-work",
+    "name": "<!-- lang:en -->Mechanical Work<!-- /lang --><!-- lang:pt-BR -->Trabalho Mecânico<!-- /lang --><!-- lang:es -->Trabajo Mecánico<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$W = F \\cdot d$$"
+    },
+    "description": "<!-- lang:en --><p>Work <code>W</code> done by a constant force <code>F</code> acting along a displacement <code>d</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Trabalho <code>W</code> realizado por uma força constante <code>F</code> ao longo de um deslocamento <code>d</code>.</p><!-- /lang --><!-- lang:es --><p>Trabajo <code>W</code> realizado por una fuerza constante <code>F</code> a lo largo de un desplazamiento <code>d</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "energy"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "W",
+        "name": "<!-- lang:en -->Work<!-- /lang --><!-- lang:pt-BR -->Trabalho<!-- /lang --><!-- lang:es -->Trabajo<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "W"
+        },
+        "toCalc": "F * d",
+        "description": "<!-- lang:en --><p>Mechanical work transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Trabalho mecânico realizado.</p><!-- /lang --><!-- lang:es --><p>Trabajo mecánico realizado.</p><!-- /lang -->",
+        "defaultValue": 100,
+        "defaultAxis": "Y",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "F",
+        "name": "<!-- lang:en -->Force<!-- /lang --><!-- lang:pt-BR -->Força<!-- /lang --><!-- lang:es -->Fuerza<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "F"
+        },
+        "toCalc": "W / d",
+        "description": "<!-- lang:en --><p>Constant force parallel to motion.</p><!-- /lang --><!-- lang:pt-BR --><p>Força constante paralela ao movimento.</p><!-- /lang --><!-- lang:es --><p>Fuerza constante paralela al movimiento.</p><!-- /lang -->",
+        "defaultValue": 20,
+        "defaultAxis": "",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "d",
+        "name": "<!-- lang:en -->Distance<!-- /lang --><!-- lang:pt-BR -->Distância<!-- /lang --><!-- lang:es -->Distancia<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "d"
+        },
+        "toCalc": "W / F",
+        "description": "<!-- lang:en --><p>Displacement in the direction of force.</p><!-- /lang --><!-- lang:pt-BR --><p>Deslocamento na direção da força.</p><!-- /lang --><!-- lang:es --><p>Desplazamiento en la dirección de la fuerza.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      }
+    ]
+  },
+  {
     "id": "newtons-second-law",
     "name": "<!-- lang:en -->Newton's Second Law<!-- /lang --><!-- lang:pt-BR -->Segunda Lei de Newton<!-- /lang --><!-- lang:es -->Segunda Ley de Newton<!-- /lang -->",
     "mathValue": {
@@ -843,6 +1892,149 @@
       }
     ],
     "tags": ["physics", "electricity", "circuits"]
+  },
+  {
+    "id": "period-frequency",
+    "name": "<!-- lang:en -->Period and Frequency<!-- /lang --><!-- lang:pt-BR -->Período e Frequência<!-- /lang --><!-- lang:es -->Período y Frecuencia<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$T = \\frac{1}{f}$$"
+    },
+    "description": "<!-- lang:en --><p>Inverse relationship between oscillation period <code>T</code> and frequency <code>f</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relação inversa entre o período de oscilação <code>T</code> e a frequência <code>f</code>.</p><!-- /lang --><!-- lang:es --><p>Relación inversa entre el período de oscilación <code>T</code> y la frecuencia <code>f</code>.</p><!-- /lang -->",
+    "tags": ["physics", "kinematics", "waves"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "T",
+        "name": "<!-- lang:en -->Period<!-- /lang --><!-- lang:pt-BR -->Período<!-- /lang --><!-- lang:es -->Período<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "T"
+        },
+        "toCalc": "1 / f",
+        "description": "<!-- lang:en --><p>Duration of one complete cycle.</p><!-- /lang --><!-- lang:pt-BR --><p>Duração de um ciclo completo.</p><!-- /lang --><!-- lang:es --><p>Duración de un ciclo completo.</p><!-- /lang -->",
+        "defaultValue": 0.5,
+        "defaultAxis": "Y",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      },
+      {
+        "id": "f",
+        "name": "<!-- lang:en -->Frequency<!-- /lang --><!-- lang:pt-BR -->Frequência<!-- /lang --><!-- lang:es -->Frecuencia<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "f"
+        },
+        "toCalc": "1 / T",
+        "description": "<!-- lang:en --><p>Number of cycles per second.</p><!-- /lang --><!-- lang:pt-BR --><p>Número de ciclos por segundo.</p><!-- /lang --><!-- lang:es --><p>Número de ciclos por segundo.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "startDefaultValue": 0.5,
+        "endDefaultValue": 10,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "hertz (Hz)",
+        "quantity": "frequency"
+      }
+    ]
+  },
+  {
+    "id": "plane-mirror-association",
+    "name": "<!-- lang:en -->Plane Mirror Association<!-- /lang --><!-- lang:pt-BR -->Associação de Espelhos Planos<!-- /lang --><!-- lang:es -->Asociación de Espejos Planos<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$N = \\frac{360^\\circ}{\\alpha} - 1$$"
+    },
+    "description": "<!-- lang:en --><p>Number of images <code>N</code> formed by two plane mirrors inclined at angle <code>α</code> (in degrees).</p><!-- /lang --><!-- lang:pt-BR --><p>Número de imagens <code>N</code> formadas por dois espelhos planos inclinados entre si por um ângulo <code>α</code> (em graus).</p><!-- /lang --><!-- lang:es --><p>Número de imágenes <code>N</code> formadas por dos espejos planos inclinados a un ángulo <code>α</code> (en grados).</p><!-- /lang -->",
+    "tags": ["physics", "optics", "mirrors"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "N",
+        "name": "<!-- lang:en -->Number of Images<!-- /lang --><!-- lang:pt-BR -->Número de Imagens<!-- /lang --><!-- lang:es -->Número de Imágenes<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "N"
+        },
+        "toCalc": "(360 / alpha) - 1",
+        "description": "<!-- lang:en --><p>Total images formed between the mirrors.</p><!-- /lang --><!-- lang:pt-BR --><p>Total de imagens formadas entre os espelhos.</p><!-- /lang --><!-- lang:es --><p>Total de imágenes formadas entre los espejos.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "defaultAxis": "Y"
+      },
+      {
+        "id": "alpha",
+        "name": "<!-- lang:en -->Angle Between Mirrors<!-- /lang --><!-- lang:pt-BR -->Ângulo entre Espelhos<!-- /lang --><!-- lang:es -->Ángulo entre Espejos<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\alpha"
+        },
+        "toCalc": "360 / (N + 1)",
+        "description": "<!-- lang:en --><p>Angle between the two mirrors in degrees.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo entre os dois espelhos em graus.</p><!-- /lang --><!-- lang:es --><p>Ángulo entre los dos espejos en grados.</p><!-- /lang -->",
+        "defaultValue": 60,
+        "startDefaultValue": 30,
+        "endDefaultValue": 180,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "°"
+      }
+    ]
+  },
+  {
+    "id": "pressure-formula",
+    "name": "<!-- lang:en -->Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão<!-- /lang --><!-- lang:es -->Presión<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$P = \\frac{F}{A}$$"
+    },
+    "description": "<!-- lang:en --><p>Pressure <code>P</code> exerted by a perpendicular force <code>F</code> distributed over surface area <code>A</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão <code>P</code> exercida por uma força perpendicular <code>F</code> distribuída sobre uma área <code>A</code>.</p><!-- /lang --><!-- lang:es --><p>Presión <code>P</code> ejercida por una fuerza perpendicular <code>F</code> distribuida sobre un área <code>A</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "hydrostatics"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P",
+        "name": "<!-- lang:en -->Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão<!-- /lang --><!-- lang:es -->Presión<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P"
+        },
+        "toCalc": "F / A",
+        "description": "<!-- lang:en --><p>Force per unit area.</p><!-- /lang --><!-- lang:pt-BR --><p>Força por unidade de área.</p><!-- /lang --><!-- lang:es --><p>Fuerza por unidad de área.</p><!-- /lang -->",
+        "defaultValue": 50,
+        "defaultAxis": "Y",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "F",
+        "name": "<!-- lang:en -->Force<!-- /lang --><!-- lang:pt-BR -->Força<!-- /lang --><!-- lang:es -->Fuerza<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "F"
+        },
+        "toCalc": "P * A",
+        "description": "<!-- lang:en --><p>Normal force applied to the surface.</p><!-- /lang --><!-- lang:pt-BR --><p>Força normal aplicada à superfície.</p><!-- /lang --><!-- lang:es --><p>Fuerza normal aplicada sobre la superficie.</p><!-- /lang -->",
+        "defaultValue": 100,
+        "startDefaultValue": 0,
+        "endDefaultValue": 200,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "newton (N)",
+        "quantity": "force"
+      },
+      {
+        "id": "A",
+        "name": "<!-- lang:en -->Area<!-- /lang --><!-- lang:pt-BR -->Área<!-- /lang --><!-- lang:es -->Área<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "A"
+        },
+        "toCalc": "F / P",
+        "description": "<!-- lang:en --><p>Contact surface area.</p><!-- /lang --><!-- lang:pt-BR --><p>Área da superfície de contato.</p><!-- /lang --><!-- lang:es --><p>Área de la superficie de contacto.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "square meter (m²)",
+        "quantity": "area"
+      }
+    ]
   },
   {
     "id": "pythagorean-theorem",
@@ -977,6 +2169,185 @@
     "tags": ["algebra", "quadratic", "math"]
   },
   {
+    "id": "refraction-wave-speed",
+    "name": "<!-- lang:en -->Refraction and Wave Speed<!-- /lang --><!-- lang:pt-BR -->Refração e Velocidade da Luz<!-- /lang --><!-- lang:es -->Refracción y Velocidad de la Luz<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$\\frac{n_2}{n_1} = \\frac{v_1}{v_2}$$"
+    },
+    "description": "<!-- lang:en --><p>Relates the refractive indices <code>n₁</code>, <code>n₂</code> of two optical media to light speeds <code>v₁</code>, <code>v₂</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona os índices de refração <code>n₁</code>, <code>n₂</code> de dois meios ópticos às velocidades da luz <code>v₁</code>, <code>v₂</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona los índices de refracción <code>n₁</code>, <code>n₂</code> de dos medios ópticos con las velocidades de la luz <code>v₁</code>, <code>v₂</code>.</p><!-- /lang -->",
+    "tags": ["physics", "optics", "refraction"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "n2",
+        "name": "<!-- lang:en -->Refractive Index 2<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 2<!-- /lang --><!-- lang:es -->Índice de Refracción 2<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "n_2"
+        },
+        "toCalc": "(v1 / v2) * n1",
+        "description": "<!-- lang:en --><p>Refractive index of medium 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio 2.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio 2.</p><!-- /lang -->",
+        "defaultValue": 1.5,
+        "defaultAxis": "Y"
+      },
+      {
+        "id": "n1",
+        "name": "<!-- lang:en -->Refractive Index 1<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 1<!-- /lang --><!-- lang:es -->Índice de Refracción 1<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "n_1"
+        },
+        "toCalc": "(v2 / v1) * n2",
+        "description": "<!-- lang:en --><p>Refractive index of medium 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio 1.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio 1.</p><!-- /lang -->",
+        "defaultValue": 1,
+        "defaultAxis": ""
+      },
+      {
+        "id": "v1",
+        "name": "<!-- lang:en -->Speed in Medium 1<!-- /lang --><!-- lang:pt-BR -->Velocidade no Meio 1<!-- /lang --><!-- lang:es -->Velocidad en el Medio 1<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "v_1"
+        },
+        "toCalc": "(n2 / n1) * v2",
+        "description": "<!-- lang:en --><p>Speed of light in medium 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade da luz no meio 1.</p><!-- /lang --><!-- lang:es --><p>Velocidad de la luz en el medio 1.</p><!-- /lang -->",
+        "defaultValue": 300000,
+        "defaultAxis": "",
+        "defaultUnit": "km/s"
+      },
+      {
+        "id": "v2",
+        "name": "<!-- lang:en -->Speed in Medium 2<!-- /lang --><!-- lang:pt-BR -->Velocidade no Meio 2<!-- /lang --><!-- lang:es -->Velocidad en el Medio 2<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "v_2"
+        },
+        "toCalc": "(n1 / n2) * v1",
+        "description": "<!-- lang:en --><p>Speed of light in medium 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade da luz no meio 2.</p><!-- /lang --><!-- lang:es --><p>Velocidad de la luz en el medio 2.</p><!-- /lang -->",
+        "defaultValue": 200000,
+        "startDefaultValue": 100000,
+        "endDefaultValue": 300000,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "km/s"
+      }
+    ]
+  },
+  {
+    "id": "refractive-index",
+    "name": "<!-- lang:en -->Absolute Refractive Index<!-- /lang --><!-- lang:pt-BR -->Índice de Refração Absoluto<!-- /lang --><!-- lang:es -->Índice de Refracción Absoluto<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$n = \\frac{c}{v}$$"
+    },
+    "description": "<!-- lang:en --><p>Ratio of the speed of light in vacuum (<code>c ≈ 299,792,458 m/s</code>) to the speed of light <code>v</code> in a medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Razão entre a velocidade da luz no vácuo (<code>c ≈ 299.792.458 m/s</code>) e a velocidade da luz <code>v</code> em um meio.</p><!-- /lang --><!-- lang:es --><p>Relación entre la velocidad de la luz en el vacío (<code>c ≈ 299,792,458 m/s</code>) y la velocidad de la luz <code>v</code> en un medio.</p><!-- /lang -->",
+    "tags": ["physics", "optics", "refraction"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "n",
+        "name": "<!-- lang:en -->Refractive Index<!-- /lang --><!-- lang:pt-BR -->Índice de Refração<!-- /lang --><!-- lang:es -->Índice de Refracción<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "n"
+        },
+        "toCalc": "299792458 / v",
+        "description": "<!-- lang:en --><p>Dimensionless refractive index of the medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração adimensional do meio.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción adimensional del medio.</p><!-- /lang -->",
+        "defaultValue": 1.5,
+        "defaultAxis": "Y"
+      },
+      {
+        "id": "v",
+        "name": "<!-- lang:en -->Light Speed in Medium<!-- /lang --><!-- lang:pt-BR -->Velocidade da Luz no Meio<!-- /lang --><!-- lang:es -->Velocidad de la Luz en el Medio<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "v"
+        },
+        "toCalc": "299792458 / n",
+        "description": "<!-- lang:en --><p>Speed of light propagating in the medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade da luz propagando-se no meio.</p><!-- /lang --><!-- lang:es --><p>Velocidad de la luz propagándose en el medio.</p><!-- /lang -->",
+        "defaultValue": 199861638.67,
+        "startDefaultValue": 100000000,
+        "endDefaultValue": 299792458,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      }
+    ]
+  },
+  {
+    "id": "sensible-heat",
+    "name": "<!-- lang:en -->Sensible Heat<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor Sensível<!-- /lang --><!-- lang:es -->Calor Sensible<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$Q = m \\cdot c \\cdot \\Delta T$$"
+    },
+    "description": "<!-- lang:en --><p>Thermal energy <code>Q</code> required to change the temperature of mass <code>m</code> with specific heat <code>c</code> by <code>ΔT</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia térmica <code>Q</code> necessária para variar em <code>ΔT</code> a temperatura de uma massa <code>m</code> com calor específico <code>c</code>.</p><!-- /lang --><!-- lang:es --><p>Energía térmica <code>Q</code> necesaria para cambiar en <code>ΔT</code> la temperatura de una masa <code>m</code> con calor específico <code>c</code>.</p><!-- /lang -->",
+    "tags": ["physics", "thermodynamics", "heat"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "Q",
+        "name": "<!-- lang:en -->Heat Energy<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor<!-- /lang --><!-- lang:es -->Cantidad de Calor<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "Q"
+        },
+        "toCalc": "m * c * dT",
+        "description": "<!-- lang:en --><p>Thermal energy transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia térmica transferida.</p><!-- /lang --><!-- lang:es --><p>Energía térmica transferida.</p><!-- /lang -->",
+        "defaultValue": 41860,
+        "defaultAxis": "Y",
+        "defaultUnit": "joule (J)",
+        "quantity": "energy, work, amount of heat"
+      },
+      {
+        "id": "m",
+        "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "m"
+        },
+        "toCalc": "Q / (c * dT)",
+        "description": "<!-- lang:en --><p>Mass of the substance.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa da substância.</p><!-- /lang --><!-- lang:es --><p>Masa de la sustancia.</p><!-- /lang -->",
+        "defaultValue": 1,
+        "defaultAxis": "",
+        "defaultUnit": "kilogram (kg)",
+        "quantity": "mass"
+      },
+      {
+        "id": "c",
+        "name": "<!-- lang:en -->Specific Heat<!-- /lang --><!-- lang:pt-BR -->Calor Específico<!-- /lang --><!-- lang:es -->Calor Específico<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "c"
+        },
+        "toCalc": "Q / (m * dT)",
+        "description": "<!-- lang:en --><p>Specific heat capacity (water ≈ 4186 J/(kg·K)).</p><!-- /lang --><!-- lang:pt-BR --><p>Calor específico (água ≈ 4186 J/(kg·K)).</p><!-- /lang --><!-- lang:es --><p>Calor específico (agua ≈ 4186 J/(kg·K)).</p><!-- /lang -->",
+        "defaultValue": 4186,
+        "defaultAxis": "",
+        "defaultUnit": "J/(kg·K)"
+      },
+      {
+        "id": "dT",
+        "name": "<!-- lang:en -->Temperature Change<!-- /lang --><!-- lang:pt-BR -->Variação de Temperatura<!-- /lang --><!-- lang:es -->Cambio de Temperatura<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\Delta T"
+        },
+        "toCalc": "Q / (m * c)",
+        "description": "<!-- lang:en --><p>Change in temperature.</p><!-- /lang --><!-- lang:pt-BR --><p>Variação de temperatura.</p><!-- /lang --><!-- lang:es --><p>Variación de temperatura.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 50,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "kelvin (K)",
+        "quantity": "thermodynamic temperature"
+      }
+    ]
+  },
+  {
     "id": "simple-pendulum-period",
     "name": "<!-- lang:en -->Simple Pendulum Period<!-- /lang --><!-- lang:pt-BR -->Período do Pêndulo Simples<!-- /lang --><!-- lang:es -->Período del Péndulo Simple<!-- /lang -->",
     "mathValue": {
@@ -1034,6 +2405,74 @@
     ]
   },
   {
+    "id": "snells-law",
+    "name": "<!-- lang:en -->Snell-Descartes Law<!-- /lang --><!-- lang:pt-BR -->Lei de Snell-Descartes<!-- /lang --><!-- lang:es -->Ley de Snell-Descartes<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$n_1 \\sin(\\theta_1) = n_2 \\sin(\\theta_2)$$"
+    },
+    "description": "<!-- lang:en --><p>Relates angles of incidence <code>θ₁</code> and refraction <code>θ₂</code> (in radians) to the refractive indices <code>n₁</code> and <code>n₂</code> of two media.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona os ângulos de incidência <code>θ₁</code> e refração <code>θ₂</code> (em radianos) aos índices de refração <code>n₁</code> e <code>n₂</code> de dois meios.</p><!-- /lang --><!-- lang:es --><p>Relaciona los ángulos de incidencia <code>θ₁</code> y refracción <code>θ₂</code> (en radianes) con los índices de refracción <code>n₁</code> y <code>n₂</code> de dos medios.</p><!-- /lang -->",
+    "tags": ["physics", "optics", "refraction"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "n1",
+        "name": "<!-- lang:en -->Refractive Index 1<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 1<!-- /lang --><!-- lang:es -->Índice de Refracción 1<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "n_1"
+        },
+        "toCalc": "(n2 * Math.sin(theta2)) / Math.sin(theta1)",
+        "description": "<!-- lang:en --><p>Refractive index of incident medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio de incidência.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio incidente.</p><!-- /lang -->",
+        "defaultValue": 1,
+        "defaultAxis": ""
+      },
+      {
+        "id": "theta1",
+        "name": "<!-- lang:en -->Angle of Incidence<!-- /lang --><!-- lang:pt-BR -->Ângulo de Incidência<!-- /lang --><!-- lang:es -->Ángulo de Incidencia<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\theta_1"
+        },
+        "toCalc": "Math.asin((n2 * Math.sin(theta2)) / n1)",
+        "description": "<!-- lang:en --><p>Angle of incidence in radians.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo de incidência em radianos.</p><!-- /lang --><!-- lang:es --><p>Ángulo de incidencia en radianes.</p><!-- /lang -->",
+        "defaultValue": 0.5236,
+        "startDefaultValue": 0.1,
+        "endDefaultValue": 1.4,
+        "ticksDefaultValue": 12,
+        "defaultAxis": "X",
+        "defaultUnit": "radian (rad)",
+        "quantity": "plane angle"
+      },
+      {
+        "id": "n2",
+        "name": "<!-- lang:en -->Refractive Index 2<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 2<!-- /lang --><!-- lang:es -->Índice de Refracción 2<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "n_2"
+        },
+        "toCalc": "(n1 * Math.sin(theta1)) / Math.sin(theta2)",
+        "description": "<!-- lang:en --><p>Refractive index of refracting medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio refrator.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio refractor.</p><!-- /lang -->",
+        "defaultValue": 1.5,
+        "defaultAxis": ""
+      },
+      {
+        "id": "theta2",
+        "name": "<!-- lang:en -->Angle of Refraction<!-- /lang --><!-- lang:pt-BR -->Ângulo de Refração<!-- /lang --><!-- lang:es -->Ángulo de Refracción<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\theta_2"
+        },
+        "toCalc": "Math.asin((n1 * Math.sin(theta1)) / n2)",
+        "description": "<!-- lang:en --><p>Angle of refraction in radians.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo de refração em radianos.</p><!-- /lang --><!-- lang:es --><p>Ángulo de refracción en radianes.</p><!-- /lang -->",
+        "defaultValue": 0.3398,
+        "defaultAxis": "Y",
+        "defaultUnit": "radian (rad)",
+        "quantity": "plane angle"
+      }
+    ]
+  },
+  {
     "id": "sphere-volume",
     "name": "<!-- lang:en -->Volume of a Sphere<!-- /lang --><!-- lang:pt-BR -->Volume de uma Esfera<!-- /lang --><!-- lang:es -->Volumen de una Esfera<!-- /lang -->",
     "mathValue": {
@@ -1074,6 +2513,78 @@
         "defaultUnit": "meter (m)",
         "quantity": "length",
         "description": "<!-- lang:en --><p>Radius of the sphere.</p><!-- /lang --><!-- lang:pt-BR --><p>Raio da esfera.</p><!-- /lang --><!-- lang:es --><p>Radio de la esfera.</p><!-- /lang -->"
+      }
+    ]
+  },
+  {
+    "id": "stevins-law",
+    "name": "<!-- lang:en -->Stevin's Law (Hydrostatic Pressure)<!-- /lang --><!-- lang:pt-BR -->Teorema de Stevin (Pressão Hidrostática)<!-- /lang --><!-- lang:es -->Teorema de Stevin (Presión Hidrostática)<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$P = \\rho \\cdot g \\cdot h$$"
+    },
+    "description": "<!-- lang:en --><p>Hydrostatic gauge pressure <code>P</code> at depth <code>h</code> in a fluid of density <code>ρ</code> under gravity <code>g</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão hidrostática efetiva <code>P</code> à profundidade <code>h</code> em um fluido de densidade <code>ρ</code> sob gravidade <code>g</code>.</p><!-- /lang --><!-- lang:es --><p>Presión hidrostática manométrica <code>P</code> a profundidad <code>h</code> en un fluido de densidad <code>ρ</code> bajo gravedad <code>g</code>.</p><!-- /lang -->",
+    "tags": ["physics", "dynamics", "hydrostatics"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "P",
+        "name": "<!-- lang:en -->Hydrostatic Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Hidrostática<!-- /lang --><!-- lang:es -->Presión Hidrostática<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "P"
+        },
+        "toCalc": "rho * g * h",
+        "description": "<!-- lang:en --><p>Pressure exerted by the fluid column.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão exercida pela coluna de fluido.</p><!-- /lang --><!-- lang:es --><p>Presión ejercida por la columna de fluido.</p><!-- /lang -->",
+        "defaultValue": 98100,
+        "defaultAxis": "Y",
+        "defaultUnit": "pascal (Pa)",
+        "quantity": "pressure, stress"
+      },
+      {
+        "id": "rho",
+        "name": "<!-- lang:en -->Fluid Density<!-- /lang --><!-- lang:pt-BR -->Densidade do Fluido<!-- /lang --><!-- lang:es -->Densidad del Fluido<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "\\rho"
+        },
+        "toCalc": "P / (g * h)",
+        "description": "<!-- lang:en --><p>Density of the fluid (water ≈ 1000 kg/m³).</p><!-- /lang --><!-- lang:pt-BR --><p>Densidade do fluido (água ≈ 1000 kg/m³).</p><!-- /lang --><!-- lang:es --><p>Densidad del fluido (agua ≈ 1000 kg/m³).</p><!-- /lang -->",
+        "defaultValue": 1000,
+        "defaultAxis": "",
+        "defaultUnit": "kilogram per cubic meter (kg/m³)",
+        "quantity": "mass density"
+      },
+      {
+        "id": "g",
+        "name": "<!-- lang:en -->Gravity<!-- /lang --><!-- lang:pt-BR -->Gravidade<!-- /lang --><!-- lang:es -->Gravedad<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "g"
+        },
+        "toCalc": "P / (rho * h)",
+        "description": "<!-- lang:en --><p>Gravitational acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração da gravidade.</p><!-- /lang --><!-- lang:es --><p>Aceleración de la gravedad.</p><!-- /lang -->",
+        "defaultValue": 9.81,
+        "defaultAxis": "",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "h",
+        "name": "<!-- lang:en -->Depth<!-- /lang --><!-- lang:pt-BR -->Profundidade<!-- /lang --><!-- lang:es -->Profundidad<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "h"
+        },
+        "toCalc": "P / (rho * g)",
+        "description": "<!-- lang:en --><p>Vertical depth below the surface.</p><!-- /lang --><!-- lang:pt-BR --><p>Profundidade vertical abaixo da superfície.</p><!-- /lang --><!-- lang:es --><p>Profundidad vertical bajo la superficie.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 50,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
       }
     ]
   },
@@ -1144,6 +2655,164 @@
         "defaultUnit": "meter (m)",
         "quantity": "length",
         "description": "<!-- lang:en --><p>Displacement traveled during acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Deslocamento percorrido durante a aceleração.</p><!-- /lang --><!-- lang:es --><p>Desplazamiento recorrido durante la aceleración.</p><!-- /lang -->"
+      }
+    ]
+  },
+  {
+    "id": "uniformly-accelerated-motion",
+    "name": "<!-- lang:en -->Uniformly Accelerated Motion<!-- /lang --><!-- lang:pt-BR -->Função Horária do MUV<!-- /lang --><!-- lang:es -->Posición en el MRUV<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$s = s_0 + v_0 t + \\frac{1}{2} a t^2$$"
+    },
+    "description": "<!-- lang:en --><p>Position <code>s</code> of an object under constant acceleration <code>a</code> starting from <code>s₀</code> with initial velocity <code>v₀</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Posição <code>s</code> de um corpo em movimento uniformemente variado com posição inicial <code>s₀</code>, velocidade inicial <code>v₀</code> e aceleração <code>a</code>.</p><!-- /lang --><!-- lang:es --><p>Posición <code>s</code> de un objeto con aceleración constante <code>a</code> partiendo de <code>s₀</code> con velocidad inicial <code>v₀</code>.</p><!-- /lang -->",
+    "tags": ["physics", "kinematics", "muv"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "s",
+        "name": "<!-- lang:en -->Final Position<!-- /lang --><!-- lang:pt-BR -->Posição Final<!-- /lang --><!-- lang:es -->Posición Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "s"
+        },
+        "toCalc": "s0 + v0 * t + 0.5 * a * t * t",
+        "description": "<!-- lang:en --><p>Position at time <code>t</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Posição no instante <code>t</code>.</p><!-- /lang --><!-- lang:es --><p>Posición en el instante <code>t</code>.</p><!-- /lang -->",
+        "defaultValue": 150,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "s0",
+        "name": "<!-- lang:en -->Initial Position<!-- /lang --><!-- lang:pt-BR -->Posição Inicial<!-- /lang --><!-- lang:es -->Posición Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "s_0"
+        },
+        "toCalc": "s - v0 * t - 0.5 * a * t * t",
+        "description": "<!-- lang:en --><p>Initial position at <code>t = 0</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Posição inicial em <code>t = 0</code>.</p><!-- /lang --><!-- lang:es --><p>Posición inicial en <code>t = 0</code>.</p><!-- /lang -->",
+        "defaultValue": 0,
+        "defaultAxis": "",
+        "defaultUnit": "meter (m)",
+        "quantity": "length"
+      },
+      {
+        "id": "v0",
+        "name": "<!-- lang:en -->Initial Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Inicial<!-- /lang --><!-- lang:es -->Velocidad Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "v_0"
+        },
+        "toCalc": "(s - s0 - 0.5 * a * t * t) / t",
+        "description": "<!-- lang:en --><p>Initial velocity.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade inicial.</p><!-- /lang --><!-- lang:es --><p>Velocidad inicial.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "defaultAxis": "",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "a",
+        "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "a"
+        },
+        "toCalc": "(2 * (s - s0 - v0 * t)) / (t * t)",
+        "description": "<!-- lang:en --><p>Constant acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração constante.</p><!-- /lang --><!-- lang:es --><p>Aceleración constante.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "t",
+        "name": "<!-- lang:en -->Time<!-- /lang --><!-- lang:pt-BR -->Tempo<!-- /lang --><!-- lang:es -->Tiempo<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "t"
+        },
+        "toCalc": "(-v0 + Math.sqrt(v0 * v0 + 2 * a * (s - s0))) / a",
+        "description": "<!-- lang:en --><p>Elapsed time (positive root).</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo decorrido (raiz positiva).</p><!-- /lang --><!-- lang:es --><p>Tiempo transcurrido (raíz positiva).</p><!-- /lang -->",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 15,
+        "ticksDefaultValue": 15,
+        "defaultAxis": "X",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
+      }
+    ]
+  },
+  {
+    "id": "velocity-time-equation",
+    "name": "<!-- lang:en -->Velocity-Time Equation<!-- /lang --><!-- lang:pt-BR -->Função Horária da Velocidade<!-- /lang --><!-- lang:es -->Ecuación de la Velocidad<!-- /lang -->",
+    "mathValue": {
+      "type": "stex",
+      "text": "$$v = v_0 + a \\cdot t$$"
+    },
+    "description": "<!-- lang:en --><p>Relates final velocity <code>v</code> to initial velocity <code>v₀</code>, constant acceleration <code>a</code>, and time <code>t</code> in uniformly accelerated motion.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona a velocidade final <code>v</code> à velocidade inicial <code>v₀</code>, aceleração constante <code>a</code> e tempo <code>t</code> no MUV.</p><!-- /lang --><!-- lang:es --><p>Relaciona la velocidad final <code>v</code> con la velocidad inicial <code>v₀</code>, aceleración constante <code>a</code> y tiempo <code>t</code> en el MRUV.</p><!-- /lang -->",
+    "tags": ["physics", "kinematics", "muv"],
+    "author_uid": "demo-user",
+    "variables": [
+      {
+        "id": "v",
+        "name": "<!-- lang:en -->Final Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Final<!-- /lang --><!-- lang:es -->Velocidad Final<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "v"
+        },
+        "toCalc": "v0 + a * t",
+        "description": "<!-- lang:en --><p>Final velocity after time <code>t</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade final após o tempo <code>t</code>.</p><!-- /lang --><!-- lang:es --><p>Velocidad final después del tiempo <code>t</code>.</p><!-- /lang -->",
+        "defaultValue": 25,
+        "defaultAxis": "Y",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "v0",
+        "name": "<!-- lang:en -->Initial Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Inicial<!-- /lang --><!-- lang:es -->Velocidad Inicial<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "v_0"
+        },
+        "toCalc": "v - a * t",
+        "description": "<!-- lang:en --><p>Initial velocity at <code>t = 0</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade inicial em <code>t = 0</code>.</p><!-- /lang --><!-- lang:es --><p>Velocidad inicial en <code>t = 0</code>.</p><!-- /lang -->",
+        "defaultValue": 5,
+        "defaultAxis": "",
+        "defaultUnit": "meter per second (m/s)",
+        "quantity": "speed, velocity"
+      },
+      {
+        "id": "a",
+        "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "a"
+        },
+        "toCalc": "(v - v0) / t",
+        "description": "<!-- lang:en --><p>Constant acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração constante.</p><!-- /lang --><!-- lang:es --><p>Aceleración constante.</p><!-- /lang -->",
+        "defaultValue": 2,
+        "defaultAxis": "",
+        "defaultUnit": "meter per second squared (m/s²)",
+        "quantity": "acceleration"
+      },
+      {
+        "id": "t",
+        "name": "<!-- lang:en -->Time<!-- /lang --><!-- lang:pt-BR -->Tempo<!-- /lang --><!-- lang:es -->Tiempo<!-- /lang -->",
+        "mathValue": {
+          "type": "stex",
+          "text": "t"
+        },
+        "toCalc": "(v - v0) / a",
+        "description": "<!-- lang:en --><p>Elapsed time.</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo decorrido.</p><!-- /lang --><!-- lang:es --><p>Tiempo transcurrido.</p><!-- /lang -->",
+        "defaultValue": 10,
+        "startDefaultValue": 0,
+        "endDefaultValue": 20,
+        "ticksDefaultValue": 10,
+        "defaultAxis": "X",
+        "defaultUnit": "second (s)",
+        "quantity": "time"
       }
     ]
   },

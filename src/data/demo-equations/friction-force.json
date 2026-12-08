@@ -1,0 +1,56 @@
+{
+  "id": "friction-force",
+  "name": "<!-- lang:en -->Friction Force<!-- /lang --><!-- lang:pt-BR -->Força de Atrito<!-- /lang --><!-- lang:es -->Fuerza de Fricción<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$F_a = \\mu \\cdot N$$"
+  },
+  "description": "<!-- lang:en --><p>Relates friction force <code>Fₐ</code> to the coefficient of friction <code>μ</code> and normal force <code>N</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona a força de atrito <code>Fₐ</code> ao coeficiente de atrito <code>μ</code> e à força normal <code>N</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona la fuerza de fricción <code>Fₐ</code> con el coeficiente de rozamiento <code>μ</code> y la fuerza normal <code>N</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "mechanics"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "Fa",
+      "name": "<!-- lang:en -->Friction Force<!-- /lang --><!-- lang:pt-BR -->Força de Atrito<!-- /lang --><!-- lang:es -->Fuerza de Fricción<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "F_a"
+      },
+      "toCalc": "mu * N",
+      "description": "<!-- lang:en --><p>Opposing friction force.</p><!-- /lang --><!-- lang:pt-BR --><p>Força de atrito que se opõe ao movimento.</p><!-- /lang --><!-- lang:es --><p>Fuerza de fricción opuesta al movimiento.</p><!-- /lang -->",
+      "defaultValue": 15,
+      "defaultAxis": "Y",
+      "defaultUnit": "newton (N)",
+      "quantity": "force"
+    },
+    {
+      "id": "mu",
+      "name": "<!-- lang:en -->Friction Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente de Atrito<!-- /lang --><!-- lang:es -->Coeficiente de Fricción<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\mu"
+      },
+      "toCalc": "Fa / N",
+      "description": "<!-- lang:en --><p>Dimensionless coefficient of friction.</p><!-- /lang --><!-- lang:pt-BR --><p>Coeficiente adimensional de atrito.</p><!-- /lang --><!-- lang:es --><p>Coeficiente adimensional de rozamiento.</p><!-- /lang -->",
+      "defaultValue": 0.3,
+      "defaultAxis": ""
+    },
+    {
+      "id": "N",
+      "name": "<!-- lang:en -->Normal Force<!-- /lang --><!-- lang:pt-BR -->Força Normal<!-- /lang --><!-- lang:es -->Fuerza Normal<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "N"
+      },
+      "toCalc": "Fa / mu",
+      "description": "<!-- lang:en --><p>Perpendicular contact force.</p><!-- /lang --><!-- lang:pt-BR --><p>Força de contato perpendicular à superfície.</p><!-- /lang --><!-- lang:es --><p>Fuerza de contacto perpendicular a la superficie.</p><!-- /lang -->",
+      "defaultValue": 50,
+      "startDefaultValue": 0,
+      "endDefaultValue": 100,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "newton (N)",
+      "quantity": "force"
+    }
+  ]
+}

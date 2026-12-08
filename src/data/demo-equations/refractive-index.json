@@ -1,0 +1,42 @@
+{
+  "id": "refractive-index",
+  "name": "<!-- lang:en -->Absolute Refractive Index<!-- /lang --><!-- lang:pt-BR -->Índice de Refração Absoluto<!-- /lang --><!-- lang:es -->Índice de Refracción Absoluto<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$n = \\frac{c}{v}$$"
+  },
+  "description": "<!-- lang:en --><p>Ratio of the speed of light in vacuum (<code>c ≈ 299,792,458 m/s</code>) to the speed of light <code>v</code> in a medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Razão entre a velocidade da luz no vácuo (<code>c ≈ 299.792.458 m/s</code>) e a velocidade da luz <code>v</code> em um meio.</p><!-- /lang --><!-- lang:es --><p>Relación entre la velocidad de la luz en el vacío (<code>c ≈ 299,792,458 m/s</code>) y la velocidad de la luz <code>v</code> en un medio.</p><!-- /lang -->",
+  "tags": ["physics", "optics", "refraction"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "n",
+      "name": "<!-- lang:en -->Refractive Index<!-- /lang --><!-- lang:pt-BR -->Índice de Refração<!-- /lang --><!-- lang:es -->Índice de Refracción<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "n"
+      },
+      "toCalc": "299792458 / v",
+      "description": "<!-- lang:en --><p>Dimensionless refractive index of the medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração adimensional do meio.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción adimensional del medio.</p><!-- /lang -->",
+      "defaultValue": 1.5,
+      "defaultAxis": "Y"
+    },
+    {
+      "id": "v",
+      "name": "<!-- lang:en -->Light Speed in Medium<!-- /lang --><!-- lang:pt-BR -->Velocidade da Luz no Meio<!-- /lang --><!-- lang:es -->Velocidad de la Luz en el Medio<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "v"
+      },
+      "toCalc": "299792458 / n",
+      "description": "<!-- lang:en --><p>Speed of light propagating in the medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade da luz propagando-se no meio.</p><!-- /lang --><!-- lang:es --><p>Velocidad de la luz propagándose en el medio.</p><!-- /lang -->",
+      "defaultValue": 199861638.67,
+      "startDefaultValue": 100000000,
+      "endDefaultValue": 299792458,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    }
+  ]
+}

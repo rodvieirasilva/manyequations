@@ -1,0 +1,72 @@
+{
+  "id": "boyles-law",
+  "name": "<!-- lang:en -->Boyle's Law (Isothermal)<!-- /lang --><!-- lang:pt-BR -->Transformação Isotérmica (Lei de Boyle)<!-- /lang --><!-- lang:es -->Ley de Boyle (Isotérmica)<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$P_1 \\cdot V_1 = P_2 \\cdot V_2$$"
+  },
+  "description": "<!-- lang:en --><p>At constant temperature, the pressure <code>P</code> and volume <code>V</code> of a fixed amount of ideal gas are inversely proportional.</p><!-- /lang --><!-- lang:pt-BR --><p>A temperatura constante, a pressão <code>P</code> e o volume <code>V</code> de uma massa fixa de gás ideal são inversamente proporcionais.</p><!-- /lang --><!-- lang:es --><p>A temperatura constante, la presión <code>P</code> y el volumen <code>V</code> de una cantidad fija de gas ideal son inversamente proporcionales.</p><!-- /lang -->",
+  "tags": ["physics", "thermodynamics", "gases"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "P1",
+      "name": "<!-- lang:en -->Initial Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Inicial<!-- /lang --><!-- lang:es -->Presión Inicial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "P_1"
+      },
+      "toCalc": "(P2 * V2) / V1",
+      "description": "<!-- lang:en --><p>Pressure in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Presión en el estado inicial.</p><!-- /lang -->",
+      "defaultValue": 100000,
+      "defaultAxis": "",
+      "defaultUnit": "pascal (Pa)",
+      "quantity": "pressure, stress"
+    },
+    {
+      "id": "V1",
+      "name": "<!-- lang:en -->Initial Volume<!-- /lang --><!-- lang:pt-BR -->Volume Inicial<!-- /lang --><!-- lang:es -->Volumen Inicial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "V_1"
+      },
+      "toCalc": "(P2 * V2) / P1",
+      "description": "<!-- lang:en --><p>Volume in state 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume no estado inicial.</p><!-- /lang --><!-- lang:es --><p>Volumen en el estado inicial.</p><!-- /lang -->",
+      "defaultValue": 4,
+      "defaultAxis": "",
+      "defaultUnit": "cubic meter (m³)",
+      "quantity": "volume"
+    },
+    {
+      "id": "P2",
+      "name": "<!-- lang:en -->Final Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão Final<!-- /lang --><!-- lang:es -->Presión Final<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "P_2"
+      },
+      "toCalc": "(P1 * V1) / V2",
+      "description": "<!-- lang:en --><p>Pressure in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão no estado final.</p><!-- /lang --><!-- lang:es --><p>Presión en el estado final.</p><!-- /lang -->",
+      "defaultValue": 200000,
+      "defaultAxis": "Y",
+      "defaultUnit": "pascal (Pa)",
+      "quantity": "pressure, stress"
+    },
+    {
+      "id": "V2",
+      "name": "<!-- lang:en -->Final Volume<!-- /lang --><!-- lang:pt-BR -->Volume Final<!-- /lang --><!-- lang:es -->Volumen Final<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "V_2"
+      },
+      "toCalc": "(P1 * V1) / P2",
+      "description": "<!-- lang:en --><p>Volume in state 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume no estado final.</p><!-- /lang --><!-- lang:es --><p>Volumen en el estado final.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "startDefaultValue": 1,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "cubic meter (m³)",
+      "quantity": "volume"
+    }
+  ]
+}

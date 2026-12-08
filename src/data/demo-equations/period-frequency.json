@@ -1,0 +1,44 @@
+{
+  "id": "period-frequency",
+  "name": "<!-- lang:en -->Period and Frequency<!-- /lang --><!-- lang:pt-BR -->Período e Frequência<!-- /lang --><!-- lang:es -->Período y Frecuencia<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$T = \\frac{1}{f}$$"
+  },
+  "description": "<!-- lang:en --><p>Inverse relationship between oscillation period <code>T</code> and frequency <code>f</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relação inversa entre o período de oscilação <code>T</code> e a frequência <code>f</code>.</p><!-- /lang --><!-- lang:es --><p>Relación inversa entre el período de oscilación <code>T</code> y la frecuencia <code>f</code>.</p><!-- /lang -->",
+  "tags": ["physics", "kinematics", "waves"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "T",
+      "name": "<!-- lang:en -->Period<!-- /lang --><!-- lang:pt-BR -->Período<!-- /lang --><!-- lang:es -->Período<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "T"
+      },
+      "toCalc": "1 / f",
+      "description": "<!-- lang:en --><p>Duration of one complete cycle.</p><!-- /lang --><!-- lang:pt-BR --><p>Duração de um ciclo completo.</p><!-- /lang --><!-- lang:es --><p>Duración de un ciclo completo.</p><!-- /lang -->",
+      "defaultValue": 0.5,
+      "defaultAxis": "Y",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    },
+    {
+      "id": "f",
+      "name": "<!-- lang:en -->Frequency<!-- /lang --><!-- lang:pt-BR -->Frequência<!-- /lang --><!-- lang:es -->Frecuencia<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "f"
+      },
+      "toCalc": "1 / T",
+      "description": "<!-- lang:en --><p>Number of cycles per second.</p><!-- /lang --><!-- lang:pt-BR --><p>Número de ciclos por segundo.</p><!-- /lang --><!-- lang:es --><p>Número de ciclos por segundo.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "startDefaultValue": 0.5,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "hertz (Hz)",
+      "quantity": "frequency"
+    }
+  ]
+}

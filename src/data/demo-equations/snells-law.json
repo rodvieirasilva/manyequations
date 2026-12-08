@@ -1,0 +1,68 @@
+{
+  "id": "snells-law",
+  "name": "<!-- lang:en -->Snell-Descartes Law<!-- /lang --><!-- lang:pt-BR -->Lei de Snell-Descartes<!-- /lang --><!-- lang:es -->Ley de Snell-Descartes<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$n_1 \\sin(\\theta_1) = n_2 \\sin(\\theta_2)$$"
+  },
+  "description": "<!-- lang:en --><p>Relates angles of incidence <code>θ₁</code> and refraction <code>θ₂</code> (in radians) to the refractive indices <code>n₁</code> and <code>n₂</code> of two media.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona os ângulos de incidência <code>θ₁</code> e refração <code>θ₂</code> (em radianos) aos índices de refração <code>n₁</code> e <code>n₂</code> de dois meios.</p><!-- /lang --><!-- lang:es --><p>Relaciona los ángulos de incidencia <code>θ₁</code> y refracción <code>θ₂</code> (en radianes) con los índices de refracción <code>n₁</code> y <code>n₂</code> de dos medios.</p><!-- /lang -->",
+  "tags": ["physics", "optics", "refraction"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "n1",
+      "name": "<!-- lang:en -->Refractive Index 1<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 1<!-- /lang --><!-- lang:es -->Índice de Refracción 1<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "n_1"
+      },
+      "toCalc": "(n2 * Math.sin(theta2)) / Math.sin(theta1)",
+      "description": "<!-- lang:en --><p>Refractive index of incident medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio de incidência.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio incidente.</p><!-- /lang -->",
+      "defaultValue": 1,
+      "defaultAxis": ""
+    },
+    {
+      "id": "theta1",
+      "name": "<!-- lang:en -->Angle of Incidence<!-- /lang --><!-- lang:pt-BR -->Ângulo de Incidência<!-- /lang --><!-- lang:es -->Ángulo de Incidencia<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\theta_1"
+      },
+      "toCalc": "Math.asin((n2 * Math.sin(theta2)) / n1)",
+      "description": "<!-- lang:en --><p>Angle of incidence in radians.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo de incidência em radianos.</p><!-- /lang --><!-- lang:es --><p>Ángulo de incidencia en radianes.</p><!-- /lang -->",
+      "defaultValue": 0.5236,
+      "startDefaultValue": 0.1,
+      "endDefaultValue": 1.4,
+      "ticksDefaultValue": 12,
+      "defaultAxis": "X",
+      "defaultUnit": "radian (rad)",
+      "quantity": "plane angle"
+    },
+    {
+      "id": "n2",
+      "name": "<!-- lang:en -->Refractive Index 2<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 2<!-- /lang --><!-- lang:es -->Índice de Refracción 2<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "n_2"
+      },
+      "toCalc": "(n1 * Math.sin(theta1)) / Math.sin(theta2)",
+      "description": "<!-- lang:en --><p>Refractive index of refracting medium.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio refrator.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio refractor.</p><!-- /lang -->",
+      "defaultValue": 1.5,
+      "defaultAxis": ""
+    },
+    {
+      "id": "theta2",
+      "name": "<!-- lang:en -->Angle of Refraction<!-- /lang --><!-- lang:pt-BR -->Ângulo de Refração<!-- /lang --><!-- lang:es -->Ángulo de Refracción<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\theta_2"
+      },
+      "toCalc": "Math.asin((n1 * Math.sin(theta1)) / n2)",
+      "description": "<!-- lang:en --><p>Angle of refraction in radians.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo de refração em radianos.</p><!-- /lang --><!-- lang:es --><p>Ángulo de refracción en radianes.</p><!-- /lang -->",
+      "defaultValue": 0.3398,
+      "defaultAxis": "Y",
+      "defaultUnit": "radian (rad)",
+      "quantity": "plane angle"
+    }
+  ]
+}

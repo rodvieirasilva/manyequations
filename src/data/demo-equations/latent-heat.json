@@ -1,0 +1,57 @@
+{
+  "id": "latent-heat",
+  "name": "<!-- lang:en -->Latent Heat<!-- /lang --><!-- lang:pt-BR -->Calor Latente<!-- /lang --><!-- lang:es -->Calor Latente<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$Q = m \\cdot L$$"
+  },
+  "description": "<!-- lang:en --><p>Heat <code>Q</code> absorbed or released during a phase change of mass <code>m</code> with specific latent heat <code>L</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Calor <code>Q</code> absorvido ou liberado durante a mudança de estado físico de uma massa <code>m</code> com calor latente <code>L</code>.</p><!-- /lang --><!-- lang:es --><p>Calor <code>Q</code> absorbido o liberado durante el cambio de fase de una masa <code>m</code> con calor latente <code>L</code>.</p><!-- /lang -->",
+  "tags": ["physics", "thermodynamics", "heat"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "Q",
+      "name": "<!-- lang:en -->Heat Energy<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor<!-- /lang --><!-- lang:es -->Cantidad de Calor<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "Q"
+      },
+      "toCalc": "m * L",
+      "description": "<!-- lang:en --><p>Total heat for phase transition.</p><!-- /lang --><!-- lang:pt-BR --><p>Calor total para mudança de fase.</p><!-- /lang --><!-- lang:es --><p>Calor total para el cambio de fase.</p><!-- /lang -->",
+      "defaultValue": 334000,
+      "defaultAxis": "Y",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, amount of heat"
+    },
+    {
+      "id": "m",
+      "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "m"
+      },
+      "toCalc": "Q / L",
+      "description": "<!-- lang:en --><p>Mass undergoing phase change.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa em mudança de estado.</p><!-- /lang --><!-- lang:es --><p>Masa que cambia de fase.</p><!-- /lang -->",
+      "defaultValue": 1,
+      "startDefaultValue": 0,
+      "endDefaultValue": 5,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    },
+    {
+      "id": "L",
+      "name": "<!-- lang:en -->Specific Latent Heat<!-- /lang --><!-- lang:pt-BR -->Calor Latente Específico<!-- /lang --><!-- lang:es -->Calor Latente Específico<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "L"
+      },
+      "toCalc": "Q / m",
+      "description": "<!-- lang:en --><p>Latent heat per unit mass (ice fusion ≈ 334000 J/kg).</p><!-- /lang --><!-- lang:pt-BR --><p>Calor latente por unidade de massa (fusão do gelo ≈ 334000 J/kg).</p><!-- /lang --><!-- lang:es --><p>Calor latente por unidad de masa (fusión del hielo ≈ 334000 J/kg).</p><!-- /lang -->",
+      "defaultValue": 334000,
+      "defaultAxis": "",
+      "defaultUnit": "J/kg"
+    }
+  ]
+}

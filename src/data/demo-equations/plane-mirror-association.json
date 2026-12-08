@@ -1,0 +1,41 @@
+{
+  "id": "plane-mirror-association",
+  "name": "<!-- lang:en -->Plane Mirror Association<!-- /lang --><!-- lang:pt-BR -->Associação de Espelhos Planos<!-- /lang --><!-- lang:es -->Asociación de Espejos Planos<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$N = \\frac{360^\\circ}{\\alpha} - 1$$"
+  },
+  "description": "<!-- lang:en --><p>Number of images <code>N</code> formed by two plane mirrors inclined at angle <code>α</code> (in degrees).</p><!-- /lang --><!-- lang:pt-BR --><p>Número de imagens <code>N</code> formadas por dois espelhos planos inclinados entre si por um ângulo <code>α</code> (em graus).</p><!-- /lang --><!-- lang:es --><p>Número de imágenes <code>N</code> formadas por dos espejos planos inclinados a un ángulo <code>α</code> (en grados).</p><!-- /lang -->",
+  "tags": ["physics", "optics", "mirrors"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "N",
+      "name": "<!-- lang:en -->Number of Images<!-- /lang --><!-- lang:pt-BR -->Número de Imagens<!-- /lang --><!-- lang:es -->Número de Imágenes<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "N"
+      },
+      "toCalc": "(360 / alpha) - 1",
+      "description": "<!-- lang:en --><p>Total images formed between the mirrors.</p><!-- /lang --><!-- lang:pt-BR --><p>Total de imagens formadas entre os espelhos.</p><!-- /lang --><!-- lang:es --><p>Total de imágenes formadas entre los espejos.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "defaultAxis": "Y"
+    },
+    {
+      "id": "alpha",
+      "name": "<!-- lang:en -->Angle Between Mirrors<!-- /lang --><!-- lang:pt-BR -->Ângulo entre Espelhos<!-- /lang --><!-- lang:es -->Ángulo entre Espejos<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\alpha"
+      },
+      "toCalc": "360 / (N + 1)",
+      "description": "<!-- lang:en --><p>Angle between the two mirrors in degrees.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo entre os dois espelhos em graus.</p><!-- /lang --><!-- lang:es --><p>Ángulo entre los dos espejos en grados.</p><!-- /lang -->",
+      "defaultValue": 60,
+      "startDefaultValue": 30,
+      "endDefaultValue": 180,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "°"
+    }
+  ]
+}

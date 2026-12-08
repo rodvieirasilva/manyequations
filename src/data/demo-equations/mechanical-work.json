@@ -1,0 +1,58 @@
+{
+  "id": "mechanical-work",
+  "name": "<!-- lang:en -->Mechanical Work<!-- /lang --><!-- lang:pt-BR -->Trabalho Mecânico<!-- /lang --><!-- lang:es -->Trabajo Mecánico<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$W = F \\cdot d$$"
+  },
+  "description": "<!-- lang:en --><p>Work <code>W</code> done by a constant force <code>F</code> acting along a displacement <code>d</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Trabalho <code>W</code> realizado por uma força constante <code>F</code> ao longo de um deslocamento <code>d</code>.</p><!-- /lang --><!-- lang:es --><p>Trabajo <code>W</code> realizado por una fuerza constante <code>F</code> a lo largo de un desplazamiento <code>d</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "energy"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "W",
+      "name": "<!-- lang:en -->Work<!-- /lang --><!-- lang:pt-BR -->Trabalho<!-- /lang --><!-- lang:es -->Trabajo<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "W"
+      },
+      "toCalc": "F * d",
+      "description": "<!-- lang:en --><p>Mechanical work transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Trabalho mecânico realizado.</p><!-- /lang --><!-- lang:es --><p>Trabajo mecánico realizado.</p><!-- /lang -->",
+      "defaultValue": 100,
+      "defaultAxis": "Y",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, amount of heat"
+    },
+    {
+      "id": "F",
+      "name": "<!-- lang:en -->Force<!-- /lang --><!-- lang:pt-BR -->Força<!-- /lang --><!-- lang:es -->Fuerza<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "F"
+      },
+      "toCalc": "W / d",
+      "description": "<!-- lang:en --><p>Constant force parallel to motion.</p><!-- /lang --><!-- lang:pt-BR --><p>Força constante paralela ao movimento.</p><!-- /lang --><!-- lang:es --><p>Fuerza constante paralela al movimiento.</p><!-- /lang -->",
+      "defaultValue": 20,
+      "defaultAxis": "",
+      "defaultUnit": "newton (N)",
+      "quantity": "force"
+    },
+    {
+      "id": "d",
+      "name": "<!-- lang:en -->Distance<!-- /lang --><!-- lang:pt-BR -->Distância<!-- /lang --><!-- lang:es -->Distancia<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "d"
+      },
+      "toCalc": "W / F",
+      "description": "<!-- lang:en --><p>Displacement in the direction of force.</p><!-- /lang --><!-- lang:pt-BR --><p>Deslocamento na direção da força.</p><!-- /lang --><!-- lang:es --><p>Desplazamiento en la dirección de la fuerza.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

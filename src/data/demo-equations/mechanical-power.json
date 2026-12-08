@@ -1,0 +1,58 @@
+{
+  "id": "mechanical-power",
+  "name": "<!-- lang:en -->Mechanical Power<!-- /lang --><!-- lang:pt-BR -->Potência Mecânica<!-- /lang --><!-- lang:es -->Potencia Mecánica<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$P = \\frac{W}{\\Delta t}$$"
+  },
+  "description": "<!-- lang:en --><p>Average power <code>P</code> equal to work <code>W</code> performed divided by elapsed time <code>Δt</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência média <code>P</code> igual ao trabalho <code>W</code> realizado dividido pelo intervalo de tempo <code>Δt</code>.</p><!-- /lang --><!-- lang:es --><p>Potencia media <code>P</code> igual al trabajo <code>W</code> realizado dividido por el intervalo de tiempo <code>Δt</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "energy"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "P",
+      "name": "<!-- lang:en -->Power<!-- /lang --><!-- lang:pt-BR -->Potência<!-- /lang --><!-- lang:es -->Potencia<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "P"
+      },
+      "toCalc": "W / dt",
+      "description": "<!-- lang:en --><p>Rate of doing work.</p><!-- /lang --><!-- lang:pt-BR --><p>Taxa de realização de trabalho.</p><!-- /lang --><!-- lang:es --><p>Rapidez con la que se realiza trabajo.</p><!-- /lang -->",
+      "defaultValue": 50,
+      "defaultAxis": "Y",
+      "defaultUnit": "watt (W)",
+      "quantity": "power, radiant flux"
+    },
+    {
+      "id": "W",
+      "name": "<!-- lang:en -->Work<!-- /lang --><!-- lang:pt-BR -->Trabalho<!-- /lang --><!-- lang:es -->Trabajo<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "W"
+      },
+      "toCalc": "P * dt",
+      "description": "<!-- lang:en --><p>Total mechanical work.</p><!-- /lang --><!-- lang:pt-BR --><p>Trabalho mecânico total.</p><!-- /lang --><!-- lang:es --><p>Trabajo mecánico total.</p><!-- /lang -->",
+      "defaultValue": 500,
+      "startDefaultValue": 0,
+      "endDefaultValue": 1000,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, amount of heat"
+    },
+    {
+      "id": "dt",
+      "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta t"
+      },
+      "toCalc": "W / P",
+      "description": "<!-- lang:en --><p>Duration of work transfer.</p><!-- /lang --><!-- lang:pt-BR --><p>Duração da realização do trabalho.</p><!-- /lang --><!-- lang:es --><p>Duración de la transferencia de trabajo.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "defaultAxis": "",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}

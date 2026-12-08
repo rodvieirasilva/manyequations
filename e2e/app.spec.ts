@@ -363,13 +363,13 @@ test.describe('ManyEquations v2 E2E', () => {
     await expect(page.getByTestId('eq-submit-btn')).toContainText('Guardar Ecuación');
   });
 
-  test('verifies all 20 equations reload localized titles and descriptions across EN, PT-BR, and ES', async ({
+  test('verifies all catalog equations reload localized titles and descriptions across EN, PT-BR, and ES', async ({
     page,
   }) => {
     const demoEquations: DemoEq[] = JSON.parse(
       fs.readFileSync(path.resolve(process.cwd(), 'src/data/demo-equations.json'), 'utf8'),
     );
-    expect(demoEquations.length).toBe(20);
+    expect(demoEquations.length).toBeGreaterThanOrEqual(47);
 
     await page.goto('/');
     await expect(page.getByTestId('equations-grid')).toBeVisible();

@@ -1,0 +1,71 @@
+{
+  "id": "sensible-heat",
+  "name": "<!-- lang:en -->Sensible Heat<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor Sensível<!-- /lang --><!-- lang:es -->Calor Sensible<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$Q = m \\cdot c \\cdot \\Delta T$$"
+  },
+  "description": "<!-- lang:en --><p>Thermal energy <code>Q</code> required to change the temperature of mass <code>m</code> with specific heat <code>c</code> by <code>ΔT</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia térmica <code>Q</code> necessária para variar em <code>ΔT</code> a temperatura de uma massa <code>m</code> com calor específico <code>c</code>.</p><!-- /lang --><!-- lang:es --><p>Energía térmica <code>Q</code> necesaria para cambiar en <code>ΔT</code> la temperatura de una masa <code>m</code> con calor específico <code>c</code>.</p><!-- /lang -->",
+  "tags": ["physics", "thermodynamics", "heat"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "Q",
+      "name": "<!-- lang:en -->Heat Energy<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor<!-- /lang --><!-- lang:es -->Cantidad de Calor<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "Q"
+      },
+      "toCalc": "m * c * dT",
+      "description": "<!-- lang:en --><p>Thermal energy transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia térmica transferida.</p><!-- /lang --><!-- lang:es --><p>Energía térmica transferida.</p><!-- /lang -->",
+      "defaultValue": 41860,
+      "defaultAxis": "Y",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, amount of heat"
+    },
+    {
+      "id": "m",
+      "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "m"
+      },
+      "toCalc": "Q / (c * dT)",
+      "description": "<!-- lang:en --><p>Mass of the substance.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa da substância.</p><!-- /lang --><!-- lang:es --><p>Masa de la sustancia.</p><!-- /lang -->",
+      "defaultValue": 1,
+      "defaultAxis": "",
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    },
+    {
+      "id": "c",
+      "name": "<!-- lang:en -->Specific Heat<!-- /lang --><!-- lang:pt-BR -->Calor Específico<!-- /lang --><!-- lang:es -->Calor Específico<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "c"
+      },
+      "toCalc": "Q / (m * dT)",
+      "description": "<!-- lang:en --><p>Specific heat capacity (water ≈ 4186 J/(kg·K)).</p><!-- /lang --><!-- lang:pt-BR --><p>Calor específico (água ≈ 4186 J/(kg·K)).</p><!-- /lang --><!-- lang:es --><p>Calor específico (agua ≈ 4186 J/(kg·K)).</p><!-- /lang -->",
+      "defaultValue": 4186,
+      "defaultAxis": "",
+      "defaultUnit": "J/(kg·K)"
+    },
+    {
+      "id": "dT",
+      "name": "<!-- lang:en -->Temperature Change<!-- /lang --><!-- lang:pt-BR -->Variação de Temperatura<!-- /lang --><!-- lang:es -->Cambio de Temperatura<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta T"
+      },
+      "toCalc": "Q / (m * c)",
+      "description": "<!-- lang:en --><p>Change in temperature.</p><!-- /lang --><!-- lang:pt-BR --><p>Variação de temperatura.</p><!-- /lang --><!-- lang:es --><p>Variación de temperatura.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 50,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "kelvin (K)",
+      "quantity": "thermodynamic temperature"
+    }
+  ]
+}

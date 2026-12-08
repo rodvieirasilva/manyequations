@@ -1,0 +1,58 @@
+{
+  "id": "acceleration-vector",
+  "name": "<!-- lang:en -->Resultant Acceleration Vector<!-- /lang --><!-- lang:pt-BR -->Vetor Aceleração Resultante<!-- /lang --><!-- lang:es -->Vector Aceleración Resultante<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$a = \\sqrt{a_t^2 + a_c^2}$$"
+  },
+  "description": "<!-- lang:en --><p>Magnitude of the resultant acceleration <code>a</code> combining tangential acceleration <code>aₜ</code> and centripetal acceleration <code>a_c</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Módulo do vetor aceleração resultante <code>a</code> combinando a aceleração tangencial <code>aₜ</code> e a aceleração centrípeta <code>a_c</code>.</p><!-- /lang --><!-- lang:es --><p>Magnitud del vector aceleración resultante <code>a</code> combinando la aceleración tangencial <code>aₜ</code> y la aceleración centrípeta <code>a_c</code>.</p><!-- /lang -->",
+  "tags": ["physics", "kinematics", "circular-motion"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "a",
+      "name": "<!-- lang:en -->Resultant Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Resultante<!-- /lang --><!-- lang:es -->Aceleración Resultante<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "a"
+      },
+      "toCalc": "Math.sqrt(at * at + ac * ac)",
+      "description": "<!-- lang:en --><p>Magnitude of total acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Módulo da aceleração total.</p><!-- /lang --><!-- lang:es --><p>Magnitud de la aceleración total.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "at",
+      "name": "<!-- lang:en -->Tangential Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Tangencial<!-- /lang --><!-- lang:es -->Aceleración Tangencial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "a_t"
+      },
+      "toCalc": "Math.sqrt(a * a - ac * ac)",
+      "description": "<!-- lang:en --><p>Component tangent to the trajectory.</p><!-- /lang --><!-- lang:pt-BR --><p>Componente tangente à trajetória.</p><!-- /lang --><!-- lang:es --><p>Componente tangente a la trayectoria.</p><!-- /lang -->",
+      "defaultValue": 3,
+      "startDefaultValue": 0,
+      "endDefaultValue": 10,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "ac",
+      "name": "<!-- lang:en -->Centripetal Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Centrípeta<!-- /lang --><!-- lang:es -->Aceleración Centrípeta<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "a_c"
+      },
+      "toCalc": "Math.sqrt(a * a - at * at)",
+      "description": "<!-- lang:en --><p>Component directed toward the center of curvature.</p><!-- /lang --><!-- lang:pt-BR --><p>Componente voltada para o centro da curvatura.</p><!-- /lang --><!-- lang:es --><p>Componente dirigida hacia el centro de curvatura.</p><!-- /lang -->",
+      "defaultValue": 4,
+      "defaultAxis": "",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    }
+  ]
+}

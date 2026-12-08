@@ -1,0 +1,71 @@
+{
+  "id": "linear-thermal-expansion",
+  "name": "<!-- lang:en -->Linear Thermal Expansion<!-- /lang --><!-- lang:pt-BR -->Dilatação Térmica Linear<!-- /lang --><!-- lang:es -->Dilatación Térmica Lineal<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\Delta L = L_0 \\cdot \\alpha \\cdot \\Delta T$$"
+  },
+  "description": "<!-- lang:en --><p>Change in length <code>ΔL</code> of a solid rod of initial length <code>L₀</code> and expansion coefficient <code>α</code> for temperature change <code>ΔT</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Variação de comprimento <code>ΔL</code> de uma barra de comprimento inicial <code>L₀</code> e coeficiente <code>α</code> sob variação térmica <code>ΔT</code>.</p><!-- /lang --><!-- lang:es --><p>Cambio de longitud <code>ΔL</code> de una barra de longitud inicial <code>L₀</code> y coeficiente <code>α</code> ante un cambio de temperatura <code>ΔT</code>.</p><!-- /lang -->",
+  "tags": ["physics", "thermodynamics", "heat"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "dL",
+      "name": "<!-- lang:en -->Length Change<!-- /lang --><!-- lang:pt-BR -->Variação de Comprimento<!-- /lang --><!-- lang:es -->Cambio de Longitud<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta L"
+      },
+      "toCalc": "L0 * alpha * dT",
+      "description": "<!-- lang:en --><p>Linear expansion or contraction.</p><!-- /lang --><!-- lang:pt-BR --><p>Dilatação ou contração linear.</p><!-- /lang --><!-- lang:es --><p>Expansión o contracción lineal.</p><!-- /lang -->",
+      "defaultValue": 0.0012,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "L0",
+      "name": "<!-- lang:en -->Initial Length<!-- /lang --><!-- lang:pt-BR -->Comprimento Inicial<!-- /lang --><!-- lang:es -->Longitud Inicial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "L_0"
+      },
+      "toCalc": "dL / (alpha * dT)",
+      "description": "<!-- lang:en --><p>Original length before heating.</p><!-- /lang --><!-- lang:pt-BR --><p>Comprimento original antes do aquecimento.</p><!-- /lang --><!-- lang:es --><p>Longitud original antes del calentamiento.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "alpha",
+      "name": "<!-- lang:en -->Expansion Coefficient<!-- /lang --><!-- lang:pt-BR -->Coeficiente de Dilatação<!-- /lang --><!-- lang:es -->Coeficiente de Dilatación<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\alpha"
+      },
+      "toCalc": "dL / (L0 * dT)",
+      "description": "<!-- lang:en --><p>Linear thermal expansion coefficient (steel ≈ 1.2e-5 K⁻¹).</p><!-- /lang --><!-- lang:pt-BR --><p>Coeficiente de dilatação linear (aço ≈ 1,2e-5 K⁻¹).</p><!-- /lang --><!-- lang:es --><p>Coeficiente de dilatación lineal (acero ≈ 1.2e-5 K⁻¹).</p><!-- /lang -->",
+      "defaultValue": 0.000012,
+      "defaultAxis": "",
+      "defaultUnit": "1/K"
+    },
+    {
+      "id": "dT",
+      "name": "<!-- lang:en -->Temperature Change<!-- /lang --><!-- lang:pt-BR -->Variação de Temperatura<!-- /lang --><!-- lang:es -->Cambio de Temperatura<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta T"
+      },
+      "toCalc": "dL / (L0 * alpha)",
+      "description": "<!-- lang:en --><p>Temperature difference.</p><!-- /lang --><!-- lang:pt-BR --><p>Variação de temperatura.</p><!-- /lang --><!-- lang:es --><p>Diferencia de temperatura.</p><!-- /lang -->",
+      "defaultValue": 50,
+      "startDefaultValue": 0,
+      "endDefaultValue": 200,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "kelvin (K)",
+      "quantity": "thermodynamic temperature"
+    }
+  ]
+}

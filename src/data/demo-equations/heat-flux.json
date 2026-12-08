@@ -1,0 +1,58 @@
+{
+  "id": "heat-flux",
+  "name": "<!-- lang:en -->Heat Flow Rate<!-- /lang --><!-- lang:pt-BR -->Fluxo de Calor<!-- /lang --><!-- lang:es -->Flujo de Calor<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\Phi = \\frac{Q}{\\Delta t}$$"
+  },
+  "description": "<!-- lang:en --><p>Rate of heat transfer <code>Φ</code> equal to heat energy <code>Q</code> transferred per unit time <code>Δt</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Taxa de transferência de calor <code>Φ</code> igual à quantidade de calor <code>Q</code> transferida por intervalo de tempo <code>Δt</code>.</p><!-- /lang --><!-- lang:es --><p>Tasa de transferencia de calor <code>Φ</code> igual a la cantidad de calor <code>Q</code> transferida por unidad de tiempo <code>Δt</code>.</p><!-- /lang -->",
+  "tags": ["physics", "thermodynamics", "heat"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "Phi",
+      "name": "<!-- lang:en -->Heat Flow<!-- /lang --><!-- lang:pt-BR -->Fluxo de Calor<!-- /lang --><!-- lang:es -->Flujo de Calor<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Phi"
+      },
+      "toCalc": "Q / dt",
+      "description": "<!-- lang:en --><p>Thermal power transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência térmica transferida.</p><!-- /lang --><!-- lang:es --><p>Potencia térmica transferida.</p><!-- /lang -->",
+      "defaultValue": 200,
+      "defaultAxis": "Y",
+      "defaultUnit": "watt (W)",
+      "quantity": "power, radiant flux"
+    },
+    {
+      "id": "Q",
+      "name": "<!-- lang:en -->Heat Energy<!-- /lang --><!-- lang:pt-BR -->Quantidade de Calor<!-- /lang --><!-- lang:es -->Cantidad de Calor<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "Q"
+      },
+      "toCalc": "Phi * dt",
+      "description": "<!-- lang:en --><p>Total heat energy transferred.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia térmica total transferida.</p><!-- /lang --><!-- lang:es --><p>Energía térmica total transferida.</p><!-- /lang -->",
+      "defaultValue": 2000,
+      "startDefaultValue": 0,
+      "endDefaultValue": 5000,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, amount of heat"
+    },
+    {
+      "id": "dt",
+      "name": "<!-- lang:en -->Time Interval<!-- /lang --><!-- lang:pt-BR -->Intervalo de Tempo<!-- /lang --><!-- lang:es -->Intervalo de Tiempo<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta t"
+      },
+      "toCalc": "Q / Phi",
+      "description": "<!-- lang:en --><p>Elapsed time.</p><!-- /lang --><!-- lang:pt-BR --><p>Intervalo de tempo.</p><!-- /lang --><!-- lang:es --><p>Intervalo de tiempo.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "defaultAxis": "",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}

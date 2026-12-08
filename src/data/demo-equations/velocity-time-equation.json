@@ -1,0 +1,72 @@
+{
+  "id": "velocity-time-equation",
+  "name": "<!-- lang:en -->Velocity-Time Equation<!-- /lang --><!-- lang:pt-BR -->Função Horária da Velocidade<!-- /lang --><!-- lang:es -->Ecuación de la Velocidad<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$v = v_0 + a \\cdot t$$"
+  },
+  "description": "<!-- lang:en --><p>Relates final velocity <code>v</code> to initial velocity <code>v₀</code>, constant acceleration <code>a</code>, and time <code>t</code> in uniformly accelerated motion.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona a velocidade final <code>v</code> à velocidade inicial <code>v₀</code>, aceleração constante <code>a</code> e tempo <code>t</code> no MUV.</p><!-- /lang --><!-- lang:es --><p>Relaciona la velocidad final <code>v</code> con la velocidad inicial <code>v₀</code>, aceleración constante <code>a</code> y tiempo <code>t</code> en el MRUV.</p><!-- /lang -->",
+  "tags": ["physics", "kinematics", "muv"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "v",
+      "name": "<!-- lang:en -->Final Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Final<!-- /lang --><!-- lang:es -->Velocidad Final<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "v"
+      },
+      "toCalc": "v0 + a * t",
+      "description": "<!-- lang:en --><p>Final velocity after time <code>t</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade final após o tempo <code>t</code>.</p><!-- /lang --><!-- lang:es --><p>Velocidad final después del tiempo <code>t</code>.</p><!-- /lang -->",
+      "defaultValue": 25,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "v0",
+      "name": "<!-- lang:en -->Initial Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Inicial<!-- /lang --><!-- lang:es -->Velocidad Inicial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "v_0"
+      },
+      "toCalc": "v - a * t",
+      "description": "<!-- lang:en --><p>Initial velocity at <code>t = 0</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade inicial em <code>t = 0</code>.</p><!-- /lang --><!-- lang:es --><p>Velocidad inicial en <code>t = 0</code>.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "defaultAxis": "",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "a",
+      "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "a"
+      },
+      "toCalc": "(v - v0) / t",
+      "description": "<!-- lang:en --><p>Constant acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração constante.</p><!-- /lang --><!-- lang:es --><p>Aceleración constante.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "t",
+      "name": "<!-- lang:en -->Time<!-- /lang --><!-- lang:pt-BR -->Tempo<!-- /lang --><!-- lang:es -->Tiempo<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "t"
+      },
+      "toCalc": "(v - v0) / a",
+      "description": "<!-- lang:en --><p>Elapsed time.</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo decorrido.</p><!-- /lang --><!-- lang:es --><p>Tiempo transcurrido.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}

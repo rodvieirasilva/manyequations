@@ -1,0 +1,58 @@
+{
+  "id": "density-formula",
+  "name": "<!-- lang:en -->Density<!-- /lang --><!-- lang:pt-BR -->Densidade<!-- /lang --><!-- lang:es -->Densidad<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\rho = \\frac{m}{V}$$"
+  },
+  "description": "<!-- lang:en --><p>Volumetric mass density <code>ρ</code> defined as mass <code>m</code> divided by volume <code>V</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Densidade volumétrica <code>ρ</code> definida como a massa <code>m</code> dividida pelo volume <code>V</code>.</p><!-- /lang --><!-- lang:es --><p>Densidad volumétrica <code>ρ</code> definida como la masa <code>m</code> dividida por el volumen <code>V</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "hydrostatics"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "rho",
+      "name": "<!-- lang:en -->Density<!-- /lang --><!-- lang:pt-BR -->Densidade<!-- /lang --><!-- lang:es -->Densidad<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\rho"
+      },
+      "toCalc": "m / V",
+      "description": "<!-- lang:en --><p>Mass per unit volume.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa por unidade de volume.</p><!-- /lang --><!-- lang:es --><p>Masa por unidad de volumen.</p><!-- /lang -->",
+      "defaultValue": 1000,
+      "defaultAxis": "Y",
+      "defaultUnit": "kilogram per cubic meter (kg/m³)",
+      "quantity": "mass density"
+    },
+    {
+      "id": "m",
+      "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "m"
+      },
+      "toCalc": "rho * V",
+      "description": "<!-- lang:en --><p>Total mass of the substance.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa total da substância.</p><!-- /lang --><!-- lang:es --><p>Masa total de la sustancia.</p><!-- /lang -->",
+      "defaultValue": 2000,
+      "startDefaultValue": 0,
+      "endDefaultValue": 5000,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    },
+    {
+      "id": "V",
+      "name": "<!-- lang:en -->Volume<!-- /lang --><!-- lang:pt-BR -->Volume<!-- /lang --><!-- lang:es -->Volumen<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "V"
+      },
+      "toCalc": "m / rho",
+      "description": "<!-- lang:en --><p>Volume occupied by the substance.</p><!-- /lang --><!-- lang:pt-BR --><p>Volume ocupado pela substância.</p><!-- /lang --><!-- lang:es --><p>Volumen ocupado por la sustancia.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "",
+      "defaultUnit": "cubic meter (m³)",
+      "quantity": "volume"
+    }
+  ]
+}

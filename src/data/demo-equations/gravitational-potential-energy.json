@@ -1,0 +1,72 @@
+{
+  "id": "gravitational-potential-energy",
+  "name": "<!-- lang:en -->Gravitational Potential Energy<!-- /lang --><!-- lang:pt-BR -->Energia Potencial Gravitacional<!-- /lang --><!-- lang:es -->Energía Potencial Gravitatoria<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$E_p = m \\cdot g \\cdot h$$"
+  },
+  "description": "<!-- lang:en --><p>Potential energy <code>Eₚ</code> stored in a body of mass <code>m</code> at height <code>h</code> under gravity <code>g</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia potencial <code>Eₚ</code> armazenada em um corpo de massa <code>m</code> à altura <code>h</code> sob a gravidade <code>g</code>.</p><!-- /lang --><!-- lang:es --><p>Energía potencial <code>Eₚ</code> almacenada en un cuerpo de masa <code>m</code> a altura <code>h</code> bajo la gravedad <code>g</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "energy"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "Ep",
+      "name": "<!-- lang:en -->Potential Energy<!-- /lang --><!-- lang:pt-BR -->Energia Potencial<!-- /lang --><!-- lang:es -->Energía Potencial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "E_p"
+      },
+      "toCalc": "m * g * h",
+      "description": "<!-- lang:en --><p>Gravitational potential energy.</p><!-- /lang --><!-- lang:pt-BR --><p>Energia potencial gravitacional.</p><!-- /lang --><!-- lang:es --><p>Energía potencial gravitatoria.</p><!-- /lang -->",
+      "defaultValue": 98.1,
+      "defaultAxis": "Y",
+      "defaultUnit": "joule (J)",
+      "quantity": "energy, work, amount of heat"
+    },
+    {
+      "id": "m",
+      "name": "<!-- lang:en -->Mass<!-- /lang --><!-- lang:pt-BR -->Massa<!-- /lang --><!-- lang:es -->Masa<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "m"
+      },
+      "toCalc": "Ep / (g * h)",
+      "description": "<!-- lang:en --><p>Mass of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Massa do objeto.</p><!-- /lang --><!-- lang:es --><p>Masa del objeto.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "",
+      "defaultUnit": "kilogram (kg)",
+      "quantity": "mass"
+    },
+    {
+      "id": "g",
+      "name": "<!-- lang:en -->Gravity<!-- /lang --><!-- lang:pt-BR -->Gravidade<!-- /lang --><!-- lang:es -->Gravedad<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "g"
+      },
+      "toCalc": "Ep / (m * h)",
+      "description": "<!-- lang:en --><p>Local gravitational acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração gravitacional local.</p><!-- /lang --><!-- lang:es --><p>Aceleración gravitatoria local.</p><!-- /lang -->",
+      "defaultValue": 9.81,
+      "defaultAxis": "",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "h",
+      "name": "<!-- lang:en -->Height<!-- /lang --><!-- lang:pt-BR -->Altura<!-- /lang --><!-- lang:es -->Altura<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "h"
+      },
+      "toCalc": "Ep / (m * g)",
+      "description": "<!-- lang:en --><p>Height above reference level.</p><!-- /lang --><!-- lang:pt-BR --><p>Altura em relação ao nível de referência.</p><!-- /lang --><!-- lang:es --><p>Altura sobre el nivel de referencia.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

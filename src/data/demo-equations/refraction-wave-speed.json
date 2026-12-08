@@ -1,0 +1,66 @@
+{
+  "id": "refraction-wave-speed",
+  "name": "<!-- lang:en -->Refraction and Wave Speed<!-- /lang --><!-- lang:pt-BR -->Refração e Velocidade da Luz<!-- /lang --><!-- lang:es -->Refracción y Velocidad de la Luz<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\frac{n_2}{n_1} = \\frac{v_1}{v_2}$$"
+  },
+  "description": "<!-- lang:en --><p>Relates the refractive indices <code>n₁</code>, <code>n₂</code> of two optical media to light speeds <code>v₁</code>, <code>v₂</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona os índices de refração <code>n₁</code>, <code>n₂</code> de dois meios ópticos às velocidades da luz <code>v₁</code>, <code>v₂</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona los índices de refracción <code>n₁</code>, <code>n₂</code> de dos medios ópticos con las velocidades de la luz <code>v₁</code>, <code>v₂</code>.</p><!-- /lang -->",
+  "tags": ["physics", "optics", "refraction"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "n2",
+      "name": "<!-- lang:en -->Refractive Index 2<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 2<!-- /lang --><!-- lang:es -->Índice de Refracción 2<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "n_2"
+      },
+      "toCalc": "(v1 / v2) * n1",
+      "description": "<!-- lang:en --><p>Refractive index of medium 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio 2.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio 2.</p><!-- /lang -->",
+      "defaultValue": 1.5,
+      "defaultAxis": "Y"
+    },
+    {
+      "id": "n1",
+      "name": "<!-- lang:en -->Refractive Index 1<!-- /lang --><!-- lang:pt-BR -->Índice de Refração 1<!-- /lang --><!-- lang:es -->Índice de Refracción 1<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "n_1"
+      },
+      "toCalc": "(v2 / v1) * n2",
+      "description": "<!-- lang:en --><p>Refractive index of medium 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Índice de refração do meio 1.</p><!-- /lang --><!-- lang:es --><p>Índice de refracción del medio 1.</p><!-- /lang -->",
+      "defaultValue": 1,
+      "defaultAxis": ""
+    },
+    {
+      "id": "v1",
+      "name": "<!-- lang:en -->Speed in Medium 1<!-- /lang --><!-- lang:pt-BR -->Velocidade no Meio 1<!-- /lang --><!-- lang:es -->Velocidad en el Medio 1<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "v_1"
+      },
+      "toCalc": "(n2 / n1) * v2",
+      "description": "<!-- lang:en --><p>Speed of light in medium 1.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade da luz no meio 1.</p><!-- /lang --><!-- lang:es --><p>Velocidad de la luz en el medio 1.</p><!-- /lang -->",
+      "defaultValue": 300000,
+      "defaultAxis": "",
+      "defaultUnit": "km/s"
+    },
+    {
+      "id": "v2",
+      "name": "<!-- lang:en -->Speed in Medium 2<!-- /lang --><!-- lang:pt-BR -->Velocidade no Meio 2<!-- /lang --><!-- lang:es -->Velocidad en el Medio 2<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "v_2"
+      },
+      "toCalc": "(n1 / n2) * v1",
+      "description": "<!-- lang:en --><p>Speed of light in medium 2.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade da luz no meio 2.</p><!-- /lang --><!-- lang:es --><p>Velocidad de la luz en el medio 2.</p><!-- /lang -->",
+      "defaultValue": 200000,
+      "startDefaultValue": 100000,
+      "endDefaultValue": 300000,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "km/s"
+    }
+  ]
+}

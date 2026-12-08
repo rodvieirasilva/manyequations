@@ -1,0 +1,58 @@
+{
+  "id": "angular-displacement",
+  "name": "<!-- lang:en -->Angular Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento Angular<!-- /lang --><!-- lang:es -->Desplazamiento Angular<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\Delta \\varphi = \\frac{\\Delta s}{R}$$"
+  },
+  "description": "<!-- lang:en --><p>Relates angular displacement <code>Δφ</code> (in radians) to arc length <code>Δs</code> and circle radius <code>R</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona o deslocamento angular <code>Δφ</code> (em radianos) ao comprimento do arco <code>Δs</code> e ao raio <code>R</code>.</p><!-- /lang --><!-- lang:es --><p>Relaciona el desplazamiento angular <code>Δφ</code> (en radianes) con la longitud de arco <code>Δs</code> y el radio <code>R</code>.</p><!-- /lang -->",
+  "tags": ["physics", "kinematics", "circular-motion"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "dphi",
+      "name": "<!-- lang:en -->Angular Displacement<!-- /lang --><!-- lang:pt-BR -->Deslocamento Angular<!-- /lang --><!-- lang:es -->Desplazamiento Angular<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta \\varphi"
+      },
+      "toCalc": "ds / R",
+      "description": "<!-- lang:en --><p>Angle swept in radians.</p><!-- /lang --><!-- lang:pt-BR --><p>Ângulo percorrido em radianos.</p><!-- /lang --><!-- lang:es --><p>Ángulo barrido en radianes.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "Y",
+      "defaultUnit": "radian (rad)",
+      "quantity": "plane angle"
+    },
+    {
+      "id": "ds",
+      "name": "<!-- lang:en -->Arc Length<!-- /lang --><!-- lang:pt-BR -->Variação de Espaço<!-- /lang --><!-- lang:es -->Longitud de Arco<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\Delta s"
+      },
+      "toCalc": "dphi * R",
+      "description": "<!-- lang:en --><p>Linear distance along the arc.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância linear ao longo do arco.</p><!-- /lang --><!-- lang:es --><p>Distancia lineal a lo largo del arco.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 30,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "R",
+      "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "R"
+      },
+      "toCalc": "ds / dphi",
+      "description": "<!-- lang:en --><p>Radius of the circular trajectory.</p><!-- /lang --><!-- lang:pt-BR --><p>Raio da trajetória circular.</p><!-- /lang --><!-- lang:es --><p>Radio de la trayectoria circular.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "defaultAxis": "",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

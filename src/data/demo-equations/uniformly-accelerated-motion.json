@@ -1,0 +1,86 @@
+{
+  "id": "uniformly-accelerated-motion",
+  "name": "<!-- lang:en -->Uniformly Accelerated Motion<!-- /lang --><!-- lang:pt-BR -->Função Horária do MUV<!-- /lang --><!-- lang:es -->Posición en el MRUV<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$s = s_0 + v_0 t + \\frac{1}{2} a t^2$$"
+  },
+  "description": "<!-- lang:en --><p>Position <code>s</code> of an object under constant acceleration <code>a</code> starting from <code>s₀</code> with initial velocity <code>v₀</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Posição <code>s</code> de um corpo em movimento uniformemente variado com posição inicial <code>s₀</code>, velocidade inicial <code>v₀</code> e aceleração <code>a</code>.</p><!-- /lang --><!-- lang:es --><p>Posición <code>s</code> de un objeto con aceleración constante <code>a</code> partiendo de <code>s₀</code> con velocidad inicial <code>v₀</code>.</p><!-- /lang -->",
+  "tags": ["physics", "kinematics", "muv"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "s",
+      "name": "<!-- lang:en -->Final Position<!-- /lang --><!-- lang:pt-BR -->Posição Final<!-- /lang --><!-- lang:es -->Posición Final<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "s"
+      },
+      "toCalc": "s0 + v0 * t + 0.5 * a * t * t",
+      "description": "<!-- lang:en --><p>Position at time <code>t</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Posição no instante <code>t</code>.</p><!-- /lang --><!-- lang:es --><p>Posición en el instante <code>t</code>.</p><!-- /lang -->",
+      "defaultValue": 150,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "s0",
+      "name": "<!-- lang:en -->Initial Position<!-- /lang --><!-- lang:pt-BR -->Posição Inicial<!-- /lang --><!-- lang:es -->Posición Inicial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "s_0"
+      },
+      "toCalc": "s - v0 * t - 0.5 * a * t * t",
+      "description": "<!-- lang:en --><p>Initial position at <code>t = 0</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Posição inicial em <code>t = 0</code>.</p><!-- /lang --><!-- lang:es --><p>Posición inicial en <code>t = 0</code>.</p><!-- /lang -->",
+      "defaultValue": 0,
+      "defaultAxis": "",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "v0",
+      "name": "<!-- lang:en -->Initial Velocity<!-- /lang --><!-- lang:pt-BR -->Velocidade Inicial<!-- /lang --><!-- lang:es -->Velocidad Inicial<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "v_0"
+      },
+      "toCalc": "(s - s0 - 0.5 * a * t * t) / t",
+      "description": "<!-- lang:en --><p>Initial velocity.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade inicial.</p><!-- /lang --><!-- lang:es --><p>Velocidad inicial.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "defaultAxis": "",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "a",
+      "name": "<!-- lang:en -->Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração<!-- /lang --><!-- lang:es -->Aceleración<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "a"
+      },
+      "toCalc": "(2 * (s - s0 - v0 * t)) / (t * t)",
+      "description": "<!-- lang:en --><p>Constant acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração constante.</p><!-- /lang --><!-- lang:es --><p>Aceleración constante.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "t",
+      "name": "<!-- lang:en -->Time<!-- /lang --><!-- lang:pt-BR -->Tempo<!-- /lang --><!-- lang:es -->Tiempo<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "t"
+      },
+      "toCalc": "(-v0 + Math.sqrt(v0 * v0 + 2 * a * (s - s0))) / a",
+      "description": "<!-- lang:en --><p>Elapsed time (positive root).</p><!-- /lang --><!-- lang:pt-BR --><p>Tempo decorrido (raiz positiva).</p><!-- /lang --><!-- lang:es --><p>Tiempo transcurrido (raíz positiva).</p><!-- /lang -->",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 15,
+      "ticksDefaultValue": 15,
+      "defaultAxis": "X",
+      "defaultUnit": "second (s)",
+      "quantity": "time"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "lens-vergence",
+  "name": "<!-- lang:en -->Lens Vergence<!-- /lang --><!-- lang:pt-BR -->Vergência de uma Lente<!-- /lang --><!-- lang:es -->Vergencia de una Lente<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$V = \\frac{1}{f}$$"
+  },
+  "description": "<!-- lang:en --><p>Optical power (vergence) <code>V</code> of a lens in diopters, equal to the reciprocal of its focal length <code>f</code> in meters.</p><!-- /lang --><!-- lang:pt-BR --><p>Vergência (grau) <code>V</code> de uma lente em dioptrias, igual ao inverso da distância focal <code>f</code> em metros.</p><!-- /lang --><!-- lang:es --><p>Potencia óptica (vergencia) <code>V</code> de una lente en dioptrías, igual al inverso de su distancia focal <code>f</code> en metros.</p><!-- /lang -->",
+  "tags": ["physics", "optics", "lenses"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "V",
+      "name": "<!-- lang:en -->Vergence<!-- /lang --><!-- lang:pt-BR -->Vergência<!-- /lang --><!-- lang:es -->Vergencia<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "V"
+      },
+      "toCalc": "1 / f",
+      "description": "<!-- lang:en --><p>Optical power in diopters (m⁻¹).</p><!-- /lang --><!-- lang:pt-BR --><p>Vergência em dioptrias (m⁻¹).</p><!-- /lang --><!-- lang:es --><p>Vergencia en dioptrías (m⁻¹).</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "Y",
+      "defaultUnit": "diopter (di)"
+    },
+    {
+      "id": "f",
+      "name": "<!-- lang:en -->Focal Length<!-- /lang --><!-- lang:pt-BR -->Distância Focal<!-- /lang --><!-- lang:es -->Distancia Focal<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "f"
+      },
+      "toCalc": "1 / V",
+      "description": "<!-- lang:en --><p>Focal length of the lens in meters.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância focal da lente em metros.</p><!-- /lang --><!-- lang:es --><p>Distancia focal de la lente en metros.</p><!-- /lang -->",
+      "defaultValue": 0.5,
+      "startDefaultValue": 0.2,
+      "endDefaultValue": 2,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

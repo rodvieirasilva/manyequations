@@ -1,0 +1,58 @@
+{
+  "id": "pressure-formula",
+  "name": "<!-- lang:en -->Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão<!-- /lang --><!-- lang:es -->Presión<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$P = \\frac{F}{A}$$"
+  },
+  "description": "<!-- lang:en --><p>Pressure <code>P</code> exerted by a perpendicular force <code>F</code> distributed over surface area <code>A</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Pressão <code>P</code> exercida por uma força perpendicular <code>F</code> distribuída sobre uma área <code>A</code>.</p><!-- /lang --><!-- lang:es --><p>Presión <code>P</code> ejercida por una fuerza perpendicular <code>F</code> distribuida sobre un área <code>A</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "hydrostatics"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "P",
+      "name": "<!-- lang:en -->Pressure<!-- /lang --><!-- lang:pt-BR -->Pressão<!-- /lang --><!-- lang:es -->Presión<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "P"
+      },
+      "toCalc": "F / A",
+      "description": "<!-- lang:en --><p>Force per unit area.</p><!-- /lang --><!-- lang:pt-BR --><p>Força por unidade de área.</p><!-- /lang --><!-- lang:es --><p>Fuerza por unidad de área.</p><!-- /lang -->",
+      "defaultValue": 50,
+      "defaultAxis": "Y",
+      "defaultUnit": "pascal (Pa)",
+      "quantity": "pressure, stress"
+    },
+    {
+      "id": "F",
+      "name": "<!-- lang:en -->Force<!-- /lang --><!-- lang:pt-BR -->Força<!-- /lang --><!-- lang:es -->Fuerza<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "F"
+      },
+      "toCalc": "P * A",
+      "description": "<!-- lang:en --><p>Normal force applied to the surface.</p><!-- /lang --><!-- lang:pt-BR --><p>Força normal aplicada à superfície.</p><!-- /lang --><!-- lang:es --><p>Fuerza normal aplicada sobre la superficie.</p><!-- /lang -->",
+      "defaultValue": 100,
+      "startDefaultValue": 0,
+      "endDefaultValue": 200,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "newton (N)",
+      "quantity": "force"
+    },
+    {
+      "id": "A",
+      "name": "<!-- lang:en -->Area<!-- /lang --><!-- lang:pt-BR -->Área<!-- /lang --><!-- lang:es -->Área<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "A"
+      },
+      "toCalc": "F / P",
+      "description": "<!-- lang:en --><p>Contact surface area.</p><!-- /lang --><!-- lang:pt-BR --><p>Área da superfície de contato.</p><!-- /lang --><!-- lang:es --><p>Área de la superficie de contacto.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "",
+      "defaultUnit": "square meter (m²)",
+      "quantity": "area"
+    }
+  ]
+}

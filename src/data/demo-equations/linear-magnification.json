@@ -1,0 +1,72 @@
+{
+  "id": "linear-magnification",
+  "name": "<!-- lang:en -->Linear Magnification<!-- /lang --><!-- lang:pt-BR -->Aumento Linear Transversal<!-- /lang --><!-- lang:es -->Aumento Lineal Transversal<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\frac{i}{o} = -\\frac{p'}{p}$$"
+  },
+  "description": "<!-- lang:en --><p>Relates image height <code>i</code> and object height <code>o</code> to image distance <code>p′</code> and object distance <code>p</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Relaciona o tamanho da imagem <code>i</code> e do objeto <code>o</code> às distâncias da imagem <code>p′</code> e do objeto <code>p</code> ao espelho/lente.</p><!-- /lang --><!-- lang:es --><p>Relaciona la altura de la imagen <code>i</code> y del objeto <code>o</code> con las distancias de la imagen <code>p′</code> y del objeto <code>p</code>.</p><!-- /lang -->",
+  "tags": ["physics", "optics", "mirrors"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "i",
+      "name": "<!-- lang:en -->Image Height<!-- /lang --><!-- lang:pt-BR -->Tamanho da Imagem<!-- /lang --><!-- lang:es -->Altura de la Imagen<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "i"
+      },
+      "toCalc": "(-pPrime / p) * o",
+      "description": "<!-- lang:en --><p>Signed height of the formed image.</p><!-- /lang --><!-- lang:pt-BR --><p>Tamanho com sinal da imagem formada.</p><!-- /lang --><!-- lang:es --><p>Altura con signo de la imagen formada.</p><!-- /lang -->",
+      "defaultValue": -4,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "o",
+      "name": "<!-- lang:en -->Object Height<!-- /lang --><!-- lang:pt-BR -->Tamanho do Objeto<!-- /lang --><!-- lang:es -->Altura del Objeto<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "o"
+      },
+      "toCalc": "(-p / pPrime) * i",
+      "description": "<!-- lang:en --><p>Height of the object.</p><!-- /lang --><!-- lang:pt-BR --><p>Tamanho do objeto.</p><!-- /lang --><!-- lang:es --><p>Altura del objeto.</p><!-- /lang -->",
+      "defaultValue": 2,
+      "defaultAxis": "",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "pPrime",
+      "name": "<!-- lang:en -->Image Distance<!-- /lang --><!-- lang:pt-BR -->Distância da Imagem<!-- /lang --><!-- lang:es -->Distancia de la Imagen<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "p'"
+      },
+      "toCalc": "-(i / o) * p",
+      "description": "<!-- lang:en --><p>Distance from image to mirror/lens.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância da imagem ao espelho/lente.</p><!-- /lang --><!-- lang:es --><p>Distancia de la imagen al espejo/lente.</p><!-- /lang -->",
+      "defaultValue": 20,
+      "startDefaultValue": 5,
+      "endDefaultValue": 50,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    },
+    {
+      "id": "p",
+      "name": "<!-- lang:en -->Object Distance<!-- /lang --><!-- lang:pt-BR -->Distância do Objeto<!-- /lang --><!-- lang:es -->Distancia del Objeto<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "p"
+      },
+      "toCalc": "-(o / i) * pPrime",
+      "description": "<!-- lang:en --><p>Distance from object to mirror/lens.</p><!-- /lang --><!-- lang:pt-BR --><p>Distância do objeto ao espelho/lente.</p><!-- /lang --><!-- lang:es --><p>Distancia del objeto al espejo/lente.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "defaultAxis": "",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}

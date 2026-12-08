@@ -1,0 +1,56 @@
+{
+  "id": "mechanical-efficiency",
+  "name": "<!-- lang:en -->Mechanical Efficiency<!-- /lang --><!-- lang:pt-BR -->Rendimento Mecânico<!-- /lang --><!-- lang:es -->Rendimiento Mecánico<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$\\eta = \\frac{P_u}{P_t}$$"
+  },
+  "description": "<!-- lang:en --><p>Ratio of useful output power <code>Pᵤ</code> to total input power <code>Pₜ</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Razão entre a potência útil <code>Pᵤ</code> e a potência total fornecida <code>Pₜ</code>.</p><!-- /lang --><!-- lang:es --><p>Relación entre la potencia útil <code>Pᵤ</code> y la potencia total suministrada <code>Pₜ</code>.</p><!-- /lang -->",
+  "tags": ["physics", "dynamics", "energy"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "eta",
+      "name": "<!-- lang:en -->Efficiency<!-- /lang --><!-- lang:pt-BR -->Rendimento<!-- /lang --><!-- lang:es -->Rendimiento<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "\\eta"
+      },
+      "toCalc": "Pu / Pt",
+      "description": "<!-- lang:en --><p>Dimensionless efficiency ratio (0 to 1).</p><!-- /lang --><!-- lang:pt-BR --><p>Rendimento adimensional (0 a 1).</p><!-- /lang --><!-- lang:es --><p>Rendimiento adimensional (0 a 1).</p><!-- /lang -->",
+      "defaultValue": 0.8,
+      "defaultAxis": "Y"
+    },
+    {
+      "id": "Pu",
+      "name": "<!-- lang:en -->Useful Power<!-- /lang --><!-- lang:pt-BR -->Potência Útil<!-- /lang --><!-- lang:es -->Potencia Útil<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "P_u"
+      },
+      "toCalc": "eta * Pt",
+      "description": "<!-- lang:en --><p>Power effectively converted into useful work.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência efetivamente aproveitada.</p><!-- /lang --><!-- lang:es --><p>Potencia aprovechada eficazmente.</p><!-- /lang -->",
+      "defaultValue": 80,
+      "startDefaultValue": 0,
+      "endDefaultValue": 100,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "watt (W)",
+      "quantity": "power, radiant flux"
+    },
+    {
+      "id": "Pt",
+      "name": "<!-- lang:en -->Total Power<!-- /lang --><!-- lang:pt-BR -->Potência Total<!-- /lang --><!-- lang:es -->Potencia Total<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "P_t"
+      },
+      "toCalc": "Pu / eta",
+      "description": "<!-- lang:en --><p>Total power supplied to the system.</p><!-- /lang --><!-- lang:pt-BR --><p>Potência total fornecida ao sistema.</p><!-- /lang --><!-- lang:es --><p>Potencia total suministrada al sistema.</p><!-- /lang -->",
+      "defaultValue": 100,
+      "defaultAxis": "",
+      "defaultUnit": "watt (W)",
+      "quantity": "power, radiant flux"
+    }
+  ]
+}

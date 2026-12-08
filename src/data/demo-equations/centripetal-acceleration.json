@@ -1,0 +1,58 @@
+{
+  "id": "centripetal-acceleration",
+  "name": "<!-- lang:en -->Centripetal Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Centrípeta<!-- /lang --><!-- lang:es -->Aceleración Centrípeta<!-- /lang -->",
+  "mathValue": {
+    "type": "stex",
+    "text": "$$a_c = \\frac{v^2}{R}$$"
+  },
+  "description": "<!-- lang:en --><p>Acceleration directed toward the center of a circular path of radius <code>R</code> for an object moving at speed <code>v</code>.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração dirigida ao centro de uma trajetória circular de raio <code>R</code> para um corpo com velocidade <code>v</code>.</p><!-- /lang --><!-- lang:es --><p>Aceleración dirigida hacia el centro de una trayectoria circular de radio <code>R</code> para un objeto con velocidad <code>v</code>.</p><!-- /lang -->",
+  "tags": ["physics", "kinematics", "circular-motion"],
+  "author_uid": "demo-user",
+  "variables": [
+    {
+      "id": "ac",
+      "name": "<!-- lang:en -->Centripetal Acceleration<!-- /lang --><!-- lang:pt-BR -->Aceleração Centrípeta<!-- /lang --><!-- lang:es -->Aceleración Centrípeta<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "a_c"
+      },
+      "toCalc": "(v * v) / R",
+      "description": "<!-- lang:en --><p>Centripetal acceleration.</p><!-- /lang --><!-- lang:pt-BR --><p>Aceleração centrípeta.</p><!-- /lang --><!-- lang:es --><p>Aceleración centrípeta.</p><!-- /lang -->",
+      "defaultValue": 20,
+      "defaultAxis": "Y",
+      "defaultUnit": "meter per second squared (m/s²)",
+      "quantity": "acceleration"
+    },
+    {
+      "id": "v",
+      "name": "<!-- lang:en -->Speed<!-- /lang --><!-- lang:pt-BR -->Velocidade<!-- /lang --><!-- lang:es -->Velocidad<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "v"
+      },
+      "toCalc": "Math.sqrt(ac * R)",
+      "description": "<!-- lang:en --><p>Linear speed along the circular path.</p><!-- /lang --><!-- lang:pt-BR --><p>Velocidade linear na trajetória circular.</p><!-- /lang --><!-- lang:es --><p>Velocidad lineal en la trayectoria circular.</p><!-- /lang -->",
+      "defaultValue": 10,
+      "startDefaultValue": 0,
+      "endDefaultValue": 20,
+      "ticksDefaultValue": 10,
+      "defaultAxis": "X",
+      "defaultUnit": "meter per second (m/s)",
+      "quantity": "speed, velocity"
+    },
+    {
+      "id": "R",
+      "name": "<!-- lang:en -->Radius<!-- /lang --><!-- lang:pt-BR -->Raio<!-- /lang --><!-- lang:es -->Radio<!-- /lang -->",
+      "mathValue": {
+        "type": "stex",
+        "text": "R"
+      },
+      "toCalc": "(v * v) / ac",
+      "description": "<!-- lang:en --><p>Radius of the circular path.</p><!-- /lang --><!-- lang:pt-BR --><p>Raio da trajetória circular.</p><!-- /lang --><!-- lang:es --><p>Radio de la trayectoria circular.</p><!-- /lang -->",
+      "defaultValue": 5,
+      "defaultAxis": "",
+      "defaultUnit": "meter (m)",
+      "quantity": "length"
+    }
+  ]
+}
