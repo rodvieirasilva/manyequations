@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import {
   ArrowLeft,
@@ -54,6 +54,17 @@ function EquationDetailPage() {
     return map;
   }, [rawSearch]);
 
+  const localizedName = equation ? resolveLocalizedText(equation.name, locale) : '';
+
+  useEffect(() => {
+    if (!localizedName) return;
+    const prev = document.title;
+    document.title = `${localizedName} — Many Equations`;
+    return () => {
+      document.title = prev;
+    };
+  }, [localizedName]);
+
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -80,7 +91,6 @@ function EquationDetailPage() {
   }
 
   const isOwner = Boolean(isLoggedIn && user?.uid && user.uid === equation.author_uid);
-  const localizedName = resolveLocalizedText(equation.name, locale);
   const cleanDescription = sanitizeHtml(resolveLocalizedText(equation.description, locale));
 
   const handleDelete = async () => {

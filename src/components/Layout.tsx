@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useLocale } from '@/lib/i18n';
+import { InstallAppButton } from './InstallAppButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileNavDrawer } from './MobileNavDrawer';
 import { useTheme } from '@/hooks/useTheme';
@@ -86,6 +87,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="hidden md:flex items-center gap-2">
+            <InstallAppButton testId="install-app-btn" />
             <LanguageSwitcher value={locale} onChange={setLocale} testIdPrefix="locale" />
             <button
               type="button"

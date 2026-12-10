@@ -50,11 +50,16 @@ async function generate() {
 
   // Web app manifest
   const manifest = {
+    id: '/',
     name: 'Many Equations',
     short_name: 'ManyEquations',
-    description: 'Study, create, compute, plot, and share mathematical equations',
+    description:
+      'Study, create, compute, plot, and share mathematical and physics equations — online or offline.',
     start_url: '/',
+    scope: '/',
     display: 'standalone',
+    orientation: 'any',
+    categories: ['education', 'utilities', 'productivity'],
     background_color: '#0f172a',
     theme_color: '#4338ca',
     icons: [
@@ -62,11 +67,13 @@ async function generate() {
         src: '/android-chrome-192x192.png',
         sizes: '192x192',
         type: 'image/png',
+        purpose: 'any maskable',
       },
       {
         src: '/android-chrome-512x512.png',
         sizes: '512x512',
         type: 'image/png',
+        purpose: 'any maskable',
       },
     ],
   };

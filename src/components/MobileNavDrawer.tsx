@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { LogIn, LogOut, PlusCircle, X } from 'lucide-react';
 import { useLocale } from '@/lib/i18n';
+import { InstallAppButton } from './InstallAppButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface MobileNavDrawerProps {
@@ -56,13 +57,14 @@ export function MobileNavDrawer({
               {t.navNew}
             </Link>
           </nav>
-          <div className="mt-4">
+          <div className="mt-4 space-y-2">
             <LanguageSwitcher
               value={locale}
               onChange={setLocale}
               testIdPrefix="mobile-locale"
               fullWidth
             />
+            <InstallAppButton testId="mobile-install-app-btn" fullWidth />
           </div>
         </div>
 

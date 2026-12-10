@@ -138,6 +138,10 @@ function injectOgMeta(templateHtml, eq) {
   return templateHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
     .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+      `<link rel="canonical" href="${pageUrl}" />`,
+    )
+    .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
       `<meta name="description" content="${desc}" />`,
     )
@@ -211,4 +215,30 @@ for (const eq of byId.values()) {
   );
 }
 
-console.log(`Generated ${byId.size} Open Graph images & static HTML routes in dist/.`);
+const today = new Date().toISOString().slice(0, 10);
+const sortedEquations = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+
+const sitemapUrls = [
+  `  <url>\n    <loc>${BASE_URL}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+  ...sortedEquations.map((eq) => {
+    const safeId = eq.id.replace(/[^a-zA-Z0-9_-]/g, '');
+    return `  <url>\n    <loc>${BASE_URL}/equations/${encodeURIComponent(safeId)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`;
+  }),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join('\n')}\n</urlset>\n`;
+fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml);
+
+const baseLlms = fs.readFileSync(path.resolve('public/llms.txt'), 'utf8').trim();
+const catalogLines = sortedEquations.map((eq) => {
+  const safeId = eq.id.replace(/[^a-zA-Z0-9_-]/g, '');
+  const name = stripLocalized(eq.name, safeId);
+  const formula = formatFormulaPreview(eq.mathValue?.text);
+  const desc = stripDescription(eq.description);
+  return `- [${name}](${BASE_URL}/equations/${encodeURIComponent(safeId)}): \`${formula}\` — ${desc}`;
+});
+const fullLlms = `${baseLlms}\n\n## Sitemap\n- ${BASE_URL}/sitemap.xml\n\n## Equation Catalog (${sortedEquations.length} equations)\n${catalogLines.join('\n')}\n`;
+fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), fullLlms);
+
+console.log(
+  `Generated ${byId.size} OG images, static HTML routes, sitemap.xml, and llms.txt in dist/.`,
+);

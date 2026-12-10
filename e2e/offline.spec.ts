@@ -44,4 +44,26 @@ test.describe('Per-Equation Offline Storage', () => {
     await expect(page.getByTestId('offline-btn-ohms-law')).toContainText('Save Offline');
     await expect(page.getByTestId('offline-btn-ohms-law')).toHaveAttribute('aria-pressed', 'false');
   });
+
+  test('exposes PWA manifest, robots.txt, llms.txt, canonical link, and dynamic page titles', async ({
+    page,
+    request,
+  }) => {
+    const manifestRes = await request.get('/manifest.webmanifest');
+    expect(manifestRes.ok()).toBe(true);
+    const manifest = await manifestRes.json();
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
+
+    const robotsRes = await request.get('/robots.txt');
+    expect(robotsRes.ok()).toBe(true);
+    expect(await robotsRes.text()).toContain('Sitemap: https://manyequations.web.app/sitemap.xml');
+
+    const llmsRes = await request.get('/llms.txt');
+    expect(llmsRes.ok()).toBe(true);
+    expect(await llmsRes.text()).toContain('# Many Equations');
+
+    await page.goto('/equations/ohms-law');
+    await expect(page).toHaveTitle(/Ohm's Law — Many Equations/);
+  });
 });
