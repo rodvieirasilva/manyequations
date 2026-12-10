@@ -21,6 +21,7 @@ import { LikeButton } from '@/components/LikeButton';
 import { OfflineButton } from '@/components/OfflineButton';
 import { EquationJsonLd } from '@/components/EquationJsonLd';
 import { useToast } from '@/components/Toast';
+import { registerEquationWebMcpTool } from '@/lib/webmcp';
 
 type DetailTab = 'variables' | 'description' | 'chart';
 
@@ -64,6 +65,11 @@ function EquationDetailPage() {
       document.title = prev;
     };
   }, [localizedName]);
+
+  useEffect(() => {
+    if (!equation) return;
+    return registerEquationWebMcpTool(equation, locale);
+  }, [equation, locale]);
 
   if (isLoading) {
     return (

@@ -24,3 +24,12 @@ Every equation contains:
 ## Machine-Readable Data
 - Every equation page embeds a `<script type="application/ld+json">` block using `schema.org/MathSolver` + `schema.org/CreativeWork`.
 - Users and agents can also export any equation directly from the page's Share/Export menu as **Markdown** or **JSON**.
+
+## WebMCP Browser Tools (`document.modelContext`)
+In WebMCP-enabled browsers, Many Equations dynamically registers structured tools backed by live equation data (Firestore & offline catalog):
+- `search_equations`: Fuzzy-search equations by query, tag, or variable symbol.
+- `get_equation`: Fetch full equation metadata, variables, units, defaults, and calculation formulas by `equationId`.
+- `calculate_equation`: Safely solve any variable of any equation with numeric inputs (omitted variables use defaults).
+- `plot_equation`: Compute `(x, y)` series points across a variable interval.
+- `navigate_to_equation`: Open an equation page (with optional pre-filled variable values) or search catalog in the browser.
+- `solve_current_equation` *(contextual on `/equations/<id>`)*: Dynamically generated with a JSON Schema matching the exact variables, units, and defaults of the currently viewed equation.

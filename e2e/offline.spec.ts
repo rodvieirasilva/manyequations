@@ -66,4 +66,98 @@ test.describe('Per-Equation Offline Storage', () => {
     await page.goto('/equations/ohms-law');
     await expect(page).toHaveTitle(/Ohm's Law — Many Equations/);
   });
+
+  test('registers dynamic WebMCP tools on document.modelContext and cleans up on navigation', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const tools = new Map<
+        string,
+        { name: string; inputSchema: unknown; execute: (a: unknown) => unknown }
+      >();
+      Object.defineProperty(document, 'modelContext', {
+        configurable: true,
+        value: {
+          registerTool(
+            tool: { name: string; inputSchema: unknown; execute: (a: unknown) => unknown },
+            opts?: { signal?: AbortSignal },
+          ) {
+            tools.set(tool.name, tool);
+            opts?.signal?.addEventListener('abort', () => tools.delete(tool.name), { once: true });
+          },
+          getTools() {
+            return Array.from(tools.values());
+          },
+          getTool(name: string) {
+            return tools.get(name);
+          },
+        },
+      });
+    });
+
+    await page.goto('/equations/ohms-law');
+    await expect(page.getByTestId('equation-title')).toHaveText("Ohm's Law");
+
+    const result = await page.evaluate(async () => {
+      const ctx = (
+        document as unknown as {
+          modelContext: {
+            getTools: () => Array<{
+              name: string;
+              inputSchema: { properties?: Record<string, unknown> };
+            }>;
+            getTool: (name: string) => {
+              execute: (
+                args: Record<string, unknown>,
+              ) => Promise<{ content: Array<{ text: string }> }>;
+            };
+          };
+        }
+      ).modelContext;
+
+      const names = ctx.getTools().map((t) => t.name);
+      const solveSchema = ctx
+        .getTools()
+        .find((t) => t.name === 'solve_current_equation')?.inputSchema;
+      const solveOut = await ctx
+        .getTool('solve_current_equation')
+        .execute({ target: 'V', I: 4, R: 15 });
+      const searchOut = await ctx.getTool('search_equations').execute({ query: 'kinetic' });
+
+      return {
+        names,
+        solveProps: Object.keys(solveSchema?.properties ?? {}),
+        solveResult: JSON.parse(solveOut.content[0].text).result,
+        searchTotal: JSON.parse(searchOut.content[0].text).total,
+      };
+    });
+
+    expect(result.names).toEqual(
+      expect.arrayContaining([
+        'search_equations',
+        'get_equation',
+        'calculate_equation',
+        'plot_equation',
+        'navigate_to_equation',
+        'solve_current_equation',
+      ]),
+    );
+    expect(result.solveProps).toEqual(['target', 'V', 'I', 'R']);
+    expect(result.solveResult).toBe(60);
+    expect(result.searchTotal).toBeGreaterThanOrEqual(1);
+
+    // Navigating back to home removes the contextual solve_current_equation tool
+    await page.goto('/');
+    await expect(page.getByTestId('equations-grid')).toBeVisible();
+    const homeToolNames = await page.evaluate(() => {
+      const ctx = (
+        document as unknown as {
+          modelContext: { getTools: () => Array<{ name: string }> };
+        }
+      ).modelContext;
+      return ctx.getTools().map((t) => t.name);
+    });
+    expect(homeToolNames).not.toContain('solve_current_equation');
+    expect(homeToolNames).toContain('search_equations');
+  });
 });

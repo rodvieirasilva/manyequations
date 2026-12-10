@@ -6,6 +6,7 @@ import { useLocale } from '@/lib/i18n';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { ToastProvider } from '@/components/Toast';
 import { Layout } from '@/components/Layout';
+import { WebMcpBridge } from '@/components/WebMcpBridge';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -42,6 +43,7 @@ export const Route = createRootRoute({
         <ThemeProvider>
           <AuthProvider>
             <ToastProvider>
+              <WebMcpBridge />
               <Layout>
                 <Outlet />
               </Layout>
